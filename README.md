@@ -50,7 +50,7 @@
 | [Feed](https://www.seis-jun.xyz/atom.xml) | seisamuse | https://seis-jun.xyz | 科研; 学习; 生活 |
 | [Feed](https://anymesgs.com/rss.xml) | 听说了吗？· AI 解读站 | https://anymesgs.com/ | AI; 科技; 可视化 |
 | [Feed](https://surfing.salty.vip/rss.xml) | Surfing（Robin Min） | https://surfing.salty.vip/zh | AI; 编程; Claude Code; 速查表 |
-| [Feed](https://jaketao.com/feed/) | Jake Blog | https://jaketao.com/blog | 硅谷科技; 主机游戏; 留学旅居; 跨境电商 |
+| [Feed](https://jaketao.com/feed/) | Jake Blog | https://jaketao.com/blog | 硅谷科技; 主机游戏; 留学旅居; 跨境电商; 技术; 海外; 随笔 |
 | [Feed](https://daimajia.com/feed) | 代码家 | https://daimajia.com | 编程; 投资 |
 | [Feed](https://zhuzihan.com/feed.rss) | SIMON BLOG | https://zhuzihan.com/ | AI; 编程; 技术; 随笔; VPS; 折腾 |
 | [Feed](https://mabbs.github.io/atom.xml) | Mayx的博客 | https://mabbs.github.io/ | 编程; 随笔; 生活 |
@@ -92,7 +92,7 @@
 | [Feed](https://u1-lab.xiaoxia.io/feed.xml) | Tony's Lab | https://u1-lab.xiaoxia.io/ | AI; 调研; 数据可视化; 工具 |
 | [Feed](https://shilongzai.com/feed.xml) | 石龙仔文库 | https://shilongzai.com | 随笔; 时政; 经济; 读书 |
 | [Feed](https://www.jack-liu.com/rss.php) | Jack Liu博客 | https://www.jack-liu.com | 编程 |
-| [Feed](https://blog.singee.me/atom.xml) | Origin | https://blog.singee.me/ | 编程; Python; 随笔 |
+| [Feed](https://blog.singee.me/atom.xml) | Origin | https://blog.singee.me/ | 编程; Python; 随笔; 全栈; Go; 产品 |
 | [Feed](https://leimao.github.io/atom.xml) | Lei Mao's Log Book | https://leimao.github.io/ | 人工智能; 机器学习; 计算机科学; 编程 |
 | [Feed](https://chengpeiquan.com/feed/) | 程沛权 - 养了三只猫 | https://chengpeiquan.com/ | 编程; 随笔; 前端; 分享 |
 | [Feed](https://innei.ren/feed) | 静かな森 | https://innei.ren/ | 生活; 随笔; 前端; 动漫 |
@@ -165,7 +165,7 @@
 | [Feed](https://www.coderlock.site/index.php/feed/) | 寒夜雨 | https://www.coderlock.site/ | 编程; 生活; AI; 随想 |
 | [Feed](https://blog.giveanornot.com/index.xml) | 資工小廢物 - JN | https://blog.giveanornot.com/ | 來自台灣; 生活反思; 社群媒體負面影響; 開源軟體 |
 | [Feed](https://xn--9myv52d.xn--udsye.art/feed.xml) | GallantTarry | https://xn--9myv52d.xn--udsye.art/ | 编程; 技术; 笔记; 艺术; 生活; 随笔 |
-| [Feed](https://cubxxw.com/zh/index.xml) | Xinwei's Blog | https://cubxxw.com/zh/ | 编程; 思考; 设计; 产品 |
+| [Feed](https://cubxxw.com/zh/index.xml) | Xinwei's Blog | https://cubxxw.com/zh/ | 编程; 技术; AI; 创业; 思考; 设计; 产品; 生活; 开源; 笔记; 生产力工具; 区块链 |
 | [Feed](https://jimmysong.io/index.xml) | 云原生 | https://jimmysong.io | 编程 |
 | [Feed](https://qq52o.me/feed) | 沈唁志 | https://qq52o.me | 编程; 后端; 技术; 随笔 |
 | [Feed](https://mianao.info/atom.xml) | 不吐不快 | https://mianao.info | 生活; 硬件; 教程; DIY |
@@ -195,8 +195,7 @@
 | [Feed](https://www.nuan1145.eu.cc/rss.xml) | 暖暖の小窝 | https://www.nuan1145.eu.cc/ | 技术; NAS; Docker; 网络; 教程; 折腾 |
 | [Feed](https://bubuzou.com/atom.xml) | 步步走前端 | https://bubuzou.com/ | 编程; 前端; 生活; 读书 |
 | [Feed](https://koukyo.site/rss.xml) | koukyo. | https://koukyo.site/ | 创业; 独立开发; 财务规划; 生活; 随笔 |
-| [Feed](https://vjo.cc/feed/) | 刘郎阁 | https://vjo.cc/ | 编程; 生活; 记录; 随笔 |
-| [Feed](https://liuz.cn/feed/) | 刘郎阁 | https://liuz.cn/ | 技术; 随笔; 生活 |
+| [Feed](https://liuz.cn/feed/) | 刘郎阁 | https://liuz.cn/ | 技术; 随笔; 生活; 编程; 记录 |
 | [Feed](https://www.cheshirex.com/feed) | 柴郡猫 | https://www.cheshirex.com | 生活; 分享; 记录 |
 | [Feed](https://blog.naibabiji.com/feed) | 奶爸建站笔记 | https://blog.naibabiji.com/ | WordPress; 建站; 技术 |
 | [Feed](https://www.wikimoe.com/rss.php) | 维基萌 | https://www.wikimoe.com/ | 动画; 漫画; 游戏; 日常; 前端 |
@@ -1212,10 +1211,11 @@
 | [Feed](https://www.jikegang.com/feed/) | 极客港 | https://www.jikegang.com/ | 编程; AI; 区块链; 运维 |
 | [Feed](https://note.noxussj.top/rss.xml) | 菜园前端 | https://note.noxussj.top | 编程; 前端; Node.js; 技术教程 |
 | [Feed](https://blog.imuxuan.com/feed) | ForDeer博客 | https://blog.imuxuan.com | 技术; 移动开发; 架构; 随笔 |
+| [Feed](https://aestheticmiuseshare.github.io/miuseshare-site-/feed.xml) | Miuseshare艺术主页 | https://aestheticmiuseshare.github.io/miuseshare-site-/ | 音乐; 图片; 文字 |
 
 ### 疑似失效
 
-以下 449 个博客的 RSS 持续抓取失败（404、证书错误、无法连接等），最新情况见 [indi.blog/blogs/dead](https://indi.blog/blogs/dead)。如果你是博主并且博客仍在运行，欢迎提 PR 更新 RSS 地址。
+以下 444 个博客的 RSS 持续抓取失败（404、证书错误、无法连接等），最新情况见 [indi.blog/blogs/dead](https://indi.blog/blogs/dead)。如果你是博主并且博客仍在运行，欢迎提 PR 更新 RSS 地址。
 
 <details>
 <summary>展开列表</summary>
@@ -1281,7 +1281,6 @@
 | Xieisabug | https://www.xiejingyang.com/ | HTTP 404 |
 | 清竹茶馆博客 | https://blog.vadxq.com | HTTP 404 |
 | LarsCheng | https://www.larscheng.com/ | response is not RSS/Atom |
-| Bryan's Blog | https://articles.singee.me/ | response is not RSS/Atom |
 | Yuechuan Blog | https://yuechuanx.top/ | HTTP 404 |
 | strongwong's Blog | https://blog.strongwong.top/ | HTTP 404 |
 | typeblog | https://typeblog.net/ | HTTP 404 |
@@ -1487,7 +1486,6 @@
 | 造壳 MkShell | https://www.mkshell.com/ | HTTP 526 |
 | 流年石刻 | https://www.timeshike.com/ | HTTP 404 |
 | cserwen | https://blog.cserwen.com/ | HTTP 530 |
-| xiongxinwei的个人博客 | https://nsddd.top/ | HTTP 404 |
 | SuperEggs | https://www.supereggs.cn | HTTP 530 |
 | 了迹奇有没 | https://whrss.com | HTTP 404 |
 | Eren Zhao | https://zhaochenyang20.github.io/ | HTTP 404 |
@@ -1512,7 +1510,6 @@
 | Anjhon’s Blog | https://www.anjhon.top/ | timeout |
 | 膨胀的面包 | https://blog.wangtwothree.com/ | HTTP 526 |
 | 晴雀堂 | https://blog.verynb.me/ | HTTP 530 |
-| Jing Blog | https://jingine.com/ | response is not RSS/Atom |
 | u3blog | https://u3blog.xyz/ | HTTP 530 |
 | Cerallin's blog | https://notes.cerallin.top | HTTP 526 |
 | Yi's Blog | https://ycao.top/ | response is not RSS/Atom |
@@ -1549,7 +1546,6 @@
 | Moby | https://isfalse.pro | HTTP 403 |
 | 若绾 | https://royc30ne.com | HTTP 530 |
 | Coding手艺人 | https://www.smiletoyou.cn/ | HTTP 526 |
-| AlexSJC 的博客 | https://blog.c3c.one/ | HTTP 404 |
 | 流金岁月 | https://iliu.org/ | HTTP 404 |
 | Darren blog | https://blog.darrenzzy.cn/ | HTTP 404 |
 | 凌览社 | http://linglan01.cn/ | HTTP 403 |
@@ -1620,7 +1616,6 @@
 | 数据仓库技术 | https://www.dwsql.com/ | response is not RSS/Atom |
 | Linzihao's Blog | https://linzihao.com | HTTP 525 |
 | Kerry的学习笔记 | https://kerrynotes.com/ | HTTP 403 |
-| smile 的博客花园 | https://nsddd.top/zh | HTTP 404 |
 | 有思想的芦苇's Blog | https://thinking-reed.cn | HTTP 521 |
 | C0reFast记事本 | https://www.ichenfu.com/ | HTTP 525 |
 | iNote | https://inote.xyz/zh/ | HTTP 530 |
