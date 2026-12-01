@@ -149,7 +149,9 @@ textarea {
   text-decoration: none;
   white-space: nowrap;
   font-size: 0.95rem;
-  padding-bottom: 2px;
+  /* Symmetric padding keeps the labels on the header's centre line;
+     the bottom 2px leave room for the active underline. */
+  padding-block: 2px;
 }
 
 .tabs a:hover {
