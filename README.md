@@ -1207,6 +1207,7 @@
 | None | 维奥洛的航行日志 | https://vioulo.com/ | 编程; AI; 阅读; 随笔 |
 | None | AceSheep | https://blog.acesheep.com/ | 教程; 网络技术; 游戏; VPS |
 | None | 心扉猫 | https://catsmind.cn | 心理学; 自我成长; 随笔 |
+| [Feed](https://www.honglonglong.com/rss.xml) | 轰隆隆小站 | https://www.honglonglong.com/ | 个人网站; 生活; 照片; 轰隆隆; 轰隆隆小站; 人生感悟 |
 
 ### 疑似失效
 
