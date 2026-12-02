@@ -1105,10 +1105,6 @@ main {
 }
 
 /* Claimed blogs shown on the profile page */
-.user-blogs .section-title {
-  margin-bottom: 4px;
-}
-
 .user-blogs .blog {
   grid-template-columns: 28px minmax(0, 1fr) auto;
 }

@@ -8,7 +8,7 @@ import { registerClaimRoutes } from './claims.js';
 import { buildSnapshot, crawlFavicons, crawlFeeds, repoStars, syncBlogs } from './crawl.js';
 import { announceNewBlogs, announceWeeklyTop, describeChat, telegramEnabled } from './telegram.js';
 import { hotPosts, registerDiscussRoutes, votedIds } from './discuss.js';
-import { blockedBlogsPage, blogFollowersPage, blogPage, categoryName, directoryPage, discussionsPage, errorPage, followingBlogsPage, followingOpml, followingPage, hotPage, notificationsPage, postPage, sitemap, timelinePage, userFollowingPage, userPage, userUpvotedPage } from './views.js';
+import { blockedBlogsPage, blogFollowersPage, blogPage, categoryName, directoryPage, discussionsPage, errorPage, followingBlogsPage, followingOpml, followingPage, hotPage, notificationsPage, postPage, sitemap, timelinePage, userBlogsPage, userFollowingPage, userPage, userUpvotedPage } from './views.js';
 
 const FAVICONS_PER_RUN = 60;
 // Feeds per hourly run, and how long a cron run may keep starting new chunks
@@ -353,25 +353,35 @@ app.get('/p/:id{[0-9]+}/c/:cid{[0-9]+}', postRoute);
 // ---------- user pages: comments, upvoted posts, followed blogs (all public) ----------
 
 const getProfile = (db, username) => db.prepare(`
-  SELECT id, username, karma, github_login, avatar_url, created_at FROM users WHERE username = ? AND banned = 0`)
+  SELECT id, username, karma, github_login, avatar_url, created_at,
+         EXISTS (
+           SELECT 1 FROM blog_claims bc JOIN blogs b ON b.id = bc.blog_id
+           WHERE bc.user_id = users.id AND bc.verified_at IS NOT NULL AND b.removed = 0
+         ) AS has_blogs
+  FROM users WHERE username = ? AND banned = 0`)
   .bind(username).first();
 
 app.get('/u/:username', async (c) => {
   const db = c.env.DB;
   const [stats, profile] = await Promise.all([getMeta(db, 'stats'), getProfile(db, c.req.param('username'))]);
   if (!profile) return notFound(c, stats);
-  const [{ results: comments }, { results: blogs }] = await db.batch([
-    db.prepare(`
-      SELECT c.id, c.post_id, c.body, c.created_at, p.title AS post_title
-      FROM comments c JOIN posts p ON p.id = c.post_id
-      WHERE c.user_id = ? AND c.deleted = 0 ORDER BY c.created_at DESC LIMIT 30`).bind(profile.id),
-    db.prepare(`
-      SELECT b.id, b.num, b.name, b.url, b.icon_key, bc.verified_at
-      FROM blog_claims bc JOIN blogs b ON b.id = bc.blog_id
-      WHERE bc.user_id = ? AND bc.verified_at IS NOT NULL AND b.removed = 0
-      ORDER BY bc.verified_at DESC`).bind(profile.id),
-  ]);
-  return c.html(userPage({ ...base(c, stats), profile, comments, blogs }));
+  const { results: comments } = await db.prepare(`
+    SELECT c.id, c.post_id, c.body, c.created_at, p.title AS post_title
+    FROM comments c JOIN posts p ON p.id = c.post_id
+    WHERE c.user_id = ? AND c.deleted = 0 ORDER BY c.created_at DESC LIMIT 30`).bind(profile.id).all();
+  return c.html(userPage({ ...base(c, stats), profile, comments }));
+});
+
+app.get('/u/:username/blogs', async (c) => {
+  const db = c.env.DB;
+  const [stats, profile] = await Promise.all([getMeta(db, 'stats'), getProfile(db, c.req.param('username'))]);
+  if (!profile) return notFound(c, stats);
+  const { results: blogs } = await db.prepare(`
+    SELECT b.id, b.num, b.name, b.url, b.icon_key, bc.verified_at
+    FROM blog_claims bc JOIN blogs b ON b.id = bc.blog_id
+    WHERE bc.user_id = ? AND bc.verified_at IS NOT NULL AND b.removed = 0
+    ORDER BY bc.verified_at DESC`).bind(profile.id).all();
+  return c.html(userBlogsPage({ ...base(c, stats), profile, blogs }));
 });
 
 app.get('/u/:username/upvoted', async (c) => {

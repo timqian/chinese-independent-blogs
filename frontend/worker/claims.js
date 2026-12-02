@@ -275,6 +275,7 @@ export function registerClaimRoutes(app) {
       .bind(blog.id, user.id).run();
     purgeBlogPage(c, num);
     purgePath(c, `/u/${user.username}`);
+    purgePath(c, `/u/${user.username}/blogs`);
     return c.redirect(`/b/${num}?claimed=1`, 303);
   });
 
@@ -292,6 +293,7 @@ export function registerClaimRoutes(app) {
     await db.prepare('DELETE FROM blog_claims WHERE blog_id = ? AND user_id = ?').bind(blog.id, user.id).run();
     purgeBlogPage(c, num);
     purgePath(c, `/u/${user.username}`);
+    purgePath(c, `/u/${user.username}/blogs`);
     return c.redirect(`/b/${num}?unclaimed=1`, 303);
   });
 }
