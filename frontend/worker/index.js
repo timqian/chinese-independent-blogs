@@ -44,14 +44,19 @@ const fromSnapshot = (b) => ({
 const toPost = (r) => ({
   id: r.id, url: r.url, title: r.title, summary: r.summary, published_at: r.published_at,
   score: r.score, comment_count: r.comment_count,
-  blog: { id: r.blog_id, num: r.num, name: r.name, icon: r.icon_key ? `/icons/${r.icon_key}` : undefined },
+  blog: {
+    id: r.blog_id, num: r.num, name: r.name, icon: r.icon_key ? `/icons/${r.icon_key}` : undefined,
+    owner: r.owner_username ?? undefined,
+  },
 });
 
 async function latestPosts(db, { cat = '', limit, offset = 0, userId = null }) {
   const { results } = await db.prepare(`
     SELECT p.id, p.url, p.title, p.summary, p.published_at, p.score, p.comment_count,
-           b.id AS blog_id, b.num, b.name, b.icon_key
+           b.id AS blog_id, b.num, b.name, b.icon_key, ou.username AS owner_username
     FROM posts p JOIN blogs b ON b.id = p.blog_id
+    LEFT JOIN blog_claims bc ON bc.blog_id = b.id AND bc.verified_at IS NOT NULL
+    LEFT JOIN users ou ON ou.id = bc.user_id AND ou.banned = 0
     WHERE b.removed = 0 AND b.dead_since IS NULL
       AND (? = '' OR b.categories LIKE ?)
       AND NOT EXISTS (
@@ -390,8 +395,10 @@ app.get('/u/:username/upvoted', async (c) => {
   if (!profile) return notFound(c, stats);
   const { results } = await db.prepare(`
     SELECT p.id, p.url, p.title, p.summary, p.published_at, p.score, p.comment_count,
-           b.id AS blog_id, b.num, b.name, b.icon_key
+           b.id AS blog_id, b.num, b.name, b.icon_key, ou.username AS owner_username
     FROM votes v JOIN posts p ON p.id = v.post_id JOIN blogs b ON b.id = p.blog_id
+    LEFT JOIN blog_claims bc ON bc.blog_id = b.id AND bc.verified_at IS NOT NULL
+    LEFT JOIN users ou ON ou.id = bc.user_id AND ou.banned = 0
     WHERE v.user_id = ? AND b.removed = 0 ORDER BY v.created_at DESC LIMIT 30`).bind(profile.id).all();
   const posts = results.map(toPost);
   return c.html(userUpvotedPage({ ...base(c, stats), profile, posts, voted: await postVotes(c, posts) }));
@@ -455,8 +462,10 @@ async function following(c) {
     db.prepare('SELECT COUNT(*) AS n FROM follows WHERE user_id = ?').bind(user.id),
     db.prepare(`
       SELECT p.id, p.url, p.title, p.summary, p.published_at, p.score, p.comment_count,
-             b.id AS blog_id, b.num, b.name, b.icon_key
+             b.id AS blog_id, b.num, b.name, b.icon_key, ou.username AS owner_username
       FROM follows f JOIN posts p ON p.blog_id = f.blog_id JOIN blogs b ON b.id = f.blog_id
+      LEFT JOIN blog_claims bc ON bc.blog_id = b.id AND bc.verified_at IS NOT NULL
+      LEFT JOIN users ou ON ou.id = bc.user_id AND ou.banned = 0
       WHERE f.user_id = ? AND b.removed = 0
       ORDER BY p.published_at DESC LIMIT ? OFFSET ?`).bind(user.id, FOLLOWING_PAGE_SIZE + 1, (page - 1) * FOLLOWING_PAGE_SIZE),
   ]);

@@ -231,7 +231,7 @@ function postItem(p, { now, folded, voted, next, showDate, rank }) {
     <div class="item-main">
       <a class="item-title" href="${safeHref(p.url)}" target="_blank" rel="noopener">${p.title || '(无标题)'}</a>
       <div class="meta">
-        <a class="who" href="/b/${p.blog.num}">${favicon(p.blog)}${p.blog.name}</a>
+        <span class="byline"><a class="who" href="/b/${p.blog.num}">${favicon(p.blog)}${p.blog.name}</a>${p.blog.owner ? html`<span class="by">by</span><a class="owner" href="/u/${p.blog.owner}" title="认领这个博客的博主">@${p.blog.owner}</a>` : ''}</span>
         <time datetime="${iso(p.published_at)}">${showDate ? timeAgo(p.published_at, now) : fTime.format(p.published_at * 1000)}</time>
         ${commentsLink(p)}
         ${folded ? html`<a class="more-from" href="/b/${p.blog.num}">同日另有 ${folded} 篇</a>` : ''}

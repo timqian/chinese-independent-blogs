@@ -419,6 +419,29 @@ main {
   align-items: center;
 }
 
+.meta .byline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  min-width: 0;
+}
+
+.meta .by {
+  color: var(--faint);
+}
+
+.meta .owner {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.meta .owner:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .meta time {
   font-variant-numeric: tabular-nums;
 }

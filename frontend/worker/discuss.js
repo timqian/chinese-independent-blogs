@@ -51,8 +51,10 @@ export async function hotPosts(db, userId = null) {
   const t = now();
   const { results } = await db.prepare(`
     SELECT p.id, p.url, p.title, p.summary, p.published_at, p.score, p.comment_count,
-           b.id AS blog_id, b.num, b.name, b.icon_key
+           b.id AS blog_id, b.num, b.name, b.icon_key, ou.username AS owner_username
     FROM posts p JOIN blogs b ON b.id = p.blog_id
+    LEFT JOIN blog_claims bc ON bc.blog_id = b.id AND bc.verified_at IS NOT NULL
+    LEFT JOIN users ou ON ou.id = bc.user_id AND ou.banned = 0
     WHERE (p.published_at > ? OR ((p.score > 0 OR p.comment_count > 0) AND p.published_at > ?))
       AND b.removed = 0 AND b.dead_since IS NULL
       AND NOT EXISTS (
