@@ -154,4 +154,23 @@
       apply();
     });
   }
+  // Destructive claim/unclaim actions ask first (the forms also work without JS)
+  document.addEventListener('submit', (e) => {
+    const form = e.target.closest('form[data-confirm]');
+    if (form && !confirm(form.dataset.confirm)) e.preventDefault();
+  });
+
+  // Copy the DNS/meta verification snippets
+  document.addEventListener('click', async (e) => {
+    const button = e.target.closest('[data-copy]');
+    if (!button) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      const label = button.textContent;
+      button.textContent = '已复制';
+      setTimeout(() => { button.textContent = label; }, 1500);
+    } catch {
+      // Clipboard unavailable (e.g. insecure origin); leave the text selectable
+    }
+  });
 })();

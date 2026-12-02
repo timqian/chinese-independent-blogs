@@ -4,6 +4,7 @@
 import { Hono } from 'hono';
 import blogsCsv from '../../blogs-original.csv';
 import { originCheck, registerAuthRoutes, requireUser, sessionMiddleware } from './auth.js';
+import { registerClaimRoutes } from './claims.js';
 import { buildSnapshot, crawlFavicons, crawlFeeds, repoStars, syncBlogs } from './crawl.js';
 import { announceNewBlogs, announceWeeklyTop, describeChat, telegramEnabled } from './telegram.js';
 import { hotPosts, registerDiscussRoutes, votedIds } from './discuss.js';
@@ -140,6 +141,7 @@ app.use('*', async (c, next) => {
 app.use('*', sessionMiddleware);
 registerAuthRoutes(app);
 registerDiscussRoutes(app);
+registerClaimRoutes(app);
 
 // ---------- pages ----------
 
@@ -206,16 +208,20 @@ async function discussions(c) {
       GROUP BY t.root_id HAVING last_at IS NOT NULL
       ORDER BY last_at DESC, t.root_id DESC LIMIT ? OFFSET ?
     )
-    SELECT act.root_id, act.last_at, c.id, c.parent_id, c.post_id, c.body, c.deleted, c.created_at,
-           u.username, u.avatar_url, p.title, p.comment_count
+    SELECT act.root_id, act.last_at, c.id, c.parent_id, c.post_id, c.user_id, c.body, c.deleted, c.created_at,
+           u.username, u.avatar_url, p.title, p.comment_count,
+           CASE WHEN bu.id IS NOT NULL THEN bc.user_id END AS owner_id
     FROM act JOIN tree t ON t.root_id = act.root_id
     JOIN comments c ON c.id = t.id JOIN users u ON u.id = c.user_id JOIN posts p ON p.id = c.post_id
+    JOIN blogs b ON b.id = p.blog_id
+    LEFT JOIN blog_claims bc ON bc.blog_id = b.id AND bc.verified_at IS NOT NULL
+    LEFT JOIN users bu ON bu.id = bc.user_id AND bu.banned = 0
     ORDER BY act.last_at DESC, act.root_id DESC, c.created_at ASC, c.id ASC`)
     .bind(DISCUSSION_PAGE_SIZE + 1, (page - 1) * DISCUSSION_PAGE_SIZE).all();
   const threads = new Map();
   for (const r of results) {
     if (!threads.has(r.root_id)) {
-      threads.set(r.root_id, { rootId: r.root_id, post: { id: r.post_id, title: r.title, comment_count: r.comment_count }, comments: [] });
+      threads.set(r.root_id, { rootId: r.root_id, post: { id: r.post_id, title: r.title, comment_count: r.comment_count, ownerId: r.owner_id ?? null }, comments: [] });
     }
     threads.get(r.root_id).comments.push(r);
   }
@@ -255,7 +261,14 @@ async function blog(c) {
     return notFound(c, stats, row?.removed ? 410 : 404);
   }
   const b = fromSnapshot(entry);
-  b.followers = (await c.env.DB.prepare('SELECT COUNT(*) AS n FROM follows WHERE blog_id = ?').bind(b.id).first()).n;
+  const [followerRow, owner] = await Promise.all([
+    c.env.DB.prepare('SELECT COUNT(*) AS n FROM follows WHERE blog_id = ?').bind(b.id).first(),
+    c.env.DB.prepare(`
+      SELECT u.id, u.username, u.avatar_url, bc.method
+      FROM blog_claims bc JOIN users u ON u.id = bc.user_id
+      WHERE bc.blog_id = ? AND bc.verified_at IS NOT NULL AND u.banned = 0`).bind(b.id).first(),
+  ]);
+  b.followers = followerRow.n;
   const user = c.get('user');
   const blocked = user
     ? Boolean(await c.env.DB.prepare('SELECT 1 FROM blocked_blogs WHERE user_id = ? AND blog_id = ?').bind(user.id, b.id).first())
@@ -267,7 +280,9 @@ async function blog(c) {
   if (page > 1 && !results.length) return notFound(c, stats);
   const posts = results.slice(0, BLOG_PAGE_SIZE);
   return c.html(blogPage({
-    ...base(c, stats), blog: b, page, posts,
+    ...base(c, stats), blog: b, owner, page, posts,
+    claimed: c.req.query('claimed') === '1',
+    unclaimed: c.req.query('unclaimed') === '1',
     refreshResult: c.req.query('refresh'),
     voted: await postVotes(c, posts),
     following: await followingNums(c),
@@ -307,7 +322,7 @@ async function postRoute(c) {
     .bind(parseInt(c.req.param('id'), 10)).first();
   if (!row) return notFound(c, stats);
   if (row.removed) return notFound(c, stats, 410);
-  const [{ results: morePosts }, { results: comments }] = await db.batch([
+  const [{ results: morePosts }, { results: comments }, { results: [ownerRow] }] = await db.batch([
     db.prepare(`
       SELECT id, title, published_at FROM posts WHERE blog_id = ? AND id != ?
       ORDER BY published_at DESC LIMIT 5`).bind(row.blog_id, row.id),
@@ -315,6 +330,9 @@ async function postRoute(c) {
       SELECT c.id, c.parent_id, c.user_id, c.body, c.score, c.deleted, c.created_at, u.username, u.avatar_url
       FROM comments c JOIN users u ON u.id = c.user_id
       WHERE c.post_id = ? ORDER BY c.score DESC, c.created_at ASC`).bind(row.id),
+    db.prepare(`
+      SELECT bc.user_id FROM blog_claims bc JOIN users u ON u.id = bc.user_id
+      WHERE bc.blog_id = ? AND bc.verified_at IS NOT NULL AND u.banned = 0`).bind(row.blog_id),
   ]);
   const focus = c.req.param('cid') ? parseInt(c.req.param('cid'), 10) : null;
   if (focus && !comments.some((cm) => cm.id === focus && !cm.deleted)) return notFound(c, stats);
@@ -322,7 +340,7 @@ async function postRoute(c) {
   return c.html(postPage({
     ...base(c, stats), morePosts, comments,
     post: row,
-    blog: { id: row.blog_id, num: row.num, name: row.name, url: row.blog_url, icon: row.icon_key ? `/icons/${row.icon_key}` : undefined },
+    blog: { id: row.blog_id, num: row.num, name: row.name, url: row.blog_url, icon: row.icon_key ? `/icons/${row.icon_key}` : undefined, ownerId: ownerRow?.user_id ?? null },
     voted: await votedIds(db, 'votes', 'post_id', userId, [row.id]),
     commentVoted: await votedIds(db, 'comment_votes', 'comment_id', userId, comments.map((cm) => cm.id)),
     error: c.req.query('error')?.slice(0, 100),
@@ -393,7 +411,7 @@ app.get('/notifications', async (c) => {
   if (!user) return c.redirect('/login?next=/notifications');
   const db = c.env.DB;
   const { results: items } = await db.prepare(`
-    SELECT n.id, n.created_at, n.read_at, c.id AS comment_id, c.body, c.post_id,
+    SELECT n.id, n.type, n.created_at, n.read_at, c.id AS comment_id, c.body, c.post_id,
            u.username AS actor, u.avatar_url AS actor_avatar, p.title AS post_title
     FROM notifications n
     JOIN comments c ON c.id = n.comment_id

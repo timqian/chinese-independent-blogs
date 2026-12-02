@@ -208,7 +208,12 @@ export function registerDiscussRoutes(app) {
 
     if (!body) return error('评论不能为空。');
     if (body.length > COMMENT_MAX_LENGTH) return error(`评论最多 ${COMMENT_MAX_LENGTH} 个字。`);
-    const post = await db.prepare('SELECT id FROM posts WHERE id = ?').bind(postId).first();
+    const post = await db.prepare(`
+      SELECT p.id, CASE WHEN o.id IS NOT NULL THEN bc.user_id END AS owner_id
+      FROM posts p
+      LEFT JOIN blog_claims bc ON bc.blog_id = p.blog_id AND bc.verified_at IS NOT NULL
+      LEFT JOIN users o ON o.id = bc.user_id AND o.banned = 0
+      WHERE p.id = ?`).bind(postId).first();
     if (!post) return c.text('Not found', 404);
     let parent = null;
     if (parentId) {
@@ -226,10 +231,17 @@ export function registerDiscussRoutes(app) {
         .bind(postId, parentId, user.id, body, t),
       db.prepare('UPDATE posts SET comment_count = comment_count + 1 WHERE id = ?').bind(postId),
     ]);
-    // Tell the parent comment's author about the reply (not when replying to yourself)
-    if (parent && !parent.deleted && parent.user_id !== user.id) {
-      await db.prepare("INSERT INTO notifications (user_id, type, comment_id, created_at) VALUES (?, 'reply', ?, ?)")
-        .bind(parent.user_id, inserted.id, t).run();
+    // Tell the parent comment's author about the reply, and the blog's verified
+    // owner about any new comment (not when either is the commenter themself).
+    const notices = [];
+    if (parent && !parent.deleted && parent.user_id !== user.id) notices.push([parent.user_id, 'reply']);
+    if (post.owner_id && post.owner_id !== user.id && !notices.some(([uid]) => uid === post.owner_id)) {
+      notices.push([post.owner_id, 'blog_comment']);
+    }
+    if (notices.length) {
+      await db.batch(notices.map(([uid, type]) => db.prepare(
+        'INSERT INTO notifications (user_id, type, comment_id, created_at) VALUES (?, ?, ?, ?)'
+      ).bind(uid, type, inserted.id, t)));
     }
     purgePostPage(c, postId);
     purgePage(c, `/u/${user.username}`);

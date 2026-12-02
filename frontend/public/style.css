@@ -1663,3 +1663,135 @@ a.followers:hover {
   align-self: center;
   margin-bottom: 0;
 }
+
+/* ---------- blog claims ---------- */
+.bp-title .claimed-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.bp-title .claim-link {
+  color: var(--muted);
+}
+
+.bp-title .claimed-link:hover,
+.bp-title .claim-link:hover {
+  text-decoration: underline;
+}
+
+.badge.author {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.claim-message {
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.claim-page {
+  max-width: 640px;
+}
+
+.claim-blog {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.claim-blog a {
+  font-weight: 600;
+}
+
+.claim-blog .note {
+  display: block;
+  margin-top: 2px;
+}
+
+.claim-method {
+  margin: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.claim-method h2 {
+  font-size: 1rem;
+  margin: 18px 0 8px;
+}
+
+.claim-fields {
+  margin: 10px 0;
+  display: grid;
+  gap: 6px;
+}
+
+.claim-fields div {
+  display: flex;
+  gap: 12px;
+}
+
+.claim-fields dt {
+  flex: none;
+  width: 5.5em;
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+.claim-fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.claim-fields code,
+.claim-method pre {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.claim-method pre {
+  background: var(--surface);
+  padding: 10px 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.claim-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.claim-ok {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.copy-btn {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: var(--faint);
+  color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .claim-fields div {
+    display: block;
+  }
+
+  .claim-fields dt {
+    width: auto;
+  }
+}

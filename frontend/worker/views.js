@@ -186,7 +186,7 @@ ${jsonLd.map(jsonLdScript)}
     </nav>
     <div class="account"><a class="search" href="/blogs" title="搜索博客" aria-label="搜索博客"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>${user
       ? html`${user.username
-        ? html`<a class="inbox" href="/notifications" title="${user.unread ? `${user.unread} 条未读回复` : '消息'}" aria-label="${user.unread ? `${user.unread} 条未读回复` : '消息'}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>${user.unread ? html`<span class="unread">${user.unread > 99 ? '99+' : user.unread}</span>` : ''}</a>
+        ? html`<a class="inbox" href="/notifications" title="${user.unread ? `${user.unread} 条未读消息` : '消息'}" aria-label="${user.unread ? `${user.unread} 条未读消息` : '消息'}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>${user.unread ? html`<span class="unread">${user.unread > 99 ? '99+' : user.unread}</span>` : ''}</a>
               <a class="me" href="/u/${user.username}" title="${user.username}" aria-label="${user.username}">${userAvatar(user)}</a>`
         : html`<a href="/settings">设置用户名</a>`}`
       : html`<a href="/login?next=${encodeURIComponent(path)}" rel="nofollow">登录</a>`}</div>
@@ -302,7 +302,7 @@ export function hotPage({ site, stats, user, voted, posts, page, hasMore, now, o
 
 // A comment and its replies as a nested thread, with the post it belongs to.
 // `comments` holds the whole thread (or post) in chronological order.
-function discussionThread({ post, comments, rootId, now }) {
+function discussionThread({ post, comments, rootId, now, ownerId = post.ownerId }) {
   const children = new Map();
   for (const c of comments) {
     const key = c.parent_id ?? 0;
@@ -316,6 +316,7 @@ function discussionThread({ post, comments, rootId, now }) {
     return html`<div class="d-comment">
       <div class="d-head">
         ${c.deleted ? html`<span class="d-user">[已删除]</span>` : html`<a class="d-user" href="/u/${c.username}">${userAvatar({ username: c.username, avatar_url: c.avatar_url })}${c.username}</a>`}
+        ${!c.deleted && ownerId && c.user_id === ownerId ? html`<span class="badge author" title="这个博客的博主">博主</span>` : ''}
         <a class="d-time" href="/p/${post.id}/c/${c.id}" title="这条评论的链接"><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>
       </div>
       ${c.deleted ? '' : html`<div class="d-body">${c.body.trim().replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n')}</div>`}
@@ -414,7 +415,7 @@ export function directoryPage({ site, stats, user, following, blogs, view, now }
 
 // ---------- blog page (/b/:num) ----------
 
-export function blogPage({ site, stats, user, voted, following, blocked, blog, posts, page, hasMore, now, refreshResult }) {
+export function blogPage({ site, stats, user, voted, following, blocked, blog, owner, claimed, unclaimed, posts, page, hasMore, now, refreshResult }) {
   const base = `/b/${blog.num}`;
   const path = page > 1 ? `${base}/page/${page}` : base;
   const latest = posts[0]?.title;
@@ -448,7 +449,9 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, p
     body: html`
       <article class="blog-page">
         <header class="bp-head">${avatar(blog, 'lg')}
-          <div class="bp-title"><h1>${blog.name}</h1><a href="${safeHref(blog.url)}" target="_blank" rel="noopener">${host(blog.url)} ↗</a>${blog.feed ? html` · <a href="${safeHref(blog.feed)}" target="_blank" rel="noopener nofollow">RSS</a>` : ''}</div>
+          <div class="bp-title"><h1>${blog.name}</h1><a href="${safeHref(blog.url)}" target="_blank" rel="noopener">${host(blog.url)} ↗</a>${blog.feed ? html` · <a href="${safeHref(blog.feed)}" target="_blank" rel="noopener nofollow">RSS</a>` : ''}${owner
+            ? html` · <a class="claimed-link" href="${user?.id === owner.id ? `/b/${blog.num}/claim` : `/u/${owner.username}`}">✓ 已认领${user?.id === owner.id ? ' · 管理' : ` · @${owner.username}`}</a>`
+            : html` · <a class="claim-link" href="/b/${blog.num}/claim">认领这个博客</a>`}</div>
           <div class="bp-actions">
             ${followButton(blog, following, path, { showZero: true })}
             ${user ? html`<form class="inline-form" method="post" action="/block">
@@ -457,6 +460,8 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, p
             </form>` : ''}
           </div>
         </header>
+        ${claimed ? html`<p class="claim-message" role="status">认领成功。你在本博客文章下的评论会显示「博主」标识。</p>` : ''}
+        ${unclaimed ? html`<p class="claim-message" role="status">已取消认领。</p>` : ''}
         ${blog.tags.length ? html`<div class="tags">${blog.tags.map((t) => html`<span class="tag">${t}</span>`)}</div>` : ''}
         <div class="bp-pulse">
           <div class="label"><span>${status}</span><span>近 12 个月 ${blog.monthly ? `${total} 篇` : '—'}</span></div>
@@ -481,6 +486,89 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, p
   });
 }
 
+// ---------- claim a blog (/b/:num/claim) ----------
+
+export function claimPage({ site, stats, user, blog, owner, claim, githubShortcut, error, expired }) {
+  const base = `/b/${blog.num}`;
+  let hostname = host(blog.url);
+  try { hostname = new URL(blog.url).hostname; } catch { /* keep host() */ }
+  const dnsName = `_indi.${hostname}`;
+  const altDnsName = hostname.toLowerCase().startsWith('www.') ? `_indi.${hostname.slice(4)}` : '';
+  // Many DNS providers append the zone themselves and only want the subdomain
+  const relativeDns = hostname.toLowerCase().startsWith('www.') ? '_indi.www' : '_indi';
+  const token = claim?.token ?? '';
+  const dnsValue = `indi-verify=${token}`;
+  const metaTag = `<meta name="indi-site-verification" content="${token}">`;
+  const method = owner?.method ?? claim?.method;
+  const methodName = { dns: 'DNS TXT', meta: 'HTML meta 标签', github: 'GitHub Pages' }[method] ?? '—';
+  const isOwner = Boolean(owner && owner.id === user.id);
+  const someoneElse = Boolean(owner && owner.id !== user.id);
+  return layout({
+    site, stats, user, path: `${base}/claim`, noindex: true, nav: 'blogs',
+    title: `认领 ${blog.name} · ${SITE_NAME}`,
+    description: `认领 ${blog.name}，验证博客所有权。`,
+    body: html`
+      <div class="claim-page">
+        <h1 class="page-title">认领 ${blog.name}</h1>
+        <div class="claim-blog">
+          ${avatar(blog, 'lg')}
+          <div>
+            <a href="${base}">${blog.name}</a>
+            <span class="note"><a href="${safeHref(blog.url)}" target="_blank" rel="noopener">${host(blog.url)} ↗</a></span>
+          </div>
+        </div>
+        ${error ? html`<p class="form-error" role="alert">${error}</p>` : ''}
+        ${expired ? html`<p class="form-error" role="alert">验证码已过期，已经为你生成新的验证码。</p>` : ''}
+        ${someoneElse ? html`
+          <p>这个博客已经由 <a href="/u/${owner.username}">@${owner.username}</a> 认领。</p>
+          <p class="note">如果这是你的博客但被错误认领，请联系管理员处理。</p>
+        ` : isOwner ? html`
+          <p class="claim-ok">✓ 你已认领这个博客。</p>
+          <dl class="claim-fields">
+            <div><dt>验证方式</dt><dd>${methodName}</dd></div>
+            <div><dt>认领时间</dt><dd>${fDate.format((owner.verified_at ?? claim?.verified_at) * 1000)}</dd></div>
+          </dl>
+          <div class="claim-actions">
+            <a class="btn" href="${base}">查看博客页</a>
+            <form method="post" action="${base}/claim/delete" data-confirm="取消后，博客页的「已认领」标识和评论里的「博主」标识会消失。确定吗？">
+              <button type="submit" class="btn">取消认领</button>
+            </form>
+          </div>
+        ` : claim ? html`
+          <p>认领后，博客页会显示你的账号，你在该博客文章下的评论会带有「博主」标识，新评论也会通过站内信通知你。</p>
+          <p class="note">下面几种方式任选一种，验证码 7 天内有效。一直无法验证（例如博客已经打不开、域名已过期）请联系管理员处理。</p>
+          <section class="claim-method">
+            <h2>方式一：DNS TXT（推荐）</h2>
+            <p>在域名 DNS 里添加一条 TXT 记录。博客打不开时也可以用这种方式验证。</p>
+            <dl class="claim-fields">
+              <div><dt>记录名</dt><dd><code>${dnsName}</code>（有的服务商自动补域名，只填 <code>${relativeDns}</code>）</dd></div>
+              <div><dt>记录类型</dt><dd>TXT</dd></div>
+              <div><dt>记录值</dt><dd><code>${dnsValue}</code> <button type="button" class="copy-btn" data-copy="${dnsValue}">复制</button></dd></div>
+            </dl>
+            ${altDnsName ? html`<p class="note">博客用 www 时，也可以把记录名设为 <code>_indi</code>（完整域名 <code>${altDnsName}</code>）。</p>` : ''}
+            <p class="note">DNS 修改可能需要几分钟到几小时生效。</p>
+          </section>
+          <section class="claim-method">
+            <h2>方式二：HTML meta 标签</h2>
+            <p>把下面这行加到博客首页的 <code>&lt;head&gt;</code> 里：</p>
+            <pre><code>${metaTag}</code></pre>
+            <p><button type="button" class="copy-btn" data-copy="${metaTag}">复制标签</button></p>
+          </section>
+          ${githubShortcut ? html`<section class="claim-method">
+            <h2>方式三：GitHub Pages</h2>
+            <p>这个博客是 <code>${hostname}</code>，对应你的 GitHub 账号 <code>@${user.github_login}</code>，直接点下面的验证即可。</p>
+          </section>` : ''}
+          <form method="post" action="${base}/claim/verify" class="claim-actions">
+            <button type="submit" class="btn primary">我已完成，验证</button>
+          </form>
+          <form method="post" action="${base}/claim/delete" class="inline-form">
+            <button type="submit" class="link-button">取消认领申请</button>
+          </form>
+        ` : html`<p>认领信息已失效，请<a href="${base}/claim">刷新页面</a>。</p>`}
+      </div>`,
+  });
+}
+
 // ---------- post page (/p/:id) ----------
 
 // Plain text with blank-line paragraphs; URLs become links that pass no SEO weight
@@ -499,7 +587,7 @@ function replyForm(postId, parentId) {
   </form>`;
 }
 
-function commentTree(comments, { post, user, voted, now }) {
+function commentTree(comments, { post, user, voted, now, ownerId }) {
   const children = new Map();
   for (const c of comments) {
     const key = c.parent_id ?? 0;
@@ -516,6 +604,7 @@ function commentTree(comments, { post, user, voted, now }) {
       <div class="c-head">
         ${c.deleted || own ? '' : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票' })}
         ${c.deleted ? html`<span class="c-user">[已删除]</span>` : html`<a class="c-user" href="/u/${c.username}">${userAvatar(c)}${c.username}</a>`}
+        ${!c.deleted && ownerId && c.user_id === ownerId ? html`<span class="badge author" title="这个博客的博主">博主</span>` : ''}
         <a class="c-time" href="/p/${post.id}/c/${c.id}"><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>
       </div>
       ${c.deleted ? '' : html`<div class="c-body">${formatBody(c.body)}</div>
@@ -572,7 +661,7 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
       breadcrumbs(site, [[SITE_NAME, '/'], [blog.name, `/b/${blog.num}`], [post.title || '(无标题)', path]]),
     ],
     body: focused ? html`
-      ${discussionThread({ post, comments, rootId: focused.id, now })}` : html`
+      ${discussionThread({ post, comments, rootId: focused.id, now, ownerId: blog.ownerId })}` : html`
       <article class="post-page">
         <div class="pp-title">
           ${postVote(post, voted, path)}
@@ -592,7 +681,7 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
         ? user.username ? replyForm(post.id) : html`<p class="empty-note"><a href="/settings?next=${encodeURIComponent(path)}">设置用户名</a>后就可以参与讨论。</p>`
         : html`<p class="login-prompt"><a class="btn" href="/login?next=${encodeURIComponent(path)}" rel="nofollow">登录后参与讨论</a></p>`}
           </div>
-          ${comments.length ? commentTree(comments, { post, user, voted: commentVoted, now }) : html`<p class="empty-note">还没有评论，来说第一句吧。</p>`}
+          ${comments.length ? commentTree(comments, { post, user, voted: commentVoted, now, ownerId: blog.ownerId }) : html`<p class="empty-note">还没有评论，来说第一句吧。</p>`}
         </section>
         ${morePosts.length ? html`<section>
           <h2 class="section-title">${blog.name} 的其他文章</h2>
@@ -665,20 +754,20 @@ export function notificationsPage({ site, stats, user, items, now }) {
   return layout({
     site, stats, user, path: '/notifications', noindex: true,
     title: `消息 · ${SITE_NAME}`,
-    description: '回复你的评论。',
+    description: '回复你的评论，或评论你的博客。',
     body: html`
       <h1 class="page-title">消息</h1>
       ${items.length
         ? html`<ul class="notifications">${items.map((n) => html`<li class="${n.read_at ? '' : 'is-unread'}">
             <div class="c-head">
-              <a class="c-user" href="/u/${n.actor}">${userAvatar({ username: n.actor, avatar_url: n.actor_avatar })}${n.actor}</a> 回复了你 ·
+              <a class="c-user" href="/u/${n.actor}">${userAvatar({ username: n.actor, avatar_url: n.actor_avatar })}${n.actor}</a> ${n.type === 'blog_comment' ? '评论了你的博客' : '回复了你'} ·
               <a href="/p/${n.post_id}#c${n.comment_id}"><time datetime="${iso(n.created_at)}">${timeAgo(n.created_at, now)}</time></a>
               ${n.read_at ? '' : html`<span class="new-dot">新</span>`}
             </div>
             <a class="n-body" href="/p/${n.post_id}#c${n.comment_id}">${n.body.length > 140 ? `${n.body.slice(0, 140)}…` : n.body}</a>
             <div class="n-post">在《<a href="/p/${n.post_id}">${n.post_title || '(无标题)'}</a>》下</div>
           </li>`)}</ul>`
-        : html`<div class="empty"><h2>还没有消息</h2>有人回复你的评论时，会在这里通知你。</div>`}`,
+        : html`<div class="empty"><h2>还没有消息</h2>有人回复你的评论或评论你认领的博客时，会在这里通知你。</div>`}`,
   });
 }
 
