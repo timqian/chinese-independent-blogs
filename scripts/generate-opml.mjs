@@ -62,4 +62,4 @@ writeFileSync(
   OPML_FILE,
   `<?xml version="1.0" encoding="UTF-8"?><opml version="1.0"><head><title>中文独立博客列表</title></head><body>${folders}</body></opml>`,
 );
-console.log(`feed.opml: ${rows.length} feeds in ${ordered.length} folders`);
+console.log(`feed.opml: ${rows.length} feeds in ${ordered.length} folders`); 
