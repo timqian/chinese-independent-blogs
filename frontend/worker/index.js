@@ -429,18 +429,19 @@ app.get('/b/:num{[0-9]+}/followers', async (c) => {
   return c.html(blogFollowersPage({ ...base(c, stats), blog, people }));
 });
 
-// Replies to your comments. Viewing the page marks them all read.
+// Replies to your comments, comments on your blog, and upvotes. Viewing the
+// page marks them all read.
 app.get('/notifications', async (c) => {
   const user = c.get('user');
   if (!user) return c.redirect('/login?next=/notifications');
   const db = c.env.DB;
   const { results: items } = await db.prepare(`
-    SELECT n.id, n.type, n.created_at, n.read_at, c.id AS comment_id, c.body, c.post_id,
+    SELECT n.id, n.type, n.created_at, n.read_at, n.post_id, n.comment_id, c.body,
            u.username AS actor, u.avatar_url AS actor_avatar, p.title AS post_title
     FROM notifications n
-    JOIN comments c ON c.id = n.comment_id
-    JOIN users u ON u.id = c.user_id
-    JOIN posts p ON p.id = c.post_id
+    LEFT JOIN comments c ON c.id = n.comment_id
+    JOIN users u ON u.id = COALESCE(n.actor_id, c.user_id)
+    JOIN posts p ON p.id = COALESCE(n.post_id, c.post_id)
     WHERE n.user_id = ? ORDER BY n.created_at DESC LIMIT 100`).bind(user.id).all();
   if (user.unread) {
     await db.prepare('UPDATE notifications SET read_at = ? WHERE user_id = ? AND read_at IS NULL').bind(nowSec(), user.id).run();

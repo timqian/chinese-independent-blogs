@@ -771,24 +771,32 @@ export function userUpvotedPage({ site, stats, user, profile, posts, voted, now 
 
 // ---------- notifications (/notifications) ----------
 
+const NOTIFICATION_ACTION = {
+  reply: '回复了你',
+  blog_comment: '评论了你的博客',
+  comment_vote: '赞了你的评论',
+  post_vote: '赞了你的文章',
+};
+
 export function notificationsPage({ site, stats, user, items, now }) {
+  const href = (n) => (n.comment_id ? `/p/${n.post_id}#c${n.comment_id}` : `/p/${n.post_id}`);
   return layout({
     site, stats, user, path: '/notifications', noindex: true,
     title: `消息 · ${SITE_NAME}`,
-    description: '回复你的评论，或评论你的博客。',
+    description: '回复你的评论、评论你的博客，或给你的文章和评论点赞。',
     body: html`
       <h1 class="page-title">消息</h1>
       ${items.length
         ? html`<ul class="notifications">${items.map((n) => html`<li class="${n.read_at ? '' : 'is-unread'}">
             <div class="c-head">
-              <a class="c-user" href="/u/${n.actor}">${userAvatar({ username: n.actor, avatar_url: n.actor_avatar })}${n.actor}</a> ${n.type === 'blog_comment' ? '评论了你的博客' : '回复了你'} ·
-              <a href="/p/${n.post_id}#c${n.comment_id}"><time datetime="${iso(n.created_at)}">${timeAgo(n.created_at, now)}</time></a>
+              <a class="c-user" href="/u/${n.actor}">${userAvatar({ username: n.actor, avatar_url: n.actor_avatar })}${n.actor}</a> ${NOTIFICATION_ACTION[n.type] ?? '有新消息'} ·
+              <a href="${href(n)}"><time datetime="${iso(n.created_at)}">${timeAgo(n.created_at, now)}</time></a>
               ${n.read_at ? '' : html`<span class="new-dot">新</span>`}
             </div>
-            <a class="n-body" href="/p/${n.post_id}#c${n.comment_id}">${n.body.length > 140 ? `${n.body.slice(0, 140)}…` : n.body}</a>
-            <div class="n-post">在《<a href="/p/${n.post_id}">${n.post_title || '(无标题)'}</a>》下</div>
+            ${n.body ? html`<a class="n-body" href="${href(n)}">${n.body.length > 140 ? `${n.body.slice(0, 140)}…` : n.body}</a>` : ''}
+            <div class="n-post">${n.type === 'post_vote' ? '《' : '在《'}<a href="/p/${n.post_id}">${n.post_title || '(无标题)'}</a>》${n.type === 'post_vote' ? '' : '下'}</div>
           </li>`)}</ul>`
-        : html`<div class="empty"><h2>还没有消息</h2>有人回复你的评论或评论你认领的博客时，会在这里通知你。</div>`}`,
+        : html`<div class="empty"><h2>还没有消息</h2>有人回复你的评论、评论你认领的博客，或给你的文章和评论点赞时，会在这里通知你。</div>`}`,
   });
 }
 
