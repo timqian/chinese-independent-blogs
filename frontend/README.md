@@ -67,9 +67,16 @@ npx wrangler login
 npx wrangler d1 create independent-blogs   # 把输出的 database_id 填进 wrangler.jsonc
 npx wrangler secret put ADMIN_TOKEN
 # 在 wrangler.jsonc 里把 SITE_URL 设为正式域名（canonical、sitemap、RSS 都用它）
-npm run deploy                              # 执行远程迁移并部署
+npm run deploy                              # 本地手动执行远程迁移并部署
 curl -N -X POST -H "Authorization: Bearer <token>" "https://<域名>/api/admin/crawl?all=1&favicons=all"   # 首次全量抓取
 ```
+
+推送到 master 时，`.github/workflows/deploy.yml` 会自动执行 D1 迁移并部署（改动 `frontend/` 或 `scripts/lib/` 时触发，也可手动运行）。仓库的 Actions secrets 需要配置：
+
+- `CLOUDFLARE_API_TOKEN`：API token，权限为 Workers Scripts: Edit、D1: Edit、Workers Routes: Edit、Zone: Read，账号资源选当前账号，Zone 资源选站点域名。
+- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账号 ID（`npx wrangler whoami` 可以查看）。
+
+Worker 的 secrets（如 `ADMIN_TOKEN`）保存在 Cloudflare，不需要放进 GitHub。
 
 之后定时任务每小时抓取「到期」的博客：30 天内有更新的每 1 小时，一年内有更新的每 3 小时，其余每 12 小时。抓取失败不到 1 天的保持原频率（可能只是临时故障），1–7 天 12 小时一次；连续 7 天失败标记为「疑似失效」，3 天一次，30 天后 7 天一次；超过 90 天标记为「已失效」，每 90 天检查一次（博客可能复活）。恢复后自动回到正常频率；在 CSV 里改了 feed 地址会立即重新抓取。临时错误（网络错误、429、5xx）会在同一轮里重试一次。手动抓取不带 `all=1` 时也只抓到期的博客。域名在 Cloudflare 的话，在 Worker 的 Settings → Domains & Routes 里添加自定义域名即可。
 

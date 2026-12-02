@@ -1,0 +1,47 @@
+name: Deploy site
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      # Worker, assets, migrations and Wrangler config
+      - 'frontend/worker/**'
+      - 'frontend/public/**'
+      - 'frontend/migrations/**'
+      - 'frontend/wrangler.jsonc'
+      - 'frontend/package.json'
+      - 'frontend/package-lock.json'
+      # Shared RSS parsing used by the Worker
+      - 'scripts/lib/**'
+
+# One deploy at a time; keep the newest queued run
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Apply D1 migrations
+        run: npx wrangler d1 migrations apply independent-blogs --remote
+      - name: Deploy Worker
+        run: npx wrangler deploy
