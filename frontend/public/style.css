@@ -1104,6 +1104,20 @@ main {
   border-top: 1px solid var(--line);
 }
 
+/* Claimed blogs shown on the profile page */
+.user-blogs .section-title {
+  margin-bottom: 4px;
+}
+
+.user-blogs .blog {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+}
+
+.user-blogs-manage {
+  font-size: 0.78rem;
+  padding: 3px 10px;
+}
+
 /* ---------- notifications ---------- */
 .notifications {
   list-style: none;

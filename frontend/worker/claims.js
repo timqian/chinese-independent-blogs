@@ -163,11 +163,12 @@ function notFound(c, stats, status = 404) {
   }), status);
 }
 
-// Drop the cached anonymous copy of the blog page so a new owner badge shows.
-function purgeBlogPage(c, num) {
-  const url = new URL(`/b/${num}`, c.req.url).href;
+// Drop cached anonymous copies so a new owner badge or profile entry shows.
+function purgePath(c, path) {
+  const url = new URL(path, c.req.url).href;
   c.executionCtx.waitUntil(caches.default.delete(new Request(url)).catch(() => {}));
 }
+const purgeBlogPage = (c, num) => purgePath(c, `/b/${num}`);
 
 function claimView(c, stats, blog, { owner = null, claim = null, error = null, expired = false } = {}) {
   return claimPage({
@@ -273,6 +274,7 @@ export function registerClaimRoutes(app) {
     await db.prepare('DELETE FROM blog_claims WHERE blog_id = ? AND user_id <> ? AND verified_at IS NULL')
       .bind(blog.id, user.id).run();
     purgeBlogPage(c, num);
+    purgePath(c, `/u/${user.username}`);
     return c.redirect(`/b/${num}?claimed=1`, 303);
   });
 
@@ -289,6 +291,7 @@ export function registerClaimRoutes(app) {
     const user = c.get('user');
     await db.prepare('DELETE FROM blog_claims WHERE blog_id = ? AND user_id = ?').bind(blog.id, user.id).run();
     purgeBlogPage(c, num);
+    purgePath(c, `/u/${user.username}`);
     return c.redirect(`/b/${num}?unclaimed=1`, 303);
   });
 }

@@ -360,11 +360,18 @@ app.get('/u/:username', async (c) => {
   const db = c.env.DB;
   const [stats, profile] = await Promise.all([getMeta(db, 'stats'), getProfile(db, c.req.param('username'))]);
   if (!profile) return notFound(c, stats);
-  const { results: comments } = await db.prepare(`
-    SELECT c.id, c.post_id, c.body, c.created_at, p.title AS post_title
-    FROM comments c JOIN posts p ON p.id = c.post_id
-    WHERE c.user_id = ? AND c.deleted = 0 ORDER BY c.created_at DESC LIMIT 30`).bind(profile.id).all();
-  return c.html(userPage({ ...base(c, stats), profile, comments }));
+  const [{ results: comments }, { results: blogs }] = await db.batch([
+    db.prepare(`
+      SELECT c.id, c.post_id, c.body, c.created_at, p.title AS post_title
+      FROM comments c JOIN posts p ON p.id = c.post_id
+      WHERE c.user_id = ? AND c.deleted = 0 ORDER BY c.created_at DESC LIMIT 30`).bind(profile.id),
+    db.prepare(`
+      SELECT b.id, b.num, b.name, b.url, b.icon_key, bc.verified_at
+      FROM blog_claims bc JOIN blogs b ON b.id = bc.blog_id
+      WHERE bc.user_id = ? AND bc.verified_at IS NOT NULL AND b.removed = 0
+      ORDER BY bc.verified_at DESC`).bind(profile.id),
+  ]);
+  return c.html(userPage({ ...base(c, stats), profile, comments, blogs }));
 });
 
 app.get('/u/:username/upvoted', async (c) => {

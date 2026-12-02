@@ -717,14 +717,26 @@ function userHeader(profile, tab, user) {
   </nav>`;
 }
 
-export function userPage({ site, stats, user, profile, comments, now }) {
+export function userPage({ site, stats, user, profile, comments, blogs = [], now }) {
   return layout({
     site, stats, user, path: `/u/${profile.username}`,
     title: `${profile.username} · ${SITE_NAME}`,
-    description: `${profile.username} 在 ${SITE_NAME} 的评论。`,
-    noindex: comments.length === 0,
+    description: `${profile.username} 在 ${SITE_NAME} 的评论${blogs.length ? '和认领的博客' : ''}。`,
+    noindex: comments.length === 0 && blogs.length === 0,
     body: html`
       ${userHeader(profile, 'comments', user)}
+      ${blogs.length ? html`<section class="user-blogs">
+        <h2 class="section-title">认领的博客</h2>
+        <ul class="blogs">
+          ${blogs.map((b) => html`<li class="blog">
+            ${avatar({ id: b.id, name: b.name, icon: b.icon_key ? `/icons/${b.icon_key}` : undefined })}
+            <div class="blog-main"><a class="blog-name" href="/b/${b.num}">${b.name}</a>
+              <div class="blog-sub">${host(b.url)} · ${fDate.format(b.verified_at * 1000)} 认领</div>
+            </div>
+            ${user?.id === profile.id ? html`<a class="btn user-blogs-manage" href="/b/${b.num}/claim">管理</a>` : ''}
+          </li>`)}
+        </ul>
+      </section>` : ''}
       ${comments.length
         ? html`<ul class="user-comments">${comments.map((c) => html`<li>
             <div class="c-head"><a href="/p/${c.post_id}#c${c.id}">${timeAgo(c.created_at, now)}</a> · 评论于 <a href="/p/${c.post_id}">${c.post_title || '(无标题)'}</a></div>
