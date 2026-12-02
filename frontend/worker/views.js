@@ -448,10 +448,15 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, o
     ],
     body: html`
       <article class="blog-page">
-        <header class="bp-head">${avatar(blog, 'lg')}
-          <div class="bp-title"><h1>${blog.name}</h1><a href="${safeHref(blog.url)}" target="_blank" rel="noopener">${host(blog.url)} ↗</a>${blog.feed ? html` · <a href="${safeHref(blog.feed)}" target="_blank" rel="noopener nofollow">RSS</a>` : ''}${owner
-            ? html` · <a class="claimed-link" href="${user?.id === owner.id ? `/b/${blog.num}/claim` : `/u/${owner.username}`}">✓ 已认领${user?.id === owner.id ? ' · 管理' : ` · @${owner.username}`}</a>`
-            : html` · <a class="claim-link" href="/b/${blog.num}/claim">认领这个博客</a>`}</div>
+        <header class="bp-head"><a class="bp-avatar" href="${safeHref(blog.url)}" target="_blank" rel="noopener" title="${host(blog.url)} ↗" aria-hidden="true" tabindex="-1">${avatar(blog, 'lg')}</a>
+          <div class="bp-title">
+            <h1><a class="bp-name-link" href="${safeHref(blog.url)}" target="_blank" rel="noopener" title="${host(blog.url)} ↗">${blog.name}</a>${blog.feed
+              ? html`<a class="bp-rss" href="${safeHref(blog.feed)}" target="_blank" rel="noopener nofollow" title="RSS" aria-label="RSS"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>`
+              : ''}</h1>
+            ${owner
+              ? html`<span class="bp-byline">by <a href="${user?.id === owner.id ? `/b/${blog.num}/claim` : `/u/${owner.username}`}" title="${user?.id === owner.id ? '管理这个博客的认领' : `查看 @${owner.username} 的主页`}">@${owner.username}</a></span>`
+              : html`<a class="claim-link" href="/b/${blog.num}/claim">认领这个博客</a>`}
+          </div>
           <div class="bp-actions">
             ${followButton(blog, following, path, { showZero: true })}
             ${user ? html`<form class="inline-form" method="post" action="/block">
