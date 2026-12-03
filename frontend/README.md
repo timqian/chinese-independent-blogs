@@ -89,6 +89,7 @@ Worker 的 secrets（如 `ADMIN_TOKEN`）保存在 Cloudflare，不需要放进 
 - 头像：GitHub 用户登录时把 GitHub 头像复制到本站（githubusercontent.com 在国内常常打不开）；也可以在 `/settings` 上传，浏览器先裁剪压缩成 160×160 再上传。只接受 PNG/JPEG/WebP/GIF。
 - `/icons/*` 和 `/avatars/*` 的响应带 `Content-Security-Policy: sandbox` 和 `nosniff`：favicon 可能是 SVG，直接打开时不能在本站执行脚本。
 - 站内信：有人回复你的评论、评论你认领的博客，或给你的文章、评论点赞时，右上角「消息」显示未读数，`/notifications` 查看，打开即标为已读。自己的回复和点赞不通知；取消点赞时对应通知删除；评论被删除时通知一起删除。
+- 评论删除是软删除（`deleted = 1`），正文保留在数据库里以便管理员恢复，但页面、用户主页和 JSON-LD 都不会再输出它；有回复时只显示「[已删除]」占位。
 - 文章讨论页有评论后才允许搜索引擎收录，并进入 sitemap。
 - 本地开发时 `.dev.vars` 里的 `EMAIL_DEV_LOG=1` 会把验证码打印到 `wrangler dev` 的输出里，不真正发信。
 - 设为管理员（可以删除任何评论）：`npx wrangler d1 execute independent-blogs --remote --command "UPDATE users SET is_admin = 1 WHERE username = '<用户名>'"`

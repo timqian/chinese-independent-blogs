@@ -268,7 +268,9 @@ export function registerDiscussRoutes(app) {
     return c.redirect(`${back}#c${inserted.id}`, 303);
   });
 
-  // Authors (and admins) can delete a comment; replies stay visible under "[已删除]"
+  // Authors (and admins) can delete a comment; replies stay visible under
+  // "[已删除]". The body is kept so a moderator can restore the comment (the
+  // views never render it once deleted).
   app.post('/comment/:id{[0-9]+}/delete', async (c) => {
     const user = c.get('user');
     const db = c.env.DB;
@@ -277,7 +279,7 @@ export function registerDiscussRoutes(app) {
     if (!comment) return c.text('Not found', 404);
     if (!user || (user.id !== comment.user_id && !user.is_admin)) return c.text('Forbidden', 403);
     await db.batch([
-      db.prepare("UPDATE comments SET deleted = 1, body = '' WHERE id = ?").bind(comment.id),
+      db.prepare('UPDATE comments SET deleted = 1 WHERE id = ?').bind(comment.id),
       db.prepare('DELETE FROM notifications WHERE comment_id = ?').bind(comment.id),
       db.prepare('UPDATE posts SET comment_count = MAX(comment_count - 1, 0) WHERE id = ?').bind(comment.post_id),
     ]);
