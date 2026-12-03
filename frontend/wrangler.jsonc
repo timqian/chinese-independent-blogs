@@ -36,8 +36,9 @@
     // Blog list fetched on every crawl, so merged PRs apply without a redeploy.
     // Empty uses the copy bundled at deploy time (see .dev.vars).
     "BLOGS_CSV_URL": "https://raw.githubusercontent.com/timqian/chinese-independent-blogs/master/blogs-original.csv",
-    // Seconds rendered pages stay in the edge cache (0 disables, see .dev.vars)
-    "CACHE_TTL": "300",
+    // Seconds a rendered page stays in the edge cache (browsers keep it for at
+    // most 5 minutes). 0 disables caching, see .dev.vars
+    "CACHE_TTL": "3600",
     // Sender for sign-in codes; its domain must be onboarded with
     // `npx wrangler email sending enable <domain>`
     "EMAIL_FROM": "noreply@indi.blog",

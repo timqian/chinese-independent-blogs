@@ -102,10 +102,10 @@ async function followingNums(c) {
 // attributes are allowed (avatar tints).
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' https://vibefriends.com", // VibeCafé telemetry (see views.js)
+  "script-src 'self' https://vibefriends.com https://cloud.umami.is", // VibeCafé + Umami analytics (see views.js)
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https: data: blob:",
-  "connect-src 'self' https://vibefriends.com", // VibeCafé telemetry endpoint
+  "connect-src 'self' https://vibefriends.com https://cloud.umami.is", // analytics endpoints
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
@@ -125,11 +125,12 @@ app.use('*', async (c, next) => {
 app.use('*', originCheck);
 
 // Cache rendered GET responses at the edge for anonymous visitors. Crawled
-// data changes hourly and discussion actions purge their page, so a few
-// minutes of staleness is fine. Signed-in pages are personal and never cached.
-// Set CACHE_TTL=0 in .dev.vars.
+// data changes hourly and discussion actions purge their page, so an hour of
+// staleness is fine. Browsers keep a copy for at most 5 minutes, so readers
+// still see new votes and comments soon; s-maxage only stretches the edge TTL.
+// Signed-in pages are personal and never cached. Set CACHE_TTL=0 in .dev.vars.
 app.use('*', async (c, next) => {
-  const ttl = parseInt(c.env.CACHE_TTL ?? '300', 10);
+  const ttl = parseInt(c.env.CACHE_TTL ?? '3600', 10);
   const path = new URL(c.req.url).pathname;
   const signedIn = /(?:^|;\s*)sid=/.test(c.req.header('Cookie') ?? '');
   if (c.req.method !== 'GET' || !ttl || signedIn || path.startsWith('/api/admin') || path === '/random' || path.startsWith('/auth/')) return next();
@@ -138,7 +139,9 @@ app.use('*', async (c, next) => {
   if (hit) return hit;
   await next();
   if (c.res.status === 200 || c.res.status === 404 || c.res.status === 410) {
-    c.res.headers.set('Cache-Control', `public, max-age=${ttl}`);
+    // The Cache API does not support stale-while-revalidate; s-maxage is the
+    // edge TTL, and max-age the (shorter) browser one.
+    c.res.headers.set('Cache-Control', `public, max-age=${Math.min(ttl, 300)}, s-maxage=${ttl}`);
     c.executionCtx.waitUntil(cache.put(c.req.raw, c.res.clone()));
   }
 });

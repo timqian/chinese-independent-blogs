@@ -56,7 +56,7 @@ sqlite3 .wrangler/state/v3/d1/miniflare-D1DatabaseObject/*.sqlite "SELECT COUNT(
 | `/icons/<key>` | 博客 favicon |
 | `POST /api/admin/crawl?all=1&favicons=all` | 手动抓取，需要 `Authorization: Bearer $ADMIN_TOKEN` |
 
-博客的数字 id 在第一次入库时分配（当前最大值 + 1），之后不变。渲染好的页面在边缘缓存 `CACHE_TTL` 秒（默认 300），本地开发在 `.dev.vars` 里设为 0。
+博客的数字 id 在第一次入库时分配（当前最大值 + 1），之后不变。渲染好的页面在边缘缓存 `CACHE_TTL` 秒（默认 3600，浏览器最多存 300 秒），本地开发在 `.dev.vars` 里设为 0。
 
 ## 部署到 Cloudflare
 

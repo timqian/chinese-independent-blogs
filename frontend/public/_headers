@@ -1,0 +1,13 @@
+# Static assets are served by Workers Static Assets before worker/index.js runs.
+# Their filenames are not fingerprinted, so keep the TTL modest: a deploy is
+# picked up within 10 minutes instead of on the next navigation, and the
+# stylesheet no longer has to be revalidated before every first paint.
+
+/style.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/app.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/favicon.svg
+  Cache-Control: public, max-age=86400

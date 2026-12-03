@@ -175,6 +175,7 @@ ${noindex ? html`<meta name="robots" content="noindex, follow">` : ''}
   data-vc-product-id="cmwu4gnsj003g01ns86uu8alg"
   data-vc-auth-key="vc_web_Kv8Z3WL-RQtTBTkHxAJejxK5-lWXlI6qiOIC0nLnRPs"
 ></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="099dd0af-c585-4e91-8ffa-3ceba97f4447"></script>
 ${jsonLd.map(jsonLdScript)}
 </head>
 <body>
