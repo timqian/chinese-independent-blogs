@@ -1485,4 +1485,5 @@
 <outline text="FantasticMao 的博客" title="FantasticMao 的博客" type="rss" xmlUrl="https://blog.fantasticmao.cn/index.xml" htmlUrl="https://blog.fantasticmao.cn"/>
 <outline text="我的小米粥分你一半" title="我的小米粥分你一半" type="rss" xmlUrl="https://corvo.myseu.cn/atom.xml" htmlUrl="https://corvo.myseu.cn/"/>
 <outline text="Zoe's Blog · AI Infra 与独立开发" title="Zoe's Blog · AI Infra 与独立开发" type="rss" xmlUrl="https://zoe.im/rss.xml" htmlUrl="https://zoe.im"/>
+<outline text="未來實驗室 · Michael 的 AI 創作與未來日記" title="未來實驗室 · Michael 的 AI 創作與未來日記" type="rss" xmlUrl="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml" htmlUrl="https://mm7382.github.io/pec-ai-agent-training/journal.html"/>
 </body></opml>
