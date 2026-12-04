@@ -1487,4 +1487,5 @@
 <outline text="Zoe's Blog · AI Infra 与独立开发" title="Zoe's Blog · AI Infra 与独立开发" type="rss" xmlUrl="https://zoe.im/rss.xml" htmlUrl="https://zoe.im"/>
 <outline text="未來實驗室 · Michael 的 AI 創作與未來日記" title="未來實驗室 · Michael 的 AI 創作與未來日記" type="rss" xmlUrl="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml" htmlUrl="https://mm7382.github.io/pec-ai-agent-training/journal.html"/>
 <outline text="Stometa" title="Stometa" type="rss" xmlUrl="https://stometa.dev/index.xml" htmlUrl="https://stometa.dev"/>
+<outline text="一个果粉" title="一个果粉" type="rss" xmlUrl="https://yggf.net/index.xml" htmlUrl="https://yggf.net/"/>
 </body></opml>
