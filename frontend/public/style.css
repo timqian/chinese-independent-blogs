@@ -1102,7 +1102,7 @@ main {
 .c-head {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 4px;
   font-size: 0.8rem;
   color: var(--faint);
 }
@@ -1113,21 +1113,22 @@ main {
 }
 
 .c-vote {
-  width: 20px;
+  width: 24px;
   flex: none;
   display: flex;
-  justify-content: center;
-  padding-top: 1px;
+  justify-content: flex-start;
+  padding-top: 0;
 }
 
 .c-vote .vote {
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
   gap: 0;
   padding: 0;
 }
 
 .c-vote .vote button {
-  min-width: 20px;
+  min-width: 18px;
   min-height: 22px;
   font-size: 0.75rem;
 }
@@ -1163,7 +1164,7 @@ main {
 
 .c-body {
   margin-top: 4px;
-  margin-left: 26px;
+  margin-left: 28px;
   overflow-wrap: anywhere;
   max-width: 70ch;
 }
@@ -1180,7 +1181,7 @@ main {
   display: flex;
   gap: 16px;
   align-items: center;
-  margin-left: 26px;
+  margin-left: 28px;
   font-size: 0.78rem;
   color: var(--faint);
 }
