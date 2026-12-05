@@ -621,10 +621,12 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
     const vote = c.deleted || own ? '' : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票' });
     return html`<div class="comment" id="c${c.id}" style="--depth:${Math.min(depth, 6)}">
       <div class="c-head${c.deleted ? ' c-deleted' : ''}">
-        ${c.deleted ? html`<span class="c-user">[已删除]</span>` : html`<a class="c-user" href="/u/${c.username}"${embed ? raw(' target="_blank" rel="noopener"') : ''}>${userAvatar(c)}${c.username}</a>`}
-        ${!c.deleted && ownerId && c.user_id === ownerId ? html`<span class="badge author" title="这个博客的博主">博主</span>` : ''}
-        ${c.deleted ? '' : html`<a class="c-time" href="/p/${post.id}/c/${c.id}"${embed ? raw(' target="_blank" rel="noopener"') : ''}><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>`}
-        ${vote}
+        <div class="c-vote">${vote}</div>
+        <div class="c-meta">
+          ${c.deleted ? html`<span class="c-user">[已删除]</span>` : html`<a class="c-user" href="/u/${c.username}"${embed ? raw(' target="_blank" rel="noopener"') : ''}>${userAvatar(c)}${c.username}</a>`}
+          ${!c.deleted && ownerId && c.user_id === ownerId ? html`<span class="badge author" title="这个博客的博主">博主</span>` : ''}
+          ${c.deleted ? '' : html`<a class="c-time" href="/p/${post.id}/c/${c.id}"${embed ? raw(' target="_blank" rel="noopener"') : ''}><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>`}
+        </div>
       </div>
       ${c.deleted ? '' : html`<div class="c-body">${formatBody(c.body)}</div>
       ${showActions ? html`<div class="c-actions">

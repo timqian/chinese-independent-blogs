@@ -1092,9 +1092,8 @@ main {
 
 .c-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 6px;
   font-size: 0.8rem;
   color: var(--faint);
 }
@@ -1104,26 +1103,32 @@ main {
   font-style: italic;
 }
 
-.c-head .vote {
-  flex-direction: row;
-  gap: 3px;
+.c-vote {
+  width: 20px;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding-top: 1px;
+}
+
+.c-vote .vote {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.c-vote .vote button {
+  min-width: 20px;
+  min-height: 22px;
+  font-size: 0.75rem;
+}
+
+.c-meta {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  padding: 0 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  min-height: 28px;
-  background: var(--surface);
-}
-
-.c-head .vote:hover {
-  border-color: var(--faint);
-  background: var(--accent-soft);
-}
-
-.c-head .vote button {
-  min-width: 24px;
-  min-height: 26px;
-  font-size: 0.8rem;
+  gap: 8px;
+  min-width: 0;
 }
 
 .c-user {
@@ -1149,6 +1154,7 @@ main {
 
 .c-body {
   margin-top: 4px;
+  margin-left: 26px;
   overflow-wrap: anywhere;
   max-width: 70ch;
 }
@@ -1165,6 +1171,7 @@ main {
   display: flex;
   gap: 16px;
   align-items: center;
+  margin-left: 26px;
   font-size: 0.78rem;
   color: var(--faint);
 }
