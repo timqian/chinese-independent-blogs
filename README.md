@@ -1127,6 +1127,7 @@
 | None | 胡正 | http://www.huzheng.org/ | 编程; 佛教 |
 | None | Rhuen - Rivendell | https://rhuen.netlify.app/ | 生活; 工作; 成长 |
 | [Feed](https://blog.jimmieluo.com/feed) | Jim Luo's blog | https://www.jimmieluo.com/ | 编程; 生活; 思考 |
+| [Feed](https://zgshen.github.io/atom.xml) | 甘草 | https://zgshen.github.io | 技术; 生活; 随笔 |
 | None | 一念 | https://xnzw.org | 生活; 随笔; 佛学 |
 | None | 小冷-瞎逼逼 | https://littlecold.cn/ | 生活; 建站 |
 | None | Ares Chang的小笔记 | https://areschang.top/ | 前端; docs; 分享 |
@@ -1224,7 +1225,7 @@
 
 ### 疑似失效
 
-以下 444 个博客的 RSS 持续抓取失败（404、证书错误、无法连接等），最新情况见 [indi.blog/blogs/dead](https://indi.blog/blogs/dead)。如果你是博主并且博客仍在运行，欢迎提 PR 更新 RSS 地址。
+以下 443 个博客的 RSS 持续抓取失败（404、证书错误、无法连接等），最新情况见 [indi.blog/blogs/dead](https://indi.blog/blogs/dead)。如果你是博主并且博客仍在运行，欢迎提 PR 更新 RSS 地址。
 
 <details>
 <summary>展开列表</summary>
@@ -1483,7 +1484,6 @@
 | 是非题 | https://www.shifeiti.com | HTTP 404 |
 | 且炼时光 | https://linshenkx.cn | HTTP 403 |
 | 流浪天下 | https://maie.name | HTTP 522 |
-| zguishen's blog | https://zguishen.com | response is not RSS/Atom |
 | matsuri's neverland | https://matsuri.site/ | HTTP 404 |
 | 九旬的博客 | http://www.zhangningle.top/ | HTTP 530 |
 | 时间的朋友 | https://blog.storycn.cn/ | HTTP 526 |
