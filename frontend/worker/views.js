@@ -93,13 +93,21 @@ function followButton(blog, following, next, { showZero = false } = {}) {
 }
 
 // A plain form, so voting works without JS; app.js upgrades it to fetch()
-function voteForm({ action, field, id, score, voted, next, label }) {
+function voteForm({ action, field, id, score, voted, next, label, showZero = false }) {
   return html`<form class="vote" method="post" action="${action}">
     <input type="hidden" name="${field}" value="${id}"><input type="hidden" name="next" value="${next}">
-    <button type="submit" aria-pressed="${voted ? 'true' : 'false'}" aria-label="${label}" title="${label}">▲</button><span class="score">${score || ''}</span>
+    <button type="submit" aria-pressed="${voted ? 'true' : 'false'}" aria-label="${label}" title="${label}">▲</button><span class="score">${score || (showZero ? 0 : '')}</span>
   </form>`;
 }
 const postVote = (p, voted, next) => voteForm({ action: '/vote', field: 'post_id', id: p.id, score: p.score, voted: voted?.has(p.id), next, label: '给这篇文章投票' });
+
+// Own comments keep the vote button visible for a consistent layout, but it
+// is disabled: authors cannot vote for themselves.
+function ownVote(score) {
+  return html`<div class="vote vote-static" title="自己的评论不能投票">
+    <button type="button" disabled aria-label="自己的评论不能投票">▲</button><span class="score">${score}</span>
+  </div>`;
+}
 
 const commentsLink = (p) => html`<a class="discuss" href="/p/${p.id}">${p.comment_count ? `${p.comment_count} 条评论` : '讨论'}</a>`;
 
@@ -618,7 +626,11 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
     const own = user && user.id === c.user_id;
     const canDelete = own || user?.is_admin || (user && ownerId && user.id === ownerId);
     const showActions = Boolean(user || canDelete || !embed);
-    const vote = c.deleted || own ? '' : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票' });
+    const vote = c.deleted
+      ? ''
+      : own
+        ? ownVote(c.score)
+        : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票', showZero: true });
     return html`<div class="comment" id="c${c.id}" style="--depth:${Math.min(depth, 6)}">
       <div class="c-head${c.deleted ? ' c-deleted' : ''}">
         <div class="c-vote">${vote}</div>

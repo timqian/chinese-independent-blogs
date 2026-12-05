@@ -75,7 +75,9 @@
   const update = {
     vote(form, data) {
       form.querySelector('button').setAttribute('aria-pressed', data.voted);
-      form.querySelector('.score').textContent = data.score || '';
+      // Comment scores keep showing 0; article votes stay blank at 0.
+      const zero = form.getAttribute('action') === '/comment-vote' ? 0 : '';
+      form.querySelector('.score').textContent = data.score || zero;
     },
     follow(form, data) {
       const button = form.querySelector('button');
