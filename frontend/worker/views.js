@@ -641,7 +641,6 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
     if (c.deleted && !kids) return '';
     const own = user && user.id === c.user_id;
     const canDelete = own || user?.is_admin || (user && ownerId && user.id === ownerId);
-    const showActions = Boolean(user || canDelete || !embed);
     const vote = commentVote(c, { user, voted, next: `/p/${post.id}#c${c.id}` });
     return html`<div class="comment" id="c${c.id}" style="--depth:${Math.min(depth, 6)}">
       <div class="c-head${c.deleted ? ' c-deleted' : ''}">
@@ -653,14 +652,14 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
         </div>
       </div>
       ${c.deleted ? '' : html`<div class="c-body">${formatBody(c.body)}</div>
-      ${showActions ? html`<div class="c-actions">
+      <div class="c-actions">
         ${user
           ? html`<details class="reply"><summary>回复</summary>${replyForm(post.id, c.id)}</details>`
           : embed
-            ? ''
+            ? html`<button type="button" class="link-button" data-embed-login>回复</button>`
             : html`<a href="${loginNext}" rel="nofollow">登录后回复</a>`}
         ${canDelete ? html`<form method="post" action="/comment/${c.id}/delete" class="inline-form"><button type="submit" class="link-button">删除</button></form>` : ''}
-      </div>` : ''}`}
+      </div>`}
       ${kids ? html`<div class="c-children">${render(c.id, depth + 1)}</div>` : ''}
     </div>`;
   });
@@ -679,7 +678,11 @@ export function commentsSection({ post, comments, user, voted, now, ownerId, emb
           ? replyForm(post.id)
           : html`<p class="empty-note"><a href="/settings?next=${encodeURIComponent(postPath)}" target="_blank" rel="noopener">设置用户名</a>后就可以参与讨论。</p>`
         : embed
-          ? html`<div class="login-prompt"><button type="button" class="btn primary" data-embed-login>登录后参与讨论</button> <button type="button" class="link-button" data-embed-code>已有登录码</button><div class="note">支持 GitHub / 邮箱验证码</div></div>`
+          ? html`<div class="comment-form">
+              <textarea name="body" rows="3" maxlength="5000" placeholder="说说你的看法"></textarea>
+              <button type="button" class="btn primary" data-embed-login>登录 Indi 以评论</button>
+              <p class="note">支持 GitHub / 邮箱验证码 · <button type="button" class="link-button" data-embed-code>已有登录码</button></p>
+            </div>`
           : html`<p class="login-prompt"><a class="btn" href="/login?next=${encodeURIComponent(postPath)}" rel="nofollow">登录后参与讨论</a></p>`}
     </div>
     ${comments.length ? commentTree(comments, { post, user, voted, now, ownerId, embed }) : html`<p class="empty-note">还没有评论，来说第一句吧。</p>`}

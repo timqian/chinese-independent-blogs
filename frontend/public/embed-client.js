@@ -9,6 +9,7 @@
   const status = document.getElementById('embed-status');
   let memoryToken = null;
   let loading = false;
+  let draft = '';
 
   const say = (message) => { if (status) status.textContent = message || ''; };
   const getToken = () => {
@@ -45,12 +46,27 @@
     if (html && current) current.outerHTML = html;
   }
 
+  function saveDraft() {
+    const textarea = document.querySelector('#comments textarea[name="body"]');
+    if (textarea) draft = textarea.value;
+  }
+
+  function restoreDraft(focus = false) {
+    if (!draft) return;
+    const textarea = document.querySelector('#comments textarea[name="body"]');
+    if (!textarea) return;
+    textarea.value = draft;
+    textarea.selectionStart = textarea.selectionEnd = textarea.value.length;
+    if (focus) textarea.focus();
+  }
+
   async function load(allowRetry = true) {
     if (loading) return;
     loading = true;
     try {
       const data = await api(`/api/embed/comments?post=${encodeURIComponent(postId)}`);
       replaceComments(data.html);
+      restoreDraft(true);
       setLoggedIn(Boolean(data.user));
       say('');
     } catch (error) {
@@ -67,6 +83,7 @@
   }
 
   function openLogin() {
+    saveDraft();
     const next = `/embed/handoff?post=${encodeURIComponent(postId)}`;
     const popup = window.open(`/login?next=${encodeURIComponent(next)}`, 'indi-login', 'width=480,height=680');
     if (!popup) say('请允许弹窗后重试。');
@@ -96,6 +113,7 @@
     }
     if (event.target.closest('[data-embed-code]')) {
       event.preventDefault();
+      saveDraft();
       const code = window.prompt('粘贴 Indi 登录码');
       if (code && code.trim()) exchangeCode(code.trim());
       return;
@@ -143,7 +161,9 @@
         data = await api(`/api/embed/comment/${id}/delete`, { method: 'POST' });
       }
 
+      if (form.matches('form.comment-form') && !form.querySelector('input[name="parent_id"]')) draft = '';
       replaceComments(data.html);
+      restoreDraft(false);
       setLoggedIn(Boolean(data.user));
       say('');
       if (data.commentId) {
