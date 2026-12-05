@@ -109,7 +109,7 @@ Worker 的 secrets（如 `ADMIN_TOKEN`）保存在 Cloudflare，不需要放进 
 
 - `data-url` 可以省略，`embed.js` 会依次读取容器上的 `data-url`、页面的 `<link rel="canonical">`、当前地址。
 - 知道 Indi 文章 id 时可以用 `data-post="123"`，跳过 URL 匹配。
-- 可选 `data-theme="light|dark|auto"`；默认跟随宿主页面的 `data-theme` 或系统主题。
+- 可选 `data-theme="light|dark|auto"`；默认读取宿主页面的实际背景色，也可以强制指定。
 - 宿主页如果设置了 CSP，需要允许 `script-src https://indi.blog`（加载 `embed.js`）和 `frame-src https://indi.blog`（iframe）。
 
 嵌入页由 `GET /embed?url=...`（或 `/embed/p/<id>`）服务端渲染，和 `/p/<id>` 用的是同一份评论数据。搜索结果是 `noindex`，canonical 指回 `/p/<id>`。

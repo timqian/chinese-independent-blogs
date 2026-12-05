@@ -43,11 +43,8 @@ const commentsFor = (db, postId) => db.prepare(`
 async function sectionData(db, post, user) {
   const [{ results: comments }, owner] = await Promise.all([commentsFor(db, post.id), ownerFor(db, post.blog_id)]);
   const userId = user?.id ?? null;
-  const [voted, commentVoted] = await Promise.all([
-    votedIds(db, 'votes', 'post_id', userId, [post.id]),
-    votedIds(db, 'comment_votes', 'comment_id', userId, comments.map((c) => c.id)),
-  ]);
-  return { comments, ownerId: owner?.user_id ?? null, voted, commentVoted };
+  const commentVoted = await votedIds(db, 'comment_votes', 'comment_id', userId, comments.map((c) => c.id));
+  return { comments, ownerId: owner?.user_id ?? null, commentVoted };
 }
 
 async function sectionJson(db, post, user) {
@@ -58,7 +55,6 @@ async function sectionJson(db, post, user) {
   }));
   return {
     html,
-    post: { score: post.score, voted: data.voted.has(post.id) },
     commentCount: post.comment_count,
     user: user ? { username: user.username } : null,
   };
@@ -66,15 +62,10 @@ async function sectionJson(db, post, user) {
 
 async function renderEmbed(c, post, theme, user = null, error = '') {
   const data = await sectionData(c.env.DB, post, user);
-  const blog = {
-    id: post.blog_id, num: post.num, name: post.name,
-    icon: post.icon_key ? `/icons/${post.icon_key}` : undefined,
-    ownerId: data.ownerId,
-  };
   c.header('Cache-Control', 'no-store');
   return c.html(embedPage({
-    site: siteUrl(c), post, blog, comments: data.comments, user,
-    voted: data.voted, commentVoted: data.commentVoted, now: now(), error, theme,
+    site: siteUrl(c), post, comments: data.comments, user,
+    commentVoted: data.commentVoted, ownerId: data.ownerId, now: now(), error, theme,
   }));
 }
 

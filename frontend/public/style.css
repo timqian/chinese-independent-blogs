@@ -1912,26 +1912,13 @@ html.embed-root body.embed-body {
 }
 
 .embed-wrap {
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 2px 4px 16px;
 }
 
-.embed-post .pp-title {
-  margin-top: 0;
-  align-items: flex-start;
-}
-
-.embed-post .pp-title h1 {
-  font-size: 1.15rem;
-}
-
-.embed-meta {
-  margin-left: 0;
-}
-
-.embed-post .pp-title .vote {
-  padding-top: 2px;
+.embed-wrap .comments > .section-title {
+  margin-top: 8px;
 }
 
 .embed-foot {
@@ -1946,17 +1933,15 @@ html.embed-root body.embed-body {
   color: var(--faint);
 }
 
-.embed-open {
-  font-size: 0.8rem;
-  color: var(--faint);
-  margin-left: 6px;
-}
-
 .embed-status {
   min-height: 1.2em;
   padding: 0 4px 8px;
   font-size: 0.8rem;
   color: var(--danger);
+}
+
+.embed-status:empty {
+  display: none;
 }
 
 .handoff-body {

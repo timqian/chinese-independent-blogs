@@ -651,7 +651,7 @@ export function commentsSection({ post, comments, user, voted, now, ownerId, emb
           ? replyForm(post.id)
           : html`<p class="empty-note"><a href="/settings?next=${encodeURIComponent(postPath)}" target="_blank" rel="noopener">设置用户名</a>后就可以参与讨论。</p>`
         : embed
-          ? html`<p class="login-prompt"><button type="button" class="btn primary" data-embed-login>登录后参与讨论</button> <button type="button" class="link-button" data-embed-code>已有登录码</button> <a class="embed-open" href="${postPath}" target="_blank" rel="noopener">在 Indi 打开</a></p>`
+          ? html`<p class="login-prompt"><button type="button" class="btn primary" data-embed-login>登录后参与讨论</button> <button type="button" class="link-button" data-embed-code>已有登录码</button></p>`
           : html`<p class="login-prompt"><a class="btn" href="/login?next=${encodeURIComponent(postPath)}" rel="nofollow">登录后参与讨论</a></p>`}
     </div>
     ${comments.length ? commentTree(comments, { post, user, voted, now, ownerId, embed }) : html`<p class="empty-note">还没有评论，来说第一句吧。</p>`}
@@ -724,8 +724,9 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
 
 // ---------- embedded comments (/embed) ----------
 
-// A page meant to live inside an iframe: no navigation, sidebar or analytics.
-export function embedPage({ site, post, blog, comments, user, voted, commentVoted, now, error = '', theme = '' }) {
+// A page meant to live inside an iframe: no article header, navigation,
+// sidebar or analytics — the host page already shows all of that.
+export function embedPage({ site, post, comments, user, commentVoted, ownerId, now, error = '', theme = '' }) {
   const themeAttr = theme === 'dark' || theme === 'light' ? raw(` data-theme="${theme}"`) : '';
   return html`<!doctype html>
 <html lang="zh-CN" class="embed-root"${themeAttr}>
@@ -739,18 +740,8 @@ export function embedPage({ site, post, blog, comments, user, voted, commentVote
 </head>
 <body class="embed-body">
 <main class="embed-wrap" id="indi-embed" data-post="${post.id}">
-  <article class="embed-post">
-    <div class="pp-title">
-      ${postVote(post, voted, `/p/${post.id}`)}
-      <h1><a href="${safeHref(post.url)}" target="_blank" rel="noopener">${post.title || '(无标题)'}</a></h1>
-    </div>
-    <div class="meta embed-meta">
-      ${avatar(blog)}<a class="who" href="/b/${blog.num}" target="_blank" rel="noopener">${blog.name}</a>
-      <time datetime="${iso(post.published_at)}">${fDate.format(post.published_at * 1000)}</time>
-    </div>
-  </article>
   <div id="embed-status" class="embed-status" role="status" aria-live="polite"></div>
-  ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId: blog.ownerId, embed: true, error })}
+  ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId, embed: true, error })}
   <footer class="embed-foot">
     <a href="/p/${post.id}" target="_blank" rel="noopener">在 Indi 打开</a>
     <button type="button" class="link-button" data-embed-logout hidden>退出登录</button>
@@ -840,7 +831,7 @@ ${csp}
         <h2>1. 在文章模板里加两行</h2>
         <pre><code>${snippet}</code></pre>
         <p><button type="button" class="copy-btn" data-copy="${snippet}">复制代码</button></p>
-        <p class="note">放在文章正文之后、页脚之前。不要放在会被列表页共用的布局里，否则列表页也会尝试加载评论。</p>
+        <p class="note">放在文章正文之后、页脚之前。不要放在会被列表页共用的布局里，否则列表页也会尝试加载评论。评论区的明暗会自动读取宿主页面的背景色，需要强制时再用 <code>data-theme</code>。</p>
       </section>
 
       <section class="claim-method">
@@ -851,7 +842,7 @@ ${csp}
         <dl class="claim-fields">
           <div><dt>data-url</dt><dd>文章公开 URL；不填则读 canonical，再退回当前地址。</dd></div>
           <div><dt>data-post</dt><dd>Indi 文章 id（<code>/p/&lt;id&gt;</code> 里的数字），跳过 URL 匹配。</dd></div>
-          <div><dt>data-theme</dt><dd><code>light</code>、<code>dark</code> 或 <code>auto</code>，不填跟随系统。</dd></div>
+          <div><dt>data-theme</dt><dd><code>light</code>、<code>dark</code> 或 <code>auto</code>；不填自动读取宿主页面背景色。</dd></div>
         </dl>
       </section>
 

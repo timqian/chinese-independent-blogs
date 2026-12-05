@@ -40,16 +40,6 @@
     document.querySelectorAll('[data-embed-logout]').forEach((button) => { button.hidden = !on; });
   }
 
-  function updatePostVote(post) {
-    if (!post) return;
-    const form = document.querySelector('.embed-post .vote');
-    if (!form) return;
-    const score = form.querySelector('.score');
-    const button = form.querySelector('button');
-    if (score) score.textContent = post.score || '';
-    if (button) button.setAttribute('aria-pressed', post.voted ? 'true' : 'false');
-  }
-
   function replaceComments(html) {
     const current = document.getElementById('comments');
     if (html && current) current.outerHTML = html;
@@ -61,7 +51,6 @@
     try {
       const data = await api(`/api/embed/comments?post=${encodeURIComponent(postId)}`);
       replaceComments(data.html);
-      updatePostVote(data.post);
       setLoggedIn(Boolean(data.user));
       say('');
     } catch (error) {
@@ -155,7 +144,6 @@
       }
 
       replaceComments(data.html);
-      updatePostVote(data.post);
       setLoggedIn(Boolean(data.user));
       say('');
       if (data.commentId) {
