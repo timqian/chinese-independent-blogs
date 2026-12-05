@@ -618,11 +618,7 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
     const own = user && user.id === c.user_id;
     const canDelete = own || user?.is_admin || (user && ownerId && user.id === ownerId);
     const showActions = Boolean(user || canDelete || !embed);
-    const vote = c.deleted
-      ? ''
-      : own
-        ? html`<span class="c-vote-static" aria-label="${c.score} 分">▲<span class="score">${c.score}</span></span>`
-        : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票' });
+    const vote = c.deleted || own ? '' : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票' });
     return html`<div class="comment" id="c${c.id}" style="--depth:${Math.min(depth, 6)}">
       <div class="c-head${c.deleted ? ' c-deleted' : ''}">
         <div class="c-vote">${vote}</div>

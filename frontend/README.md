@@ -88,7 +88,7 @@ Worker 的 secrets（如 `ADMIN_TOKEN`）保存在 Cloudflare，不需要放进 
 
 - 登录方式：GitHub OAuth 和邮箱验证码。同一个已验证邮箱对应同一个账号；邮箱只用于登录，不公开。
 - 邮箱登录的新用户需要先在 `/settings` 设置用户名，才能投票和评论。
-- 文章投票、嵌套评论、评论投票（不能给自己投），没有 downvote。评论默认 1 分（类似 HN 的提交者投票），点赞 +1；自己的评论显示分数但不可点击。评论获得的赞计入用户的 karma。
+- 文章投票、嵌套评论、评论投票（不能给自己投），没有 downvote。评论和文章一样从 0 分开始，点赞 +1。评论获得的赞计入用户的 karma。
 - 屏蔽博客：在博客主页点击「屏蔽」或「取消屏蔽」；被屏蔽博客的文章只对当前用户隐藏，在自己主页的「屏蔽的博客」标签管理。
 - 头像：GitHub 用户登录时把 GitHub 头像复制到本站（githubusercontent.com 在国内常常打不开）；也可以在 `/settings` 上传，浏览器先裁剪压缩成 160×160 再上传。只接受 PNG/JPEG/WebP/GIF。
 - `/icons/*` 和 `/avatars/*` 的响应带 `Content-Security-Policy: sandbox` 和 `nosniff`：favicon 可能是 SVG，直接打开时不能在本站执行脚本。

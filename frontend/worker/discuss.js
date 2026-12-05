@@ -108,7 +108,7 @@ export async function createComment(db, { postId, parentId = null, user, body })
   if (recent.n >= COMMENTS_PER_DAY) return { error: '今天的评论数已达上限。' };
 
   const [{ results: [inserted] }] = await db.batch([
-    db.prepare('INSERT INTO comments (post_id, parent_id, user_id, body, score, created_at) VALUES (?, ?, ?, ?, 1, ?) RETURNING id')
+    db.prepare('INSERT INTO comments (post_id, parent_id, user_id, body, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id')
       .bind(postId, parentId, user.id, text, t),
     db.prepare('UPDATE posts SET comment_count = comment_count + 1 WHERE id = ?').bind(postId),
   ]);
@@ -163,7 +163,7 @@ export async function voteComment(db, { commentId, user }) {
     existing
       ? db.prepare('DELETE FROM comment_votes WHERE user_id = ? AND comment_id = ?').bind(user.id, commentId)
       : db.prepare('INSERT OR IGNORE INTO comment_votes (user_id, comment_id, created_at) VALUES (?, ?, ?)').bind(user.id, commentId, t),
-    db.prepare('UPDATE comments SET score = MAX(score + ?, 1) WHERE id = ?').bind(delta, commentId),
+    db.prepare('UPDATE comments SET score = MAX(score + ?, 0) WHERE id = ?').bind(delta, commentId),
     db.prepare('UPDATE users SET karma = MAX(karma + ?, 0) WHERE id = ?').bind(delta, comment.user_id),
     // Tell the comment's author, and take the notification back on unvote
     existing
