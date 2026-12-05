@@ -169,13 +169,14 @@ ${noindex ? html`<meta name="robots" content="noindex, follow">` : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script src="/app.js" defer></script>
-<script
-  defer
-  src="https://vibefriends.com/telemetry/v1.js"
+<!-- Analytics are inert here; app.js turns them into real scripts after the
+     page's load event. As defer scripts in the head they delayed
+     DOMContentLoaded/load by up to ~2s when their hosts were slow. -->
+<script type="text/plain" data-src="https://vibefriends.com/telemetry/v1.js"
   data-vc-product-id="cmwu4gnsj003g01ns86uu8alg"
   data-vc-auth-key="vc_web_Kv8Z3WL-RQtTBTkHxAJejxK5-lWXlI6qiOIC0nLnRPs"
 ></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="099dd0af-c585-4e91-8ffa-3ceba97f4447"></script>
+<script type="text/plain" data-src="https://cloud.umami.is/script.js" data-website-id="099dd0af-c585-4e91-8ffa-3ceba97f4447"></script>
 ${jsonLd.map(jsonLdScript)}
 </head>
 <body>

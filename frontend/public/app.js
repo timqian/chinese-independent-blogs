@@ -7,6 +7,23 @@
   // Favicons that fail to load fall back to the letter tile underneath
   document.addEventListener('error', (e) => { if (e.target.matches?.('.av img')) e.target.remove(); }, true);
 
+  // Third-party analytics start after the page's own load event. Their hosts
+  // can take seconds to answer; as deferred head scripts they delayed
+  // DOMContentLoaded and load (see the inert tags in views.js).
+  const analytics = [...document.querySelectorAll('script[data-src]')];
+  const startAnalytics = () => {
+    for (const tag of analytics) {
+      const script = document.createElement('script');
+      for (const { name, value } of tag.attributes) {
+        if (name !== 'type' && name !== 'data-src') script.setAttribute(name, value);
+      }
+      script.src = tag.dataset.src;
+      document.head.append(script);
+    }
+  };
+  if (document.readyState === 'complete') setTimeout(startAnalytics, 0);
+  else window.addEventListener('load', () => setTimeout(startAnalytics, 0), { once: true });
+
   // Send email login codes in place and reveal the code field without navigating.
   document.addEventListener('submit', async (e) => {
     const form = e.target.closest('form.email-login');
