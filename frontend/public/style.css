@@ -1721,10 +1721,30 @@ a.followers:hover {
 
 .d-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
   color: var(--faint);
+}
+
+.d-head .vote {
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+  padding: 0;
+}
+
+.d-head .vote button {
+  min-width: 18px;
+  min-height: 20px;
+  font-size: 0.75rem;
+}
+
+.d-head .vote .score {
+  min-height: 1em;
+  line-height: 1.1;
 }
 
 .d-user {

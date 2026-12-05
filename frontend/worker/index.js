@@ -226,7 +226,7 @@ async function discussions(c) {
       GROUP BY t.root_id HAVING last_at IS NOT NULL
       ORDER BY last_at DESC, t.root_id DESC LIMIT ? OFFSET ?
     )
-    SELECT act.root_id, act.last_at, c.id, c.parent_id, c.post_id, c.user_id, c.body, c.deleted, c.created_at,
+    SELECT act.root_id, act.last_at, c.id, c.parent_id, c.post_id, c.user_id, c.body, c.deleted, c.created_at, c.score,
            u.username, u.avatar_url, p.title, p.comment_count,
            CASE WHEN bu.id IS NOT NULL THEN bc.user_id END AS owner_id
     FROM act JOIN tree t ON t.root_id = act.root_id
@@ -245,7 +245,8 @@ async function discussions(c) {
   }
   const all = [...threads.values()];
   if (page > 1 && !all.length) return notFound(c, stats);
-  return c.html(discussionsPage({ ...base(c, stats), items: all.slice(0, DISCUSSION_PAGE_SIZE), page, hasMore: all.length > DISCUSSION_PAGE_SIZE }));
+  const voted = await votedIds(c.env.DB, 'comment_votes', 'comment_id', c.get('user')?.id, results.map((r) => r.id));
+  return c.html(discussionsPage({ ...base(c, stats), items: all.slice(0, DISCUSSION_PAGE_SIZE), page, hasMore: all.length > DISCUSSION_PAGE_SIZE, voted }));
 }
 app.get('/discussions', discussions);
 app.get('/discussions/page/:n{[0-9]+}', discussions);

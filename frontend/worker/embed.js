@@ -75,6 +75,7 @@ function purge(c, path) {
 
 function purgePost(c, postId, username) {
   purge(c, `/p/${postId}`);
+  purge(c, '/discussions');
   if (username) purge(c, `/u/${username}`);
 }
 

@@ -312,7 +312,7 @@ export function hotPage({ site, stats, user, voted, posts, page, hasMore, now, o
 
 // A comment and its replies as a nested thread, with the post it belongs to.
 // `comments` holds the whole thread (or post) in chronological order.
-function discussionThread({ post, comments, rootId, now, ownerId = post.ownerId }) {
+function discussionThread({ post, comments, rootId, now, ownerId = post.ownerId, user = null, voted, next = '/discussions' }) {
   const children = new Map();
   for (const c of comments) {
     const key = c.parent_id ?? 0;
@@ -323,11 +323,18 @@ function discussionThread({ post, comments, rootId, now, ownerId = post.ownerId 
     const kids = (children.get(c.id) ?? []).map((k) => node(k, depth + 1)).filter(Boolean);
     // A deleted comment only stays as a placeholder when it has replies
     if (c.deleted && !kids.length) return '';
-    return html`<div class="d-comment">
+    const own = user && user.id === c.user_id;
+    const vote = c.deleted
+      ? ''
+      : own
+        ? ownVote(c.score)
+        : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next, label: '给这条评论投票' });
+    return html`<div class="d-comment" id="c${c.id}">
       <div class="d-head">
         ${c.deleted ? html`<span class="d-user">[已删除]</span>` : html`<a class="d-user" href="/u/${c.username}">${userAvatar({ username: c.username, avatar_url: c.avatar_url })}${c.username}</a>`}
         ${!c.deleted && ownerId && c.user_id === ownerId ? html`<span class="badge author" title="这个博客的博主">博主</span>` : ''}
         <a class="d-time" href="/p/${post.id}/c/${c.id}" title="这条评论的链接"><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>
+        ${vote}
       </div>
       ${c.deleted ? '' : html`<div class="d-body">${c.body.trim().replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n')}</div>`}
       ${kids.length ? html`<div class="d-replies">${kids}</div>` : ''}
@@ -340,7 +347,7 @@ function discussionThread({ post, comments, rootId, now, ownerId = post.ownerId 
   </div>`;
 }
 
-export function discussionsPage({ site, stats, user, items, page, hasMore, now }) {
+export function discussionsPage({ site, stats, user, items, page, hasMore, now, voted }) {
   const base = '/discussions';
   const path = page > 1 ? `${base}/page/${page}` : base;
   const pageSuffix = page > 1 ? ` · 第 ${page} 页` : '';
@@ -352,7 +359,7 @@ export function discussionsPage({ site, stats, user, items, page, hasMore, now }
     jsonLd: [breadcrumbs(site, [[SITE_NAME, '/'], ['讨论', base]])],
     body: html`
       <h1 class="visually-hidden">讨论</h1>
-      ${items.length ? html`<ol class="discussions">${items.map((d) => html`<li>${discussionThread({ ...d, now })}</li>`)}</ol>` : html`<p class="empty-note">还没有讨论。</p>`}
+      ${items.length ? html`<ol class="discussions">${items.map((d) => html`<li>${discussionThread({ ...d, now, user, voted, next: path })}</li>`)}</ol>` : html`<p class="empty-note">还没有讨论。</p>`}
       ${pager(base, page, hasMore, ['← 较新的讨论', '更早的讨论 →'])}`,
   });
 }
@@ -715,7 +722,7 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
       breadcrumbs(site, [[SITE_NAME, '/'], [blog.name, `/b/${blog.num}`], [post.title || '(无标题)', path]]),
     ],
     body: focused ? html`
-      ${discussionThread({ post, comments, rootId: focused.id, now, ownerId: blog.ownerId })}` : html`
+      ${discussionThread({ post, comments, rootId: focused.id, now, ownerId: blog.ownerId, user, voted: commentVoted, next: postPath })}` : html`
       <article class="post-page">
         <div class="pp-title">
           ${postVote(post, voted, path)}

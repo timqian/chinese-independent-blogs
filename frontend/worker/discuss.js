@@ -227,6 +227,8 @@ export function registerDiscussRoutes(app) {
       return c.redirect(next, 303);
     }
     purgePostPage(c, result.postId);
+    purgePage(c, '/discussions');
+    if (next.startsWith('/discussions')) purgePage(c, next.split('#')[0]);
     if (wantsJson(c)) return c.json({ voted: result.voted, score: result.score });
     return c.redirect(next, 303);
   });
@@ -299,6 +301,7 @@ export function registerDiscussRoutes(app) {
     const result = await createComment(c.env.DB, { postId, parentId, user, body });
     if (result.error) return result.status === 404 ? c.text('Not found', 404) : error(result.error);
     purgePostPage(c, postId);
+    purgePage(c, '/discussions');
     purgePage(c, `/u/${user.username}`);
     return c.redirect(`${back}#c${result.id}`, 303);
   });
@@ -312,6 +315,7 @@ export function registerDiscussRoutes(app) {
     const result = await deleteComment(c.env.DB, { commentId: parseInt(c.req.param('id'), 10), user });
     if (result.error) return c.text(result.error, result.status ?? 400);
     purgePostPage(c, result.postId);
+    purgePage(c, '/discussions');
     return c.redirect(`/p/${result.postId}`, 303);
   });
 }
