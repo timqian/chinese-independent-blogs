@@ -7,6 +7,9 @@ import { CATEGORIES } from './categories.js';
 export const SITE_NAME = 'Indi';
 // What Indi is, for titles and descriptions that need the Chinese keywords
 export const SITE_TAGLINE = '中文独立博客';
+// Bump this when style.css changes: the file itself is cached for 10 minutes,
+// and an old stylesheet with new markup can break the comment/discussion layout.
+const CSS_VERSION = '20261205-2';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;
 
@@ -186,7 +189,7 @@ ${noindex ? html`<meta name="robots" content="noindex, follow">` : ''}
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${CSS_VERSION}">
 <script src="/app.js" defer></script>
 <!-- Analytics are inert here; app.js turns them into real scripts after the
      page's load event. As defer scripts in the head they delayed
@@ -761,7 +764,7 @@ export function embedPage({ site, post, comments, user, commentVoted, ownerId, n
 <title>${post.title || '(无标题)'} · 评论</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${site}/p/${post.id}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${CSS_VERSION}">
 </head>
 <body class="embed-body">
 <main class="embed-wrap" id="indi-embed" data-post="${post.id}">
@@ -788,7 +791,7 @@ export function handoffPage({ code }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>登录成功 · ${SITE_NAME}</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${CSS_VERSION}">
 </head>
 <body class="handoff-body">
 <p>已登录，正在返回文章…</p>
@@ -807,7 +810,7 @@ export function embedNotFoundPage({ site }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文章未收录 · ${SITE_NAME}</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${CSS_VERSION}">
 </head>
 <body class="embed-body">
 <main class="embed-wrap">

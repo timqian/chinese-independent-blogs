@@ -248,6 +248,7 @@ async function discussions(c) {
   const all = [...threads.values()];
   if (page > 1 && !all.length) return notFound(c, stats);
   const voted = await votedIds(c.env.DB, 'comment_votes', 'comment_id', c.get('user')?.id, results.map((r) => r.id));
+  c.header('Cache-Control', 'no-store');
   return c.html(discussionsPage({ ...base(c, stats), items: all.slice(0, DISCUSSION_PAGE_SIZE), page, hasMore: all.length > DISCUSSION_PAGE_SIZE, voted }));
 }
 app.get('/discussions', discussions);
