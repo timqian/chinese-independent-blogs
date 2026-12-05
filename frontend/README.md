@@ -46,6 +46,9 @@ sqlite3 .wrangler/state/v3/d1/miniflare-D1DatabaseObject/*.sqlite "SELECT COUNT(
 | `POST /b/<数字 id>/refresh` | 登录后立即重新抓取该博客的 RSS 并更新文章 |
 | `/b/<id>/followers` | 关注这个博客的人（公开，`noindex`） |
 | `/p/<数字 id>` | 文章讨论页。没有评论前是 `noindex`，避免几万个只有摘要的页面被判为薄内容 |
+| `/embed?url=<文章地址>`、`/embed/p/<id>` | 给其他博客嵌入的评论区 iframe；`noindex`，只允许这些页面被 iframe |
+| `/embed/help` | 嵌入评论的说明页，含基础代码、CSP 和可直接交给 AI/agent 的提示词 |
+| `/embed/handoff` | 登录弹窗的交接页，生成一次性 code 给 iframe |
 | `/following`、`/following/page/2` | 我的关注：关注博主的全部文章，按时间倒序（需要登录，`noindex`） |
 | `/following/blogs`、`/following.opml` | 管理关注的博客、导出 OPML |
 | `/u/<用户名>`、`/u/<用户名>/upvoted`、`/u/<用户名>/following` | 用户主页：评论 / 点赞的文章 / 关注的博客（都公开） |
@@ -55,6 +58,7 @@ sqlite3 .wrangler/state/v3/d1/miniflare-D1DatabaseObject/*.sqlite "SELECT COUNT(
 | `/sitemap.xml`、`/robots.txt` | |
 | `/icons/<key>` | 博客 favicon |
 | `POST /api/admin/crawl?all=1&favicons=all` | 手动抓取，需要 `Authorization: Bearer $ADMIN_TOKEN` |
+| `POST /api/admin/backfill-url-keys?cursor=0&limit=2000` | 回填已有文章的 `posts.url_key`（嵌入评论的 URL 匹配），需要管理员 token |
 
 博客的数字 id 在第一次入库时分配（当前最大值 + 1），之后不变。渲染好的页面在边缘缓存 `CACHE_TTL` 秒（默认 3600，浏览器最多存 300 秒），本地开发在 `.dev.vars` 里设为 0。
 
@@ -89,10 +93,52 @@ Worker 的 secrets（如 `ADMIN_TOKEN`）保存在 Cloudflare，不需要放进 
 - 头像：GitHub 用户登录时把 GitHub 头像复制到本站（githubusercontent.com 在国内常常打不开）；也可以在 `/settings` 上传，浏览器先裁剪压缩成 160×160 再上传。只接受 PNG/JPEG/WebP/GIF。
 - `/icons/*` 和 `/avatars/*` 的响应带 `Content-Security-Policy: sandbox` 和 `nosniff`：favicon 可能是 SVG，直接打开时不能在本站执行脚本。
 - 站内信：有人回复你的评论、评论你认领的博客，或给你的文章、评论点赞时，右上角「消息」显示未读数，`/notifications` 查看，打开即标为已读。自己的回复和点赞不通知；取消点赞时对应通知删除；评论被删除时通知一起删除。
-- 评论删除是软删除（`deleted = 1`），正文保留在数据库里以便管理员恢复，但页面、用户主页和 JSON-LD 都不会再输出它；有回复时只显示「[已删除]」占位。
+- 评论删除是软删除（`deleted = 1`），正文保留在数据库里以便管理员恢复，但页面、用户主页和 JSON-LD 都不会再输出它；有回复时只显示「[已删除]」占位。评论作者、管理员和该博客的已验证认领人都可以删除评论。
 - 文章讨论页有评论后才允许搜索引擎收录，并进入 sitemap。
 - 本地开发时 `.dev.vars` 里的 `EMAIL_DEV_LOG=1` 会把验证码打印到 `wrangler dev` 的输出里，不真正发信。
 - 设为管理员（可以删除任何评论）：`npx wrangler d1 execute independent-blogs --remote --command "UPDATE users SET is_admin = 1 WHERE username = '<用户名>'"`
+
+## 嵌入评论
+
+已收录博客可以在文章模板里放一个容器和一行脚本，把 Indi 的评论区嵌到文章下面。完整的配置说明、CSP 写法和可直接交给 AI/agent 的提示词在 `/embed/help`：
+
+```html
+<div id="indi-comments" data-url="https://example.com/posts/hello"></div>
+<script src="https://indi.blog/embed.js" defer></script>
+```
+
+- `data-url` 可以省略，`embed.js` 会依次读取容器上的 `data-url`、页面的 `<link rel="canonical">`、当前地址。
+- 知道 Indi 文章 id 时可以用 `data-post="123"`，跳过 URL 匹配。
+- 可选 `data-theme="light|dark|auto"`；默认跟随宿主页面的 `data-theme` 或系统主题。
+- 宿主页如果设置了 CSP，需要允许 `script-src https://indi.blog`（加载 `embed.js`）和 `frame-src https://indi.blog`（iframe）。
+
+嵌入页由 `GET /embed?url=...`（或 `/embed/p/<id>`）服务端渲染，和 `/p/<id>` 用的是同一份评论数据。搜索结果是 `noindex`，canonical 指回 `/p/<id>`。
+
+### 登录
+
+GitHub OAuth 不能被 iframe，而且站点的 `sid` 是 `SameSite=Lax`，第三方 iframe 里不会带上。所以嵌入区使用“登录弹窗 + 一次性 code + Bearer token”：
+
+1. 用户在 iframe 里点登录，打开 `/login?next=/embed/handoff?...` 弹窗。
+2. 弹窗里用现有的 GitHub 或邮箱验证码登录。
+3. `/embed/handoff` 生成 60 秒有效、只能使用一次的 code，通过 `postMessage` 交给 iframe。
+4. iframe 用 code 换 `embed_sessions` 里的 token，之后所有评论、回复、投票都带 `Authorization: Bearer`。
+
+token 只存在 iframe 的存储里，不依赖第三方 Cookie；Safari、Firefox、Chrome 都可以用。弹窗被拦截或微信内无法弹窗时，页面会保留“在 Indi 打开”的链接；弹窗没有 `window.opener` 时还会显示可手动粘贴的登录码。
+
+本地开发时把 `SITE_URL` 设为 `http://localhost:8787`，嵌入区登录弹窗里的邮箱验证码会打印在运行 `npm run dev` 的终端中。
+
+### 上线后回填 URL
+
+`posts.url_key` 用于匹配文章链接（统一 `http/https`、`www`、尾斜杠和 `utm_*` 等）。新抓取的文章会自动写入；已有文章在部署后执行一次回填：
+
+```sh
+curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" \
+  "https://indi.blog/api/admin/backfill-url-keys?cursor=0&limit=2000"
+```
+
+返回 `done: false` 时，用返回的 `next` 作为下一次的 `cursor` 继续执行。
+
+第一版只支持 RSS 里出现过的文章；非 RSS 页面、独立页面和未收录博客暂时不会自动建讨论。
 
 ## 认领博客
 

@@ -201,7 +201,7 @@ ${jsonLd.map(jsonLdScript)}
       ${categoryLinks(cat, 'side-cats')}
       <p class="side-links"><a href="/random" rel="nofollow">随机逛一个博客 →</a></p>
       ${githubBadge(stats?.stars)}
-      <div class="about">${SITE_NAME} 收录中文独立博客，<details class="hint"><summary>每小时检查一次 RSS。</summary><span class="hint-body">${CRAWL_DETAILS}</span></details>欢迎在 GitHub 上<a href="https://github.com/timqian/chinese-independent-blogs">提交你的博客</a>。</div>
+      <div class="about">${SITE_NAME} 收录中文独立博客，<details class="hint"><summary>每小时检查一次 RSS。</summary><span class="hint-body">${CRAWL_DETAILS}</span></details>欢迎在 GitHub 上<a href="https://github.com/timqian/chinese-independent-blogs">提交你的博客</a>。想把评论嵌到自己的博客？<a href="/embed/help">看这里</a>。</div>
     </aside>
   </div>
 </div>
@@ -510,6 +510,7 @@ export function claimPage({ site, stats, user, blog, owner, claim, githubShortcu
   const methodName = { dns: 'DNS TXT', meta: 'HTML meta 标签', github: 'GitHub Pages' }[method] ?? '—';
   const isOwner = Boolean(owner && owner.id === user.id);
   const someoneElse = Boolean(owner && owner.id !== user.id);
+  const embedSnippet = `<div id="indi-comments"></div>\n<script src="${site}/embed.js" defer></script>`;
   return layout({
     site, stats, user, path: `${base}/claim`, noindex: true, nav: 'blogs',
     title: `认领 ${blog.name} · ${SITE_NAME}`,
@@ -535,6 +536,14 @@ export function claimPage({ site, stats, user, blog, owner, claim, githubShortcu
             <div><dt>验证方式</dt><dd>${methodName}</dd></div>
             <div><dt>认领时间</dt><dd>${fDate.format((owner.verified_at ?? claim?.verified_at) * 1000)}</dd></div>
           </dl>
+          <section class="claim-method">
+            <h2>嵌入评论</h2>
+            <p>把下面两行加到文章模板里，读者就能在文章页直接看评论、登录和回复：</p>
+            <pre><code>${embedSnippet}</code></pre>
+            <p><button type="button" class="copy-btn" data-copy="${embedSnippet}">复制代码</button></p>
+            <p class="note">脚本会自动读取页面的 <code>link rel="canonical"</code> 匹配 Indi 文章，也可以用 <code>data-post="文章 id"</code> 指定。宿主页如果设置了 CSP，需要允许 <code>script-src ${site}</code> 和 <code>frame-src ${site}</code>。</p>
+            <p><a href="/embed/help?blog=${blog.num}">查看完整说明和给 agent 的提示词 →</a></p>
+          </section>
           <div class="claim-actions">
             <a class="btn" href="${base}">查看博客页</a>
             <form method="post" action="${base}/claim/delete" data-confirm="取消后，博客页的「已认领」标识和评论里的「博主」标识会消失。确定吗？">
@@ -594,7 +603,7 @@ function replyForm(postId, parentId) {
   </form>`;
 }
 
-function commentTree(comments, { post, user, voted, now, ownerId }) {
+function commentTree(comments, { post, user, voted, now, ownerId, embed = false }) {
   const children = new Map();
   for (const c of comments) {
     const key = c.parent_id ?? 0;
@@ -607,24 +616,46 @@ function commentTree(comments, { post, user, voted, now, ownerId }) {
     // A deleted comment only stays as a placeholder when it has replies
     if (c.deleted && !kids) return '';
     const own = user && user.id === c.user_id;
+    const canDelete = own || user?.is_admin || (user && ownerId && user.id === ownerId);
     return html`<div class="comment" id="c${c.id}" style="--depth:${Math.min(depth, 6)}">
       <div class="c-head">
         ${c.deleted || own ? '' : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票' })}
-        ${c.deleted ? html`<span class="c-user">[已删除]</span>` : html`<a class="c-user" href="/u/${c.username}">${userAvatar(c)}${c.username}</a>`}
+        ${c.deleted ? html`<span class="c-user">[已删除]</span>` : html`<a class="c-user" href="/u/${c.username}"${embed ? raw(' target="_blank" rel="noopener"') : ''}>${userAvatar(c)}${c.username}</a>`}
         ${!c.deleted && ownerId && c.user_id === ownerId ? html`<span class="badge author" title="这个博客的博主">博主</span>` : ''}
-        <a class="c-time" href="/p/${post.id}/c/${c.id}"><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>
+        <a class="c-time" href="/p/${post.id}/c/${c.id}"${embed ? raw(' target="_blank" rel="noopener"') : ''}><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>
       </div>
       ${c.deleted ? '' : html`<div class="c-body">${formatBody(c.body)}</div>
       <div class="c-actions">
         ${user
           ? html`<details class="reply"><summary>回复</summary>${replyForm(post.id, c.id)}</details>`
-          : html`<a href="${loginNext}" rel="nofollow">登录后回复</a>`}
-        ${own || user?.is_admin ? html`<form method="post" action="/comment/${c.id}/delete" class="inline-form"><button type="submit" class="link-button">删除</button></form>` : ''}
+          : embed
+            ? html`<button type="button" class="link-button" data-embed-login>登录后回复</button>`
+            : html`<a href="${loginNext}" rel="nofollow">登录后回复</a>`}
+        ${canDelete ? html`<form method="post" action="/comment/${c.id}/delete" class="inline-form"><button type="submit" class="link-button">删除</button></form>` : ''}
       </div>`}
       ${kids ? html`<div class="c-children">${render(c.id, depth + 1)}</div>` : ''}
     </div>`;
   });
   return render(0, 0);
+}
+
+// Shared by the normal post page and the embedded comment widget.
+export function commentsSection({ post, comments, user, voted, now, ownerId, embed = false, error = '' }) {
+  const postPath = `/p/${post.id}`;
+  return html`<section class="comments" id="comments">
+    <h2 class="section-title">${post.comment_count ? `${post.comment_count} 条评论` : '讨论'}</h2>
+    <div id="comment-form">
+      ${error ? html`<p class="form-error" role="alert">${error}</p>` : ''}
+      ${user
+        ? user.username
+          ? replyForm(post.id)
+          : html`<p class="empty-note"><a href="/settings?next=${encodeURIComponent(postPath)}" target="_blank" rel="noopener">设置用户名</a>后就可以参与讨论。</p>`
+        : embed
+          ? html`<p class="login-prompt"><button type="button" class="btn primary" data-embed-login>登录后参与讨论</button> <button type="button" class="link-button" data-embed-code>已有登录码</button> <a class="embed-open" href="${postPath}" target="_blank" rel="noopener">在 Indi 打开</a></p>`
+          : html`<p class="login-prompt"><a class="btn" href="/login?next=${encodeURIComponent(postPath)}" rel="nofollow">登录后参与讨论</a></p>`}
+    </div>
+    ${comments.length ? commentTree(comments, { post, user, voted, now, ownerId, embed }) : html`<p class="empty-note">还没有评论，来说第一句吧。</p>`}
+  </section>`;
 }
 
 export function postPage({ site, stats, user, post, blog, morePosts, comments, voted, commentVoted, error, now, focus }) {
@@ -680,16 +711,7 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
           <time datetime="${iso(post.published_at)}">${fDate.format(post.published_at * 1000)}</time>
         </div>
         ${post.summary ? html`<p class="pp-summary">${post.summary}…</p>` : ''}
-        <section class="comments" id="comments">
-          <h2 class="section-title">${post.comment_count ? `${post.comment_count} 条评论` : '讨论'}</h2>
-          <div id="comment-form">
-            ${error ? html`<p class="form-error" role="alert">${error}</p>` : ''}
-            ${user
-        ? user.username ? replyForm(post.id) : html`<p class="empty-note"><a href="/settings?next=${encodeURIComponent(path)}">设置用户名</a>后就可以参与讨论。</p>`
-        : html`<p class="login-prompt"><a class="btn" href="/login?next=${encodeURIComponent(path)}" rel="nofollow">登录后参与讨论</a></p>`}
-          </div>
-          ${comments.length ? commentTree(comments, { post, user, voted: commentVoted, now, ownerId: blog.ownerId }) : html`<p class="empty-note">还没有评论，来说第一句吧。</p>`}
-        </section>
+        ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId: blog.ownerId, error })}
         ${morePosts.length ? html`<section>
           <h2 class="section-title">${blog.name} 的其他文章</h2>
           <ul class="bp-posts">${morePosts.map((p) => html`<li>
@@ -697,6 +719,180 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
             <time datetime="${iso(p.published_at)}">${fDate.format(p.published_at * 1000)}</time></li>`)}</ul>
         </section>` : ''}
       </article>`,
+  });
+}
+
+// ---------- embedded comments (/embed) ----------
+
+// A page meant to live inside an iframe: no navigation, sidebar or analytics.
+export function embedPage({ site, post, blog, comments, user, voted, commentVoted, now, error = '', theme = '' }) {
+  const themeAttr = theme === 'dark' || theme === 'light' ? raw(` data-theme="${theme}"`) : '';
+  return html`<!doctype html>
+<html lang="zh-CN" class="embed-root"${themeAttr}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${post.title || '(无标题)'} · 评论</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${site}/p/${post.id}">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="embed-body">
+<main class="embed-wrap" id="indi-embed" data-post="${post.id}">
+  <article class="embed-post">
+    <div class="pp-title">
+      ${postVote(post, voted, `/p/${post.id}`)}
+      <h1><a href="${safeHref(post.url)}" target="_blank" rel="noopener">${post.title || '(无标题)'}</a></h1>
+    </div>
+    <div class="meta embed-meta">
+      ${avatar(blog)}<a class="who" href="/b/${blog.num}" target="_blank" rel="noopener">${blog.name}</a>
+      <time datetime="${iso(post.published_at)}">${fDate.format(post.published_at * 1000)}</time>
+    </div>
+  </article>
+  <div id="embed-status" class="embed-status" role="status" aria-live="polite"></div>
+  ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId: blog.ownerId, embed: true, error })}
+  <footer class="embed-foot">
+    <a href="/p/${post.id}" target="_blank" rel="noopener">在 Indi 打开</a>
+    <button type="button" class="link-button" data-embed-logout hidden>退出登录</button>
+  </footer>
+</main>
+<script src="/embed-client.js" defer></script>
+</body>
+</html>`;
+}
+
+// Top-level page opened in the login popup. It hands a one-time code to the
+// iframe that opened it, so the widget can get a bearer token without relying
+// on third-party cookies.
+export function handoffPage({ code }) {
+  return html`<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录成功 · ${SITE_NAME}</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="handoff-body">
+<p>已登录，正在返回文章…</p>
+<p class="note">如果没有自动返回，请关闭此窗口，回到文章页刷新。</p>
+<div id="handoff" data-code="${code}"></div>
+<script src="/embed-handoff.js" defer></script>
+</body>
+</html>`;
+}
+
+export function embedNotFoundPage({ site }) {
+  return html`<!doctype html>
+<html lang="zh-CN" class="embed-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章未收录 · ${SITE_NAME}</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="embed-body">
+<main class="embed-wrap">
+  <p>这篇文章还没有被 ${SITE_NAME} 收录。</p>
+  <p class="note">如果博客已经收录，请确认页面里的 <code>link rel="canonical"</code> 和 RSS 里的文章链接一致。</p>
+  <p><a href="${site}/blogs" target="_blank" rel="noopener">查看已收录的博客</a></p>
+</main>
+</body>
+</html>`;
+}
+
+// Public help page, also used as the destination for the copy-paste agent prompt.
+export function embedHelpPage({ site, user, blog = null }) {
+  const snippet = `<div id="indi-comments"></div>\n<script src="${site}/embed.js" defer></script>`;
+  const csp = `script-src ${site};\nframe-src ${site};`;
+  const urlSnippet = `<div id="indi-comments" data-url="https://example.com/posts/hello"></div>`;
+  const prompt = `你是一个博客项目的维护者。请帮我把 Indi 评论嵌入到文章页。
+
+背景：
+- 文章详情页模板：<填写模板路径，例如 src/pages/posts/[slug].astro>
+- 每篇文章的公开 URL：<填写，例如 https://example.com/posts/{slug}>
+- Indi 地址：${site}
+
+要求：
+1. 只在文章详情页添加，不要加到首页、列表页或分类页。
+2. 在文章正文之后、页脚之前加入：
+${snippet}
+3. 确认文章页 <head> 中有指向该文章公开 URL 的 canonical。如果没有，把容器改成：
+   ${urlSnippet.replace('https://example.com/posts/hello', '<文章公开 URL>')}
+4. 如果项目配置了 CSP，允许：
+${csp}
+5. 不要修改文章正文、路由和其他页面，不要引入新依赖。
+6. 构建并本地打开一篇文章，确认 iframe 出现、评论能加载；如果控制台有 CSP 或跨域错误，把错误和修改的文件一起报告。
+7. 最后列出修改的文件和测试步骤。`;
+
+  return layout({
+    site, stats: null, user, path: '/embed/help', nav: 'blogs',
+    title: `把 Indi 评论嵌入你的博客 · ${SITE_NAME}`,
+    description: '在自己的博客文章页嵌入 Indi 评论区，支持 GitHub 和邮箱验证码登录。',
+    body: html`<article class="embed-help">
+      <h1 class="page-title">把 Indi 评论嵌入你的博客</h1>
+      <p>${blog ? html`正在为 <a href="/b/${blog.num}">${blog.name}</a> 配置。` : ''}嵌入后读者可以在你的文章页直接看评论、登录和回复；评论和 Indi 的 <code>/p/&lt;id&gt;</code> 页面是同一份数据。</p>
+      <p class="note">只支持已经被 Indi 收录的 RSS 文章。博客还没收录的话，先去 <a href="https://github.com/timqian/chinese-independent-blogs" target="_blank" rel="noopener">GitHub 提交</a>，收录并认领后即可使用。</p>
+
+      <section class="claim-method">
+        <h2>1. 在文章模板里加两行</h2>
+        <pre><code>${snippet}</code></pre>
+        <p><button type="button" class="copy-btn" data-copy="${snippet}">复制代码</button></p>
+        <p class="note">放在文章正文之后、页脚之前。不要放在会被列表页共用的布局里，否则列表页也会尝试加载评论。</p>
+      </section>
+
+      <section class="claim-method">
+        <h2>2. 确认文章 URL</h2>
+        <p>脚本默认读取页面的 <code>&lt;link rel="canonical"&gt;</code> 来匹配 Indi 文章。只要 canonical 指向这篇文章的公开地址，就不需要额外配置。</p>
+        <p>没有 canonical 时，用 <code>data-url</code> 指定：</p>
+        <pre><code>${urlSnippet}</code></pre>
+        <dl class="claim-fields">
+          <div><dt>data-url</dt><dd>文章公开 URL；不填则读 canonical，再退回当前地址。</dd></div>
+          <div><dt>data-post</dt><dd>Indi 文章 id（<code>/p/&lt;id&gt;</code> 里的数字），跳过 URL 匹配。</dd></div>
+          <div><dt>data-theme</dt><dd><code>light</code>、<code>dark</code> 或 <code>auto</code>，不填跟随系统。</dd></div>
+        </dl>
+      </section>
+
+      <section class="claim-method">
+        <h2>3. 如果站点有 CSP</h2>
+        <p>允许脚本和 iframe：</p>
+        <pre><code>${csp}</code></pre>
+        <p><button type="button" class="copy-btn" data-copy="${csp}">复制 CSP</button></p>
+      </section>
+
+      <section class="claim-method" id="agent">
+        <h2>4. 把提示词交给 AI / agent</h2>
+        <p>把下面这段复制给你的 coding agent，先填好尖括号里的模板路径和文章 URL：</p>
+        <pre><code>${prompt}</code></pre>
+        <p><button type="button" class="copy-btn" data-copy="${prompt}">复制提示词</button></p>
+        <p class="note">提示词要求 agent 只改文章模板、补齐 canonical、处理 CSP，并在本地验证。</p>
+      </section>
+
+      <section class="claim-method">
+        <h2>常见博客系统放哪里</h2>
+        <dl class="claim-fields">
+          <div><dt>Hugo</dt><dd><code>layouts/_default/single.html</code>，正文之后、页脚之前</dd></div>
+          <div><dt>Hexo</dt><dd><code>themes/&lt;theme&gt;/layout/post.ejs</code>（或 <code>post.pug</code>）</dd></div>
+          <div><dt>Astro</dt><dd><code>src/pages/posts/[slug].astro</code>，<code>&lt;Content /&gt;</code> 之后</dd></div>
+          <div><dt>Next.js</dt><dd><code>app/posts/[slug]/page.tsx</code>，文章内容之后</dd></div>
+          <div><dt>WordPress</dt><dd><code>single.php</code>，<code>get_footer()</code> 之前</dd></div>
+        </dl>
+      </section>
+
+      <section class="claim-method">
+        <h2>5. 验证</h2>
+        <ol>
+          <li>打开一篇文章，评论 iframe 应该出现。</li>
+          <li>点「登录后参与讨论」，弹窗里可以用 GitHub 或邮箱验证码登录。</li>
+          <li>发一条测试评论；它也会出现在 Indi 的 <code>/p/&lt;id&gt;</code> 页面。</li>
+          <li>如果显示「这篇文章还没有被 Indi 收录」，检查 canonical 和 RSS 里的链接是否一致。</li>
+        </ol>
+      </section>
+
+      <p class="note">认领自己的博客后，还可以在认领页复制嵌入代码、删除自己博客下的评论。<a href="/blogs">查看已收录博客</a></p>
+    </article>`,
   });
 }
 

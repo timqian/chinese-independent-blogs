@@ -1873,3 +1873,112 @@ a.followers:hover {
     width: auto;
   }
 }
+
+/* ---------- embed instructions (/embed/help) ---------- */
+.embed-help {
+  max-width: 76ch;
+}
+
+.embed-help > .page-title {
+  margin-bottom: 8px;
+}
+
+.embed-help .claim-method pre {
+  white-space: pre-wrap;
+}
+
+.embed-help .claim-method pre code {
+  white-space: pre-wrap;
+}
+
+.embed-help ol {
+  padding-left: 1.4em;
+}
+
+.embed-help ol li {
+  margin: 6px 0;
+}
+
+/* ---------- embedded comments (/embed) ---------- */
+html.embed-root,
+html.embed-root body.embed-body {
+  background: transparent;
+}
+
+.embed-body {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.embed-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2px 4px 16px;
+}
+
+.embed-post .pp-title {
+  margin-top: 0;
+  align-items: flex-start;
+}
+
+.embed-post .pp-title h1 {
+  font-size: 1.15rem;
+}
+
+.embed-meta {
+  margin-left: 0;
+}
+
+.embed-post .pp-title .vote {
+  padding-top: 2px;
+}
+
+.embed-foot {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+.embed-foot a {
+  color: var(--faint);
+}
+
+.embed-open {
+  font-size: 0.8rem;
+  color: var(--faint);
+  margin-left: 6px;
+}
+
+.embed-status {
+  min-height: 1.2em;
+  padding: 0 4px 8px;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.handoff-body {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  font-family: var(--font-body);
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.handoff-body .note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.handoff-code code {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  word-break: break-all;
+}

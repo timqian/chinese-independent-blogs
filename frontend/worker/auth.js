@@ -18,12 +18,12 @@ const AVATAR_MAX_BYTES = 300 * 1024;
 
 const now = () => Math.floor(Date.now() / 1000);
 
-function randomToken(bytes = 32) {
+export function randomToken(bytes = 32) {
   const buf = crypto.getRandomValues(new Uint8Array(bytes));
   return btoa(String.fromCharCode(...buf)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function sha256(text) {
+export async function sha256(text) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -166,7 +166,10 @@ export function registerAuthRoutes(app) {
 
   app.post('/logout', async (c) => {
     const token = getCookie(c, 'sid');
+    const user = c.get('user');
     if (token) await c.env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run();
+    // Signing out of the site also signs out the embedded comment widgets
+    if (user) await c.env.DB.prepare('DELETE FROM embed_sessions WHERE user_id = ?').bind(user.id).run();
     deleteCookie(c, 'sid', { path: '/' });
     return c.redirect('/', 303);
   });

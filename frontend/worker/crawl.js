@@ -2,6 +2,7 @@
 import { fetchAllFeeds, mapWithConcurrency, parseBlogsCsv } from '../../scripts/lib/feed.mjs';
 import { categorize } from './categories.js';
 import { fetchFavicon, iconKey } from './favicon.js';
+import { urlKey } from './url.js';
 
 const DAY = 24 * 3600;
 const MONTH = Math.round(30.44 * DAY);
@@ -119,8 +120,8 @@ export async function crawlFeeds(db, { limit, all = false, blogId, deadline = In
     .bind(all || specificBlog ? 1 : 0, now, blogId ?? null, blogId ?? null, limit ?? -1).all();
 
   const insertPost = db.prepare(`
-    INSERT INTO posts (blog_id, url, title, summary, published_at, first_seen_at)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO posts (blog_id, url, url_key, title, summary, published_at, first_seen_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT (blog_id, url) DO NOTHING`);
   const updateBlog = db.prepare(`
     UPDATE blogs SET status = ?, error = ?, last_checked_at = ?, last_ok_at = ?, failing_since = ?, dead_since = ?, last_post_at = ?, next_check_at = ?,
@@ -161,7 +162,7 @@ export async function crawlFeeds(db, { limit, all = false, blogId, deadline = In
         // Feeds without a time zone, or date-only ones, can land in the future (shown as "just now" for hours)
         .map((e) => (e.date > nowMs ? { ...e, date: new Date(nowMs) } : e));
       for (const e of entries) {
-        statements.push(insertPost.bind(blog.id, e.url, e.title ?? '', e.summary ?? null, Math.floor(e.date / 1000), now));
+        statements.push(insertPost.bind(blog.id, e.url, urlKey(e.url), e.title ?? '', e.summary ?? null, Math.floor(e.date / 1000), now));
       }
       const newest = entries[0] ? Math.floor(entries[0].date / 1000) : null;
       if (newest && now - newest < DAY) newestTotal++;
