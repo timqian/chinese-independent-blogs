@@ -109,6 +109,17 @@ function ownVote(score) {
   </div>`;
 }
 
+// One place for the comment vote control, shared by the post page and the
+// discussions page.
+function commentVote(c, { user, voted, next }) {
+  if (c.deleted) return '';
+  if (user && user.id === c.user_id) return ownVote(c.score);
+  return voteForm({
+    action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score,
+    voted: voted?.has(c.id), next, label: '给这条评论投票',
+  });
+}
+
 const commentsLink = (p) => html`<a class="discuss" href="/p/${p.id}">${p.comment_count ? `${p.comment_count} 条评论` : '讨论'}</a>`;
 
 function jsonLdScript(data) {
@@ -323,18 +334,13 @@ function discussionThread({ post, comments, rootId, now, ownerId = post.ownerId,
     const kids = (children.get(c.id) ?? []).map((k) => node(k, depth + 1)).filter(Boolean);
     // A deleted comment only stays as a placeholder when it has replies
     if (c.deleted && !kids.length) return '';
-    const own = user && user.id === c.user_id;
-    const vote = c.deleted
-      ? ''
-      : own
-        ? ownVote(c.score)
-        : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next, label: '给这条评论投票' });
+    const vote = commentVote(c, { user, voted, next });
     return html`<div class="d-comment" id="c${c.id}">
+      <div class="c-vote">${vote}</div>
       <div class="d-head">
         ${c.deleted ? html`<span class="d-user">[已删除]</span>` : html`<a class="d-user" href="/u/${c.username}">${userAvatar({ username: c.username, avatar_url: c.avatar_url })}${c.username}</a>`}
         ${!c.deleted && ownerId && c.user_id === ownerId ? html`<span class="badge author" title="这个博客的博主">博主</span>` : ''}
         <a class="d-time" href="/p/${post.id}/c/${c.id}" title="这条评论的链接"><time datetime="${iso(c.created_at)}">${timeAgo(c.created_at, now)}</time></a>
-        ${vote}
       </div>
       ${c.deleted ? '' : html`<div class="d-body">${c.body.trim().replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n')}</div>`}
       ${kids.length ? html`<div class="d-replies">${kids}</div>` : ''}
@@ -633,11 +639,7 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
     const own = user && user.id === c.user_id;
     const canDelete = own || user?.is_admin || (user && ownerId && user.id === ownerId);
     const showActions = Boolean(user || canDelete || !embed);
-    const vote = c.deleted
-      ? ''
-      : own
-        ? ownVote(c.score)
-        : voteForm({ action: '/comment-vote', field: 'comment_id', id: c.id, score: c.score, voted: voted?.has(c.id), next: `/p/${post.id}#c${c.id}`, label: '给这条评论投票' });
+    const vote = commentVote(c, { user, voted, next: `/p/${post.id}#c${c.id}` });
     return html`<div class="comment" id="c${c.id}" style="--depth:${Math.min(depth, 6)}">
       <div class="c-head${c.deleted ? ' c-deleted' : ''}">
         <div class="c-vote">${vote}</div>

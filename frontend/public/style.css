@@ -1719,32 +1719,18 @@ a.followers:hover {
   border-bottom: 1px solid var(--line);
 }
 
+.d-comment {
+  position: relative;
+}
+
 .d-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  margin-left: 28px;
   font-size: 0.85rem;
   color: var(--faint);
-}
-
-.d-head .vote {
-  flex-direction: row;
-  align-items: center;
-  gap: 3px;
-  margin-left: 2px;
-  padding: 0;
-}
-
-.d-head .vote button {
-  min-width: 18px;
-  min-height: 20px;
-  font-size: 0.75rem;
-}
-
-.d-head .vote .score {
-  min-height: 1em;
-  line-height: 1.1;
 }
 
 .d-user {
@@ -1767,15 +1753,15 @@ a.followers:hover {
 }
 
 .d-body {
-  margin: 6px 0;
+  margin: 6px 0 6px 28px;
   white-space: pre-line;
   overflow-wrap: anywhere;
   line-height: 1.6;
 }
 
 .d-replies {
-  margin: 8px 0 0 10px;
-  padding-left: 14px;
+  margin: 8px 0 0 4px;
+  padding-left: 8px;
   border-left: 2px solid var(--line);
 }
 
@@ -1785,6 +1771,7 @@ a.followers:hover {
 
 .d-on {
   margin-top: 8px;
+  padding-left: 28px;
   display: flex;
   gap: 10px;
   font-size: 0.85rem;
