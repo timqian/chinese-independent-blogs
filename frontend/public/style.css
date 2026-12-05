@@ -489,10 +489,12 @@ main {
 }
 
 .vote .score {
+  display: block;
+  min-height: 1.1em;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--faint);
-  line-height: 1.2;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1012,9 +1014,15 @@ main {
 /* ---------- post page (/p/:id) ---------- */
 .pp-title {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 10px;
   margin-top: 26px;
+}
+
+.pp-title .vote {
+  width: 22px;
+  flex: none;
+  align-self: flex-start;
 }
 
 .pp-title .vote button {
@@ -1100,9 +1108,10 @@ main {
 }
 
 .c-head {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 4px;
+  padding-left: 28px;
   font-size: 0.8rem;
   color: var(--faint);
 }
@@ -1113,15 +1122,16 @@ main {
 }
 
 .c-vote {
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 24px;
-  flex: none;
   display: flex;
-  justify-content: flex-start;
-  padding-top: 0;
+  justify-content: center;
 }
 
 .c-vote .vote {
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   gap: 0;
   padding: 0;
@@ -1131,6 +1141,11 @@ main {
   min-width: 18px;
   min-height: 22px;
   font-size: 0.75rem;
+}
+
+.c-vote .vote .score {
+  min-height: 1.1em;
+  line-height: 1.1;
 }
 
 .c-meta {
