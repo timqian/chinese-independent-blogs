@@ -140,8 +140,10 @@ app.use('*', async (c, next) => {
   const path = new URL(c.req.url).pathname;
   const signedIn = /(?:^|;\s*)sid=/.test(c.req.header('Cookie') ?? '');
   // Embed pages are rendered per request (the widget has its own bearer auth)
-  // and API responses are never shared.
-  const noCache = path.startsWith('/embed') || path.startsWith('/api/embed');
+  // and API responses are never shared. Discussions carry live vote state, so
+  // they skip the edge cache too; otherwise a deploy or vote can look stale.
+  const noCache = path.startsWith('/embed') || path.startsWith('/api/embed')
+    || path === '/discussions' || path.startsWith('/discussions/page/');
   if (c.req.method !== 'GET' || !ttl || signedIn || noCache || path.startsWith('/api/admin') || path === '/random' || path.startsWith('/auth/')) return next();
   const cache = caches.default;
   const hit = await cache.match(c.req.raw);
