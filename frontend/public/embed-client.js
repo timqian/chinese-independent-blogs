@@ -111,13 +111,6 @@
       openLogin();
       return;
     }
-    if (event.target.closest('[data-embed-code]')) {
-      event.preventDefault();
-      saveDraft();
-      const code = window.prompt('粘贴 Indi 登录码');
-      if (code && code.trim()) exchangeCode(code.trim());
-      return;
-    }
     const logout = event.target.closest('[data-embed-logout]');
     if (logout) {
       event.preventDefault();

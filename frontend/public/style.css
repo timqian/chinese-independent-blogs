@@ -2052,13 +2052,3 @@ html.embed-root body.embed-body {
   color: var(--muted);
   font-size: 0.9rem;
 }
-
-.handoff-code code {
-  display: inline-block;
-  padding: 4px 8px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  word-break: break-all;
-}

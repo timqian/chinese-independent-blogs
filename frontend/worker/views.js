@@ -9,7 +9,7 @@ export const SITE_NAME = 'Indi';
 export const SITE_TAGLINE = '中文独立博客';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
-const CSS_VERSION = '20261205-2';
+const CSS_VERSION = '20261205-3';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;
 
@@ -681,7 +681,6 @@ export function commentsSection({ post, comments, user, voted, now, ownerId, emb
           ? html`<div class="comment-form">
               <textarea name="body" rows="3" maxlength="5000" placeholder="说说你的看法"></textarea>
               <button type="button" class="btn primary" data-embed-login>登录 Indi 以评论</button>
-              <p class="note">支持 GitHub / 邮箱验证码 · <button type="button" class="link-button" data-embed-code>已有登录码</button></p>
             </div>`
           : html`<p class="login-prompt"><a class="btn" href="/login?next=${encodeURIComponent(postPath)}" rel="nofollow">登录后参与讨论</a></p>`}
     </div>
