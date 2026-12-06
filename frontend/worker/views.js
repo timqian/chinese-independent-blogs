@@ -9,7 +9,7 @@ export const SITE_NAME = 'Indi';
 export const SITE_TAGLINE = '中文独立博客';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
-const CSS_VERSION = '20261206-2';
+const CSS_VERSION = '20261206-3';
 const JS_VERSION = '20261206-2';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;

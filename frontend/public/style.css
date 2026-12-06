@@ -1114,8 +1114,6 @@ main {
 /* Separate threads at the top level; replies stay in one visual block. */
 .comments > .comment {
   margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
 }
 
 .c-children {
@@ -2039,10 +2037,6 @@ html.embed-root body.embed-body {
 
 .embed-body .comment-form textarea {
   height: 4.5em;
-}
-
-.embed-body .comment-form textarea:focus {
-  height: 6em;
 }
 
 .embed-status {
