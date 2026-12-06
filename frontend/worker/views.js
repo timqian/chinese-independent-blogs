@@ -684,7 +684,7 @@ export function commentsSection({ post, comments, user, voted, now, ownerId, emb
         : embed
           ? html`<div class="comment-form">
               <textarea name="body" rows="3" maxlength="5000" placeholder="说说你的看法"></textarea>
-              <button type="button" class="btn primary" data-embed-login>登录 Indi 以评论</button>
+              <button type="button" class="btn primary" data-embed-login>登录</button>
             </div>`
           : html`<p class="login-prompt"><a class="btn" href="/login?next=${encodeURIComponent(postPath)}" rel="nofollow">登录后参与讨论</a></p>`}
     </div>
