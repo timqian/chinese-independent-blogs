@@ -479,11 +479,22 @@ main {
   color: var(--accent);
 }
 
+.vote button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.vote button:disabled:hover {
+  color: var(--faint);
+}
+
 .vote .score {
+  display: block;
+  min-height: 1.1em;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--faint);
-  line-height: 1.2;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1003,9 +1014,15 @@ main {
 /* ---------- post page (/p/:id) ---------- */
 .pp-title {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 10px;
   margin-top: 26px;
+}
+
+.pp-title .vote {
+  width: 22px;
+  flex: none;
+  align-self: flex-start;
 }
 
 .pp-title .vote button {
@@ -1043,6 +1060,10 @@ main {
 }
 
 /* ---------- comments ---------- */
+.comments {
+  max-width: 720px;
+}
+
 .comment-form {
   display: grid;
   gap: 8px;
@@ -1057,7 +1078,7 @@ main {
   padding: 10px 12px;
   line-height: 1.6;
   resize: vertical;
-  min-height: 5em;
+  min-height: 3.5em;
 }
 
 .comment-form textarea:focus {
@@ -1066,38 +1087,94 @@ main {
 }
 
 .comment-form .btn {
-  justify-self: start;
+  justify-self: end;
+}
+
+.comment-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.comment-form-actions .link-button {
+  color: var(--faint);
+}
+
+.comment-form-actions .link-button:hover {
+  color: var(--fg);
 }
 
 .comment {
   margin-top: 14px;
-  padding-left: calc(min(var(--depth), 1) * 14px);
+  padding-left: calc(min(var(--depth), 1) * 10px);
   border-left: calc(min(var(--depth), 1) * 1px) solid var(--line);
 }
 
+/* Separate threads at the top level; replies stay in one visual block. */
+.comments > .comment {
+  margin-top: 16px;
+}
+
 .c-children {
-  margin-left: 4px;
+  margin-left: 2px;
 }
 
 .c-head {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  padding-left: 28px;
   font-size: 0.8rem;
   color: var(--faint);
 }
 
-.c-head .vote {
-  flex-direction: row;
-  gap: 3px;
+.c-head.c-deleted {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.c-vote {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.c-vote .vote {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
   padding: 0;
+}
+
+.c-vote .vote button {
+  min-width: 18px;
+  min-height: 22px;
+  font-size: 0.75rem;
+}
+
+.c-vote .vote .score {
+  min-height: 1.1em;
+  line-height: 1.1;
+}
+
+.c-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .c-user {
   color: var(--muted);
   font-weight: 600;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
 .c-user:hover {
@@ -1114,7 +1191,8 @@ main {
 }
 
 .c-body {
-  margin-top: 2px;
+  margin-top: 4px;
+  margin-left: 28px;
   overflow-wrap: anywhere;
   max-width: 70ch;
 }
@@ -1129,20 +1207,33 @@ main {
 
 .c-actions {
   display: flex;
-  gap: 14px;
-  align-items: baseline;
+  gap: 16px;
+  align-items: center;
+  margin-left: 28px;
   font-size: 0.78rem;
   color: var(--faint);
 }
 
-.c-actions a {
+.c-actions a,
+.c-actions .link-button {
   color: var(--faint);
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.c-actions a:hover,
+.c-actions .link-button:hover {
+  color: var(--fg);
 }
 
 .reply summary {
   cursor: pointer;
   color: var(--faint);
   list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
 }
 
 .reply summary::-webkit-details-marker {
@@ -1641,10 +1732,16 @@ a.followers:hover {
   border-bottom: 1px solid var(--line);
 }
 
+.d-comment {
+  position: relative;
+}
+
 .d-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  margin-left: 28px;
   font-size: 0.85rem;
   color: var(--faint);
 }
@@ -1669,15 +1766,15 @@ a.followers:hover {
 }
 
 .d-body {
-  margin: 6px 0;
+  margin: 6px 0 6px 28px;
   white-space: pre-line;
   overflow-wrap: anywhere;
   line-height: 1.6;
 }
 
 .d-replies {
-  margin: 8px 0 0 10px;
-  padding-left: 14px;
+  margin: 8px 0 0 4px;
+  padding-left: 8px;
   border-left: 2px solid var(--line);
 }
 
@@ -1687,6 +1784,7 @@ a.followers:hover {
 
 .d-on {
   margin-top: 8px;
+  padding-left: 28px;
   display: flex;
   gap: 10px;
   font-size: 0.85rem;
@@ -1872,4 +1970,97 @@ a.followers:hover {
   .claim-fields dt {
     width: auto;
   }
+}
+
+/* ---------- embed instructions (/embed/help) ---------- */
+.embed-help {
+  max-width: 76ch;
+}
+
+.embed-help > .page-title {
+  margin-bottom: 8px;
+}
+
+.embed-help .claim-method pre {
+  white-space: pre-wrap;
+}
+
+.embed-help .claim-method pre code {
+  white-space: pre-wrap;
+}
+
+.embed-help ol {
+  padding-left: 1.4em;
+}
+
+.embed-help ol li {
+  margin: 6px 0;
+}
+
+/* ---------- embedded comments (/embed) ---------- */
+html.embed-root,
+html.embed-root body.embed-body {
+  background: transparent;
+}
+
+.embed-body {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.embed-wrap {
+  max-width: none;
+  margin: 0;
+  padding: 2px 4px 16px;
+}
+
+.embed-wrap .comments > .section-title {
+  margin-top: 8px;
+}
+
+.embed-powered {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.embed-powered a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.embed-powered a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+.embed-body .comment-form textarea {
+  height: 4.5em;
+}
+
+.embed-status {
+  max-width: 720px;
+  min-height: 1.2em;
+  padding: 0 4px 8px;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.embed-status:empty {
+  display: none;
+}
+
+.handoff-body {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  font-family: var(--font-body);
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.handoff-body .note {
+  color: var(--muted);
+  font-size: 0.9rem;
 }

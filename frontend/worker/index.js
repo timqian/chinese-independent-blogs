@@ -8,6 +8,8 @@ import { registerClaimRoutes } from './claims.js';
 import { buildSnapshot, crawlFavicons, crawlFeeds, repoStars, syncBlogs } from './crawl.js';
 import { announceNewBlogs, announceWeeklyTop, describeChat, telegramEnabled } from './telegram.js';
 import { hotPosts, registerDiscussRoutes, votedIds } from './discuss.js';
+import { registerEmbedRoutes } from './embed.js';
+import { urlKey } from './url.js';
 import { blockedBlogsPage, blogFollowersPage, blogPage, categoryName, directoryPage, discussionsPage, errorPage, followingBlogsPage, followingOpml, followingPage, hotPage, notificationsPage, postPage, sitemap, timelinePage, userBlogsPage, userFollowingPage, userPage, userUpvotedPage } from './views.js';
 
 const FAVICONS_PER_RUN = 60;
@@ -111,13 +113,17 @@ const CSP = [
   "form-action 'self'",
   "frame-ancestors 'none'",
 ].join('; ');
+// The comment widget is meant to be framed; everything else is not.
+const CSP_EMBED = CSP.replace("frame-ancestors 'none'", 'frame-ancestors *');
 
 // Outermost, so cached responses get the headers too
 app.use('*', async (c, next) => {
   await next();
   if (!c.res.headers.get('Content-Type')?.startsWith('text/html')) return;
   c.res = new Response(c.res.body, c.res);
-  c.res.headers.set('Content-Security-Policy', CSP);
+  const path = new URL(c.req.url).pathname;
+  const embed = path === '/embed' || path === '/embed/' || path.startsWith('/embed/p/');
+  c.res.headers.set('Content-Security-Policy', embed ? CSP_EMBED : CSP);
   c.res.headers.set('X-Content-Type-Options', 'nosniff');
   c.res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 });
@@ -133,7 +139,12 @@ app.use('*', async (c, next) => {
   const ttl = parseInt(c.env.CACHE_TTL ?? '3600', 10);
   const path = new URL(c.req.url).pathname;
   const signedIn = /(?:^|;\s*)sid=/.test(c.req.header('Cookie') ?? '');
-  if (c.req.method !== 'GET' || !ttl || signedIn || path.startsWith('/api/admin') || path === '/random' || path.startsWith('/auth/')) return next();
+  // Embed pages are rendered per request (the widget has its own bearer auth)
+  // and API responses are never shared. Discussions carry live vote state, so
+  // they skip the edge cache too; otherwise a deploy or vote can look stale.
+  const noCache = path.startsWith('/embed') || path.startsWith('/api/embed')
+    || path === '/discussions' || path.startsWith('/discussions/page/');
+  if (c.req.method !== 'GET' || !ttl || signedIn || noCache || path.startsWith('/api/admin') || path === '/random' || path.startsWith('/auth/')) return next();
   const cache = caches.default;
   const hit = await cache.match(c.req.raw);
   if (hit) return hit;
@@ -149,6 +160,7 @@ app.use('*', async (c, next) => {
 app.use('*', sessionMiddleware);
 registerAuthRoutes(app);
 registerDiscussRoutes(app);
+registerEmbedRoutes(app);
 registerClaimRoutes(app);
 
 // ---------- pages ----------
@@ -216,7 +228,7 @@ async function discussions(c) {
       GROUP BY t.root_id HAVING last_at IS NOT NULL
       ORDER BY last_at DESC, t.root_id DESC LIMIT ? OFFSET ?
     )
-    SELECT act.root_id, act.last_at, c.id, c.parent_id, c.post_id, c.user_id, c.body, c.deleted, c.created_at,
+    SELECT act.root_id, act.last_at, c.id, c.parent_id, c.post_id, c.user_id, c.body, c.deleted, c.created_at, c.score,
            u.username, u.avatar_url, p.title, p.comment_count,
            CASE WHEN bu.id IS NOT NULL THEN bc.user_id END AS owner_id
     FROM act JOIN tree t ON t.root_id = act.root_id
@@ -235,7 +247,9 @@ async function discussions(c) {
   }
   const all = [...threads.values()];
   if (page > 1 && !all.length) return notFound(c, stats);
-  return c.html(discussionsPage({ ...base(c, stats), items: all.slice(0, DISCUSSION_PAGE_SIZE), page, hasMore: all.length > DISCUSSION_PAGE_SIZE }));
+  const voted = await votedIds(c.env.DB, 'comment_votes', 'comment_id', c.get('user')?.id, results.map((r) => r.id));
+  c.header('Cache-Control', 'no-store');
+  return c.html(discussionsPage({ ...base(c, stats), items: all.slice(0, DISCUSSION_PAGE_SIZE), page, hasMore: all.length > DISCUSSION_PAGE_SIZE, voted }));
 }
 app.get('/discussions', discussions);
 app.get('/discussions/page/:n{[0-9]+}', discussions);
@@ -686,6 +700,28 @@ app.post('/api/admin/crawl', async (c) => {
   })();
   c.executionCtx.waitUntil(job);
   return new Response(readable, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+});
+
+// One-off backfill for posts inserted before url_key existed. Run it a few
+// times with the returned cursor until `done` is true:
+//   curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" \
+//     "https://indi.blog/api/admin/backfill-url-keys?cursor=0&limit=2000"
+app.post('/api/admin/backfill-url-keys', async (c) => {
+  if (!c.env.ADMIN_TOKEN || c.req.header('Authorization') !== `Bearer ${c.env.ADMIN_TOKEN}`) return c.json({ error: 'Not found' }, 404);
+  const db = c.env.DB;
+  const cursor = Math.max(0, parseInt(c.req.query('cursor') ?? '0', 10) || 0);
+  const max = Math.min(10_000, Math.max(1, parseInt(c.req.query('limit') ?? '2000', 10) || 2000));
+  let last = cursor;
+  let updated = 0;
+  while (updated < max) {
+    const { results } = await db.prepare('SELECT id, url FROM posts WHERE id > ? ORDER BY id LIMIT 100').bind(last).all();
+    if (!results.length) break;
+    last = results[results.length - 1].id;
+    await db.batch(results.map((r) => db.prepare('UPDATE posts SET url_key = ? WHERE id = ?').bind(urlKey(r.url), r.id)));
+    updated += results.length;
+  }
+  const more = await db.prepare('SELECT 1 FROM posts WHERE id > ? LIMIT 1').bind(last).first();
+  return c.json({ updated, next: last, done: !more });
 });
 
 // Post the weekly top list now (same as the Monday cron)

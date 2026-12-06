@@ -11,3 +11,12 @@
 
 /favicon.svg
   Cache-Control: public, max-age=86400
+
+/embed.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/embed-client.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/embed-handoff.js
+  Cache-Control: no-store

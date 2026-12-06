@@ -80,6 +80,121 @@ export async function hotPosts(db, userId = null) {
   return sorted.sort((a, b) => b.r - a.r).map((x) => x.p);
 }
 
+const postWithOwner = (db, postId) => db.prepare(`
+  SELECT p.id, p.blog_id, p.score, p.comment_count,
+         CASE WHEN o.id IS NOT NULL THEN bc.user_id END AS owner_id
+  FROM posts p
+  LEFT JOIN blog_claims bc ON bc.blog_id = p.blog_id AND bc.verified_at IS NOT NULL
+  LEFT JOIN users o ON o.id = bc.user_id AND o.banned = 0
+  WHERE p.id = ?`).bind(postId).first();
+
+// Shared by the normal pages and the embedded comment widget, so validation,
+// rate limits and notifications stay in one place.
+export async function createComment(db, { postId, parentId = null, user, body }) {
+  const text = String(body ?? '').replace(/\r\n/g, '\n').trim();
+  if (!text) return { error: '评论不能为空。' };
+  if (text.length > COMMENT_MAX_LENGTH) return { error: `评论最多 ${COMMENT_MAX_LENGTH} 个字。` };
+  const post = await postWithOwner(db, postId);
+  if (!post) return { error: 'Not found', status: 404 };
+  let parent = null;
+  if (parentId) {
+    parent = await db.prepare('SELECT user_id, deleted FROM comments WHERE id = ? AND post_id = ?').bind(parentId, postId).first();
+    if (!parent) return { error: '要回复的评论不存在。' };
+  }
+  const t = now();
+  const recent = await db.prepare('SELECT MAX(created_at) AS last, COUNT(*) AS n FROM comments WHERE user_id = ? AND created_at > ?')
+    .bind(user.id, t - 86400).first();
+  if (recent.last && t - recent.last < COMMENT_MIN_INTERVAL) return { error: '评论太快了，请稍等几秒再发。' };
+  if (recent.n >= COMMENTS_PER_DAY) return { error: '今天的评论数已达上限。' };
+
+  const [{ results: [inserted] }] = await db.batch([
+    db.prepare('INSERT INTO comments (post_id, parent_id, user_id, body, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id')
+      .bind(postId, parentId, user.id, text, t),
+    db.prepare('UPDATE posts SET comment_count = comment_count + 1 WHERE id = ?').bind(postId),
+  ]);
+  // Tell the parent comment's author about the reply, and the blog's verified
+  // owner about any new comment (not when either is the commenter themself).
+  const notices = [];
+  if (parent && !parent.deleted && parent.user_id !== user.id) notices.push([parent.user_id, 'reply']);
+  if (post.owner_id && post.owner_id !== user.id && !notices.some(([uid]) => uid === post.owner_id)) {
+    notices.push([post.owner_id, 'blog_comment']);
+  }
+  if (notices.length) {
+    await db.batch(notices.map(([uid, type]) => db.prepare(
+      'INSERT INTO notifications (user_id, type, comment_id, created_at) VALUES (?, ?, ?, ?)'
+    ).bind(uid, type, inserted.id, t)));
+  }
+  return { id: inserted.id, postId };
+}
+
+export async function votePost(db, { postId, user }) {
+  const post = await postWithOwner(db, postId);
+  if (!post) return { error: 'Not found', status: 404 };
+  const existing = await db.prepare('SELECT 1 FROM votes WHERE user_id = ? AND post_id = ?').bind(user.id, postId).first();
+  const t = now();
+  await db.batch(existing
+    ? [
+        db.prepare('DELETE FROM votes WHERE user_id = ? AND post_id = ?').bind(user.id, postId),
+        db.prepare('UPDATE posts SET score = MAX(score - 1, 0) WHERE id = ?').bind(postId),
+        // Taking the vote back also takes back the owner's notification
+        db.prepare("DELETE FROM notifications WHERE type = 'post_vote' AND post_id = ? AND actor_id = ?").bind(postId, user.id),
+      ]
+    : [
+        db.prepare('INSERT OR IGNORE INTO votes (user_id, post_id, created_at) VALUES (?, ?, ?)').bind(user.id, postId, t),
+        db.prepare('UPDATE posts SET score = score + 1 WHERE id = ?').bind(postId),
+        ...(post.owner_id && post.owner_id !== user.id
+          ? [db.prepare("INSERT OR IGNORE INTO notifications (user_id, type, actor_id, post_id, created_at) VALUES (?, 'post_vote', ?, ?, ?)")
+              .bind(post.owner_id, user.id, postId, t)]
+          : []),
+      ]);
+  const { score } = await db.prepare('SELECT score FROM posts WHERE id = ?').bind(postId).first();
+  return { voted: !existing, score, postId };
+}
+
+export async function voteComment(db, { commentId, user }) {
+  const comment = await db.prepare('SELECT id, user_id, post_id FROM comments WHERE id = ? AND deleted = 0').bind(commentId).first();
+  if (!comment) return { error: 'Not found', status: 404 };
+  if (comment.user_id === user.id) return { error: '不能给自己的评论投票', status: 400 };
+
+  const existing = await db.prepare('SELECT 1 FROM comment_votes WHERE user_id = ? AND comment_id = ?').bind(user.id, commentId).first();
+  const delta = existing ? -1 : 1;
+  const t = now();
+  await db.batch([
+    existing
+      ? db.prepare('DELETE FROM comment_votes WHERE user_id = ? AND comment_id = ?').bind(user.id, commentId)
+      : db.prepare('INSERT OR IGNORE INTO comment_votes (user_id, comment_id, created_at) VALUES (?, ?, ?)').bind(user.id, commentId, t),
+    db.prepare('UPDATE comments SET score = MAX(score + ?, 0) WHERE id = ?').bind(delta, commentId),
+    db.prepare('UPDATE users SET karma = MAX(karma + ?, 0) WHERE id = ?').bind(delta, comment.user_id),
+    // Tell the comment's author, and take the notification back on unvote
+    existing
+      ? db.prepare("DELETE FROM notifications WHERE type = 'comment_vote' AND comment_id = ? AND actor_id = ?").bind(commentId, user.id)
+      : db.prepare("INSERT OR IGNORE INTO notifications (user_id, type, actor_id, post_id, comment_id, created_at) VALUES (?, 'comment_vote', ?, ?, ?, ?)")
+          .bind(comment.user_id, user.id, comment.post_id, commentId, t),
+  ]);
+  const { score } = await db.prepare('SELECT score FROM comments WHERE id = ?').bind(commentId).first();
+  return { voted: !existing, score, postId: comment.post_id };
+}
+
+// Authors, admins, and the blog's verified owner can delete a comment.
+export async function deleteComment(db, { commentId, user }) {
+  const comment = await db.prepare(`
+    SELECT c.id, c.user_id, c.post_id,
+           EXISTS (
+             SELECT 1 FROM blog_claims bc
+             WHERE bc.blog_id = p.blog_id AND bc.user_id = ? AND bc.verified_at IS NOT NULL
+           ) AS is_owner
+    FROM comments c JOIN posts p ON p.id = c.post_id
+    WHERE c.id = ? AND c.deleted = 0`).bind(user.id, commentId).first();
+  if (!comment) return { error: 'Not found', status: 404 };
+  if (user.id !== comment.user_id && !user.is_admin && !comment.is_owner) return { error: 'Forbidden', status: 403 };
+  await db.batch([
+    db.prepare('UPDATE comments SET deleted = 1 WHERE id = ?').bind(comment.id),
+    db.prepare('DELETE FROM notifications WHERE comment_id = ?').bind(comment.id),
+    db.prepare('UPDATE posts SET comment_count = MAX(comment_count - 1, 0) WHERE id = ?').bind(comment.post_id),
+  ]);
+  return { id: comment.id, postId: comment.post_id };
+}
+
 export function registerDiscussRoutes(app) {
   // Toggle an upvote on a post
   app.post('/vote', async (c) => {
@@ -89,38 +204,11 @@ export function registerDiscussRoutes(app) {
     const blocked = requireUser(c, next);
     if (blocked) return blocked;
     const user = c.get('user');
-    const db = c.env.DB;
-    const post = await db.prepare(`
-      SELECT p.id, CASE WHEN o.id IS NOT NULL THEN bc.user_id END AS owner_id
-      FROM posts p
-      LEFT JOIN blog_claims bc ON bc.blog_id = p.blog_id AND bc.verified_at IS NOT NULL
-      LEFT JOIN users o ON o.id = bc.user_id AND o.banned = 0
-      WHERE p.id = ?`).bind(postId).first();
-    if (!post) return c.text('Not found', 404);
-
-    const existing = await db.prepare('SELECT 1 FROM votes WHERE user_id = ? AND post_id = ?').bind(user.id, postId).first();
-    const t = now();
-    await db.batch(existing
-      ? [
-          db.prepare('DELETE FROM votes WHERE user_id = ? AND post_id = ?').bind(user.id, postId),
-          db.prepare('UPDATE posts SET score = MAX(score - 1, 0) WHERE id = ?').bind(postId),
-          // Taking the vote back also takes back the owner's notification
-          db.prepare("DELETE FROM notifications WHERE type = 'post_vote' AND post_id = ? AND actor_id = ?").bind(postId, user.id),
-        ]
-      : [
-          db.prepare('INSERT OR IGNORE INTO votes (user_id, post_id, created_at) VALUES (?, ?, ?)').bind(user.id, postId, t),
-          db.prepare('UPDATE posts SET score = score + 1 WHERE id = ?').bind(postId),
-          ...(post.owner_id && post.owner_id !== user.id
-            ? [db.prepare("INSERT OR IGNORE INTO notifications (user_id, type, actor_id, post_id, created_at) VALUES (?, 'post_vote', ?, ?, ?)")
-                .bind(post.owner_id, user.id, postId, t)]
-            : []),
-        ]);
+    const result = await votePost(c.env.DB, { postId, user });
+    if (result.error) return result.status === 404 ? c.text('Not found', 404) : c.text(result.error, result.status ?? 400);
     purgePostPage(c, postId);
     purgePage(c, `/u/${user.username}/upvoted`);
-    if (wantsJson(c)) {
-      const { score } = await db.prepare('SELECT score FROM posts WHERE id = ?').bind(postId).first();
-      return c.json({ voted: !existing, score });
-    }
+    if (wantsJson(c)) return c.json({ voted: result.voted, score: result.score });
     return c.redirect(next, 303);
   });
 
@@ -132,31 +220,16 @@ export function registerDiscussRoutes(app) {
     const blocked = requireUser(c, next);
     if (blocked) return blocked;
     const user = c.get('user');
-    const db = c.env.DB;
-    const comment = await db.prepare('SELECT id, user_id, post_id FROM comments WHERE id = ? AND deleted = 0').bind(commentId).first();
-    if (!comment) return c.text('Not found', 404);
-    if (comment.user_id === user.id) return wantsJson(c) ? c.json({ error: '不能给自己的评论投票' }, 400) : c.redirect(next, 303);
-
-    const existing = await db.prepare('SELECT 1 FROM comment_votes WHERE user_id = ? AND comment_id = ?').bind(user.id, commentId).first();
-    const delta = existing ? -1 : 1;
-    const t = now();
-    await db.batch([
-      existing
-        ? db.prepare('DELETE FROM comment_votes WHERE user_id = ? AND comment_id = ?').bind(user.id, commentId)
-        : db.prepare('INSERT OR IGNORE INTO comment_votes (user_id, comment_id, created_at) VALUES (?, ?, ?)').bind(user.id, commentId, t),
-      db.prepare('UPDATE comments SET score = MAX(score + ?, 0) WHERE id = ?').bind(delta, commentId),
-      db.prepare('UPDATE users SET karma = MAX(karma + ?, 0) WHERE id = ?').bind(delta, comment.user_id),
-      // Tell the comment's author, and take the notification back on unvote
-      existing
-        ? db.prepare("DELETE FROM notifications WHERE type = 'comment_vote' AND comment_id = ? AND actor_id = ?").bind(commentId, user.id)
-        : db.prepare("INSERT OR IGNORE INTO notifications (user_id, type, actor_id, post_id, comment_id, created_at) VALUES (?, 'comment_vote', ?, ?, ?, ?)")
-            .bind(comment.user_id, user.id, comment.post_id, commentId, t),
-    ]);
-    purgePostPage(c, comment.post_id);
-    if (wantsJson(c)) {
-      const { score } = await db.prepare('SELECT score FROM comments WHERE id = ?').bind(commentId).first();
-      return c.json({ voted: !existing, score });
+    const result = await voteComment(c.env.DB, { commentId, user });
+    if (result.error) {
+      if (wantsJson(c)) return c.json({ error: result.error }, result.status ?? 400);
+      if (result.status === 404) return c.text('Not found', 404);
+      return c.redirect(next, 303);
     }
+    purgePostPage(c, result.postId);
+    purgePage(c, '/discussions');
+    if (next.startsWith('/discussions')) purgePage(c, next.split('#')[0]);
+    if (wantsJson(c)) return c.json({ voted: result.voted, score: result.score });
     return c.redirect(next, 303);
   });
 
@@ -223,67 +296,26 @@ export function registerDiscussRoutes(app) {
     const blocked = requireUser(c, back);
     if (blocked) return blocked;
     const user = c.get('user');
-    const db = c.env.DB;
     const error = (message) => c.redirect(`${back}?error=${encodeURIComponent(message)}#comment-form`, 303);
 
-    if (!body) return error('评论不能为空。');
-    if (body.length > COMMENT_MAX_LENGTH) return error(`评论最多 ${COMMENT_MAX_LENGTH} 个字。`);
-    const post = await db.prepare(`
-      SELECT p.id, CASE WHEN o.id IS NOT NULL THEN bc.user_id END AS owner_id
-      FROM posts p
-      LEFT JOIN blog_claims bc ON bc.blog_id = p.blog_id AND bc.verified_at IS NOT NULL
-      LEFT JOIN users o ON o.id = bc.user_id AND o.banned = 0
-      WHERE p.id = ?`).bind(postId).first();
-    if (!post) return c.text('Not found', 404);
-    let parent = null;
-    if (parentId) {
-      parent = await db.prepare('SELECT user_id, deleted FROM comments WHERE id = ? AND post_id = ?').bind(parentId, postId).first();
-      if (!parent) return error('要回复的评论不存在。');
-    }
-    const t = now();
-    const recent = await db.prepare('SELECT MAX(created_at) AS last, COUNT(*) AS n FROM comments WHERE user_id = ? AND created_at > ?')
-      .bind(user.id, t - 86400).first();
-    if (recent.last && t - recent.last < COMMENT_MIN_INTERVAL) return error('评论太快了，请稍等几秒再发。');
-    if (recent.n >= COMMENTS_PER_DAY) return error('今天的评论数已达上限。');
-
-    const [{ results: [inserted] }] = await db.batch([
-      db.prepare('INSERT INTO comments (post_id, parent_id, user_id, body, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id')
-        .bind(postId, parentId, user.id, body, t),
-      db.prepare('UPDATE posts SET comment_count = comment_count + 1 WHERE id = ?').bind(postId),
-    ]);
-    // Tell the parent comment's author about the reply, and the blog's verified
-    // owner about any new comment (not when either is the commenter themself).
-    const notices = [];
-    if (parent && !parent.deleted && parent.user_id !== user.id) notices.push([parent.user_id, 'reply']);
-    if (post.owner_id && post.owner_id !== user.id && !notices.some(([uid]) => uid === post.owner_id)) {
-      notices.push([post.owner_id, 'blog_comment']);
-    }
-    if (notices.length) {
-      await db.batch(notices.map(([uid, type]) => db.prepare(
-        'INSERT INTO notifications (user_id, type, comment_id, created_at) VALUES (?, ?, ?, ?)'
-      ).bind(uid, type, inserted.id, t)));
-    }
+    const result = await createComment(c.env.DB, { postId, parentId, user, body });
+    if (result.error) return result.status === 404 ? c.text('Not found', 404) : error(result.error);
     purgePostPage(c, postId);
+    purgePage(c, '/discussions');
     purgePage(c, `/u/${user.username}`);
-    return c.redirect(`${back}#c${inserted.id}`, 303);
+    return c.redirect(`${back}#c${result.id}`, 303);
   });
 
-  // Authors (and admins) can delete a comment; replies stay visible under
-  // "[已删除]". The body is kept so a moderator can restore the comment (the
-  // views never render it once deleted).
+  // Authors, admins, and the blog's verified owner can delete a comment;
+  // replies stay visible under "[已删除]". The body is kept so a moderator can
+  // restore the comment (the views never render it once deleted).
   app.post('/comment/:id{[0-9]+}/delete', async (c) => {
     const user = c.get('user');
-    const db = c.env.DB;
-    const comment = await db.prepare('SELECT id, user_id, post_id FROM comments WHERE id = ? AND deleted = 0')
-      .bind(parseInt(c.req.param('id'), 10)).first();
-    if (!comment) return c.text('Not found', 404);
-    if (!user || (user.id !== comment.user_id && !user.is_admin)) return c.text('Forbidden', 403);
-    await db.batch([
-      db.prepare('UPDATE comments SET deleted = 1 WHERE id = ?').bind(comment.id),
-      db.prepare('DELETE FROM notifications WHERE comment_id = ?').bind(comment.id),
-      db.prepare('UPDATE posts SET comment_count = MAX(comment_count - 1, 0) WHERE id = ?').bind(comment.post_id),
-    ]);
-    purgePostPage(c, comment.post_id);
-    return c.redirect(`/p/${comment.post_id}`, 303);
+    if (!user) return c.text('Forbidden', 403);
+    const result = await deleteComment(c.env.DB, { commentId: parseInt(c.req.param('id'), 10), user });
+    if (result.error) return c.text(result.error, result.status ?? 400);
+    purgePostPage(c, result.postId);
+    purgePage(c, '/discussions');
+    return c.redirect(`/p/${result.postId}`, 303);
   });
 }
