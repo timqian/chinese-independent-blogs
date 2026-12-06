@@ -1029,7 +1029,6 @@
 | [Feed](https://zhengzexin.com/feed/) | 郑泽鑫的博客 | https://zhengzexin.com/ | 编程; 生物信息学; 生活 |
 | [Feed](https://xiaophy.com/feed.xml) | 小非的物理小站 | https://xiaophy.com/ | 物理; 开放科学; 随笔 |
 | [Feed](https://toweave.github.io/rss.xml) | 前端工程师 Toweave | https://toweave.github.io | 编程 |
-| [Feed](https://feeds2.feedburner.com/programthink) | 编程随想的博客 | https://program-think.blogspot.com | 编程; 随笔; 分享; 隐私; 管理 |
 | [Feed](https://jhuo.ca/index.xml) | HuoJu's BLOG | https://jhuo.ca/ | 隐私; 随笔 |
 | [Feed](https://thewanderingpotato.github.io/feed.xml) | the wandering potato 出遊的土豆 | https://thewanderingpotato.github.io/ | 随笔; 生活; 摄影 |
 | [Feed](https://jingyig01.github.io/atom.xml) | 四方之云 | https://jingyig01.github.io/ | 思考; 外语; 数学; 记录 |
