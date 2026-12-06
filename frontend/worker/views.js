@@ -9,8 +9,8 @@ export const SITE_NAME = 'Indi';
 export const SITE_TAGLINE = '中文独立博客';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
-const CSS_VERSION = '20261206-1';
-const JS_VERSION = '20261206-1';
+const CSS_VERSION = '20261206-2';
+const JS_VERSION = '20261206-2';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;
 
@@ -619,12 +619,15 @@ function formatBody(text) {
   return raw(linked.split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join(''));
 }
 
-function replyForm(postId, parentId) {
+function replyForm(postId, parentId, { showLogout = false } = {}) {
   return html`<form class="comment-form" method="post" action="/comment">
     <input type="hidden" name="post_id" value="${postId}">
     ${parentId ? html`<input type="hidden" name="parent_id" value="${parentId}">` : ''}
     <textarea name="body" rows="${parentId ? 2 : 3}" maxlength="5000" required placeholder="${parentId ? '写下你的回复' : '说说你的看法'}"></textarea>
-    <button type="submit" class="btn primary">${parentId ? '回复' : '发表评论'}</button>
+    <div class="comment-form-actions">
+      ${showLogout ? html`<button type="button" class="link-button" data-embed-logout>退出登录</button>` : ''}
+      <button type="submit" class="btn primary">${parentId ? '回复' : '发表评论'}</button>
+    </div>
   </form>`;
 }
 
@@ -671,12 +674,12 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
 export function commentsSection({ post, comments, user, voted, now, ownerId, embed = false, error = '' }) {
   const postPath = `/p/${post.id}`;
   return html`<section class="comments" id="comments">
-    <h2 class="section-title">${post.comment_count ? `${post.comment_count} 条评论` : '讨论'}${embed ? html`<span class="embed-powered"> – 由 indi.blog 提供支持</span>` : ''}</h2>
+    <h2 class="section-title">${post.comment_count ? `${post.comment_count} 条评论` : '讨论'}${embed ? html`<span class="embed-powered"> – 由 <a href="/p/${post.id}" target="_blank" rel="noopener">indi.blog</a> 驱动</span>` : ''}</h2>
     <div id="comment-form">
       ${error ? html`<p class="form-error" role="alert">${error}</p>` : ''}
       ${user
         ? user.username
-          ? replyForm(post.id)
+          ? replyForm(post.id, null, { showLogout: embed })
           : html`<p class="empty-note"><a href="/settings?next=${encodeURIComponent(postPath)}" target="_blank" rel="noopener">设置用户名</a>后就可以参与讨论。</p>`
         : embed
           ? html`<div class="comment-form">
@@ -773,9 +776,6 @@ export function embedPage({ site, post, comments, user, commentVoted, ownerId, n
 <main class="embed-wrap" id="indi-embed" data-post="${post.id}">
   <div id="embed-status" class="embed-status" role="status" aria-live="polite"></div>
   ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId, embed: true, error })}
-  <footer class="embed-foot" hidden>
-    <button type="button" class="link-button" data-embed-logout hidden>退出登录</button>
-  </footer>
 </main>
 <script src="/embed-client.js?v=${JS_VERSION}" defer></script>
 </body>

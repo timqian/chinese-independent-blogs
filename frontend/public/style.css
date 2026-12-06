@@ -1090,6 +1090,21 @@ main {
   justify-self: end;
 }
 
+.comment-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.comment-form-actions .link-button {
+  color: var(--faint);
+}
+
+.comment-form-actions .link-button:hover {
+  color: var(--fg);
+}
+
 .comment {
   margin-top: 14px;
   padding-left: calc(min(var(--depth), 1) * 10px);
@@ -2012,25 +2027,22 @@ html.embed-root body.embed-body {
   color: var(--faint);
 }
 
+.embed-powered a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.embed-powered a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
 .embed-body .comment-form textarea {
   height: 4.5em;
 }
 
 .embed-body .comment-form textarea:focus {
   height: 6em;
-}
-
-.embed-foot {
-  max-width: 720px;
-  margin-top: 24px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: 0.8rem;
-  color: var(--faint);
-}
-
-.embed-foot a {
-  color: var(--faint);
 }
 
 .embed-status {
