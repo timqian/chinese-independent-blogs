@@ -2006,6 +2006,12 @@ html.embed-root body.embed-body {
   margin-top: 8px;
 }
 
+.embed-powered {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--faint);
+}
+
 .embed-body .comment-form textarea {
   height: 4.5em;
 }

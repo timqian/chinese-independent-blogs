@@ -39,6 +39,7 @@
 
   function setLoggedIn(on) {
     document.querySelectorAll('[data-embed-logout]').forEach((button) => { button.hidden = !on; });
+    document.querySelectorAll('.embed-foot').forEach((footer) => { footer.hidden = !on; });
   }
 
   function replaceComments(html) {

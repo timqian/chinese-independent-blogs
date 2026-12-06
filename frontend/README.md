@@ -123,7 +123,7 @@ GitHub OAuth 不能被 iframe，而且站点的 `sid` 是 `SameSite=Lax`，第�
 3. `/embed/handoff` 生成 60 秒有效、只能使用一次的 code，通过 `postMessage` 交给 iframe。
 4. iframe 用 code 换 `embed_sessions` 里的 token，之后所有评论、回复、投票都带 `Authorization: Bearer`。
 
-token 只存在 iframe 的存储里，不依赖第三方 Cookie；Safari、Firefox、Chrome 都可以用。弹窗被拦截或微信内无法弹窗时，页面会保留“在 Indi 打开”的链接；弹窗没有 `window.opener` 时还会显示可手动粘贴的登录码。
+token 只存在 iframe 的存储里，不依赖第三方 Cookie；Safari、Firefox、Chrome 都可以用。弹窗被浏览器拦截时，登录按钮会在评论区提示允许弹窗后重试。
 
 本地开发时把 `SITE_URL` 设为 `http://localhost:8787`，嵌入区登录弹窗里的邮箱验证码会打印在运行 `npm run dev` 的终端中。
 

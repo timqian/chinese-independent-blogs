@@ -9,7 +9,8 @@ export const SITE_NAME = 'Indi';
 export const SITE_TAGLINE = '中文独立博客';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
-const CSS_VERSION = '20261205-3';
+const CSS_VERSION = '20261206-1';
+const JS_VERSION = '20261206-1';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;
 
@@ -670,7 +671,7 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
 export function commentsSection({ post, comments, user, voted, now, ownerId, embed = false, error = '' }) {
   const postPath = `/p/${post.id}`;
   return html`<section class="comments" id="comments">
-    <h2 class="section-title">${post.comment_count ? `${post.comment_count} 条评论` : '讨论'}</h2>
+    <h2 class="section-title">${post.comment_count ? `${post.comment_count} 条评论` : '讨论'}${embed ? html`<span class="embed-powered"> – 由 indi.blog 提供支持</span>` : ''}</h2>
     <div id="comment-form">
       ${error ? html`<p class="form-error" role="alert">${error}</p>` : ''}
       ${user
@@ -772,12 +773,11 @@ export function embedPage({ site, post, comments, user, commentVoted, ownerId, n
 <main class="embed-wrap" id="indi-embed" data-post="${post.id}">
   <div id="embed-status" class="embed-status" role="status" aria-live="polite"></div>
   ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId, embed: true, error })}
-  <footer class="embed-foot">
-    <a href="/p/${post.id}" target="_blank" rel="noopener">在 Indi 打开</a>
+  <footer class="embed-foot" hidden>
     <button type="button" class="link-button" data-embed-logout hidden>退出登录</button>
   </footer>
 </main>
-<script src="/embed-client.js" defer></script>
+<script src="/embed-client.js?v=${JS_VERSION}" defer></script>
 </body>
 </html>`;
 }
