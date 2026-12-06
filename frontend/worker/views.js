@@ -142,7 +142,7 @@ function breadcrumbs(site, items) {
 const NAV = [
   ['latest', '/latest', '最新'],
   ['discussions', '/discussions', '讨论'],
-  ['following', '/following', '我的关注'],
+  ['following', '/following', '关注'],
 ];
 
 // Shown when "每小时抓取一次 RSS" is clicked; keep in sync with nextCheckIn in crawl.js
@@ -854,8 +854,9 @@ ${csp}
     description: '在自己的博客文章页嵌入 Indi 评论区，支持 GitHub 和邮箱验证码登录。',
     body: html`<article class="embed-help">
       <h1 class="page-title">把 Indi 评论嵌入你的博客</h1>
+      <p> <a href="https://t9t.io/blog/zh/8">Example</a> 
       <p>${blog ? html`正在为 <a href="/b/${blog.num}">${blog.name}</a> 配置。` : ''}嵌入后读者可以在你的文章页直接看评论、登录和回复；评论和 Indi 的 <code>/p/&lt;id&gt;</code> 页面是同一份数据。</p>
-      <p class="note">只支持已经被 Indi 收录的 RSS 文章。博客还没收录的话，先去 <a href="https://github.com/timqian/chinese-independent-blogs" target="_blank" rel="noopener">GitHub 提交</a>，收录并认领后即可使用。</p>
+      <p class="note">只支持已经被 Indi 收录的 RSS 文章。博客还没收录的话，先去 <a href="https://github.com/timqian/chinese-independent-blogs" target="_blank" rel="noopener">GitHub 提交</a>，收录后即可使用。</p>
 
       <section class="claim-method">
         <h2>1. 在文章模板里加两行</h2>
@@ -1115,7 +1116,7 @@ export function followingPage({ site, stats, user, voted, posts, blogCount, page
     site, stats, user, path, nav: 'following', noindex: true,
     title: `我的关注 · ${SITE_NAME}`,
     description: '你关注的博主发表的文章。',
-    body: html`<h1 class="visually-hidden">我的关注</h1>${body}`,
+    body: html`<h1 class="visually-hidden">关注</h1>${body}`,
   });
 }
 
