@@ -1,1 +1,16 @@
-<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" fill="#2f4fa8" rx="16" ry="16"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="Palatino" font-weight="bold" fill="#FFFFFF" font-size="409.6" dy="0">i</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source for apple-touch-icon.png, icon-192.png, icon-512.png and
+       favicon-32.png; re-render with rsvg-convert -w <size>. -->
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="24%" r="95%">
+      <stop offset="0" stop-color="#4a72d4"/>
+      <stop offset="0.55" stop-color="#2c4b9f"/>
+      <stop offset="1" stop-color="#172963"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(184.03 416.00) scale(0.4176 -0.4176)">
+    <path d="M36.400146484375 0V12L82.8004150390625 16.800048828125Q98.90045166015625 18.50006103515625 103.40045166015625 28.40008544921875Q107.90045166015625 38.30010986328125 107.90045166015625 63.30010986328125V437.1998291015625Q107.90045166015625 470.39990234375 101.75045776367188 483.39990234375Q95.6004638671875 496.39990234375 73.30047607421875 497.69989013671875L30.2001953125 501.39990234375L31.2001953125 511.9998779296875L233.1988525390625 521.8998413085938L240.1988525390625 515.9998779296875V60.800048828125Q240.1988525390625 36.90008544921875 245.49884033203125 28.2000732421875Q250.798828125 19.50006103515625 266.69879150390625 17.50006103515625L314.49920654296875 11.29998779296875V0Z" fill="#f6f1e5"/>
+    <circle cx="162.39959716796875" cy="689.9498596191406" r="89.46" fill="#f0ad4e"/>
+  </g>
+</svg>

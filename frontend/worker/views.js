@@ -189,7 +189,12 @@ ${noindex ? html`<meta name="robots" content="noindex, follow">` : ''}
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="${SITE_NAME}">
+<meta name="apple-mobile-web-app-title" content="${SITE_NAME}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/style.css?v=${CSS_VERSION}">
 <script src="/app.js" defer></script>
 <!-- Analytics are inert here; app.js turns them into real scripts after the

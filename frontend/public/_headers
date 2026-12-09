@@ -12,6 +12,21 @@
 /favicon.svg
   Cache-Control: public, max-age=86400
 
+/favicon-32.png
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+
+/icon-192.png
+  Cache-Control: public, max-age=86400
+
+/icon-512.png
+  Cache-Control: public, max-age=86400
+
+/site.webmanifest
+  Cache-Control: public, max-age=600
+
 /embed.js
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
 
