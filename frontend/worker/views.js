@@ -488,6 +488,7 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, o
     ],
     body: html`
       <article class="blog-page">
+        ${removed ? html`<p class="removed-note" role="status">这个博客已从目录移除，不再抓取更新。以下是移除前的存档内容。</p>` : ''}
         <header class="bp-head"><a class="bp-avatar" href="${safeHref(blog.url)}" target="_blank" rel="noopener" title="${host(blog.url)} ↗" aria-hidden="true" tabindex="-1">${avatar(blog, 'lg')}</a>
           <div class="bp-title">
             <h1><a class="bp-name-link" href="${safeHref(blog.url)}" target="_blank" rel="noopener" title="${host(blog.url)} ↗">${blog.name}</a>${blog.feed
@@ -505,7 +506,6 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, o
             </form>` : ''}
           </div>`}
         </header>
-        ${removed ? html`<p class="removed-note" role="status">这个博客已从目录移除，不再抓取更新。以下是移除前的存档内容。</p>` : ''}
         ${claimed ? html`<p class="claim-message" role="status">认领成功。你在本博客文章下的评论会显示「博主」标识。</p>` : ''}
         ${unclaimed ? html`<p class="claim-message" role="status">已取消认领。</p>` : ''}
         ${blog.tags.length ? html`<div class="tags">${blog.tags.map((t) => html`<span class="tag">${t}</span>`)}</div>` : ''}
@@ -749,6 +749,7 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
     body: focused ? html`
       ${discussionThread({ post, comments, rootId: focused.id, now, ownerId: blog.ownerId, user, voted: commentVoted, next: postPath })}` : html`
       <article class="post-page">
+        ${blog.removed ? html`<p class="removed-note" role="status">这个博客已从目录移除，不再更新；这篇文章是移除前的存档。</p>` : ''}
         <div class="pp-title">
           ${postVote(post, voted, path)}
           <h1><a href="${safeHref(post.url)}" target="_blank" rel="noopener">${post.title || '(无标题)'}</a></h1>
@@ -758,7 +759,6 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
           <span>${host(post.url)}</span>
           <time datetime="${iso(post.published_at)}">${fDate.format(post.published_at * 1000)}</time>
         </div>
-        ${blog.removed ? html`<p class="removed-note" role="status">这个博客已从目录移除，不再更新；这篇文章是移除前的存档。</p>` : ''}
         ${post.summary ? html`<p class="pp-summary">${post.summary}…</p>` : ''}
         ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId: blog.ownerId, error })}
         ${morePosts.length ? html`<section>

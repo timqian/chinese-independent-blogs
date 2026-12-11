@@ -1870,7 +1870,7 @@ a.followers:hover {
 }
 
 .removed-note {
-  margin: 14px 0 0;
+  margin: 0 0 18px;
   padding: 8px 12px;
   border-radius: 6px;
   background: var(--warn-soft);
