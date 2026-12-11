@@ -26,6 +26,21 @@ const BLOG_PAGE_SIZE = 30;
 
 const app = new Hono();
 
+// Canonical origin: www and plain HTTP redirect to https://indi.blog. Local
+// development and preview URLs keep their own origin.
+const CANONICAL_HOST = 'indi.blog';
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.hostname === `www.${CANONICAL_HOST}` || (url.hostname === CANONICAL_HOST && url.protocol === 'http:')) {
+    url.protocol = 'https:';
+    url.hostname = CANONICAL_HOST;
+    url.port = '';
+    // 301 for navigations; 308 keeps the method and body for API POSTs
+    return c.redirect(url.toString(), c.req.method === 'GET' || c.req.method === 'HEAD' ? 301 : 308);
+  }
+  await next();
+});
+
 // ---------- helpers ----------
 
 const siteUrl = (c) => c.env.SITE_URL || new URL(c.req.url).origin;

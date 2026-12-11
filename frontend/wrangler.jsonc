@@ -14,8 +14,12 @@
       "database_id": "b1261162-994b-429e-8447-3a3554a96e9c"
     }
   ],
-  // Served on indi.blog; Cloudflare creates the DNS record and certificate on deploy
-  "routes": [{ "pattern": "indi.blog", "custom_domain": true }],
+  // Served on indi.blog; Cloudflare creates the DNS records and certificates on
+  // deploy. www is redirected to the apex by worker/index.js.
+  "routes": [
+    { "pattern": "indi.blog", "custom_domain": true },
+    { "pattern": "www.indi.blog", "custom_domain": true }
+  ],
   // blogs-original.csv is bundled into the Worker as a string
   "rules": [{ "type": "Text", "globs": ["**/*.csv"], "fallthrough": true }],
   "triggers": {
