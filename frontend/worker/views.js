@@ -459,17 +459,21 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, o
   const total = blog.monthly ? blog.monthly.reduce((a, b) => a + b, 0) : 0;
   const months = Array.from({ length: 12 }, (_, i) => fMonth.format((now - (11 - i) * 30.44 * DAY) * 1000));
   const failingDays = blog.failingSince ? Math.floor((now - blog.failingSince) / DAY) : 0;
-  const status = blog.gone
-    ? html`<span class="badge">已失效：RSS 已经 ${failingDays} 天无法访问，每 90 天重新检查一次</span>`
-    : blog.dead
-      ? html`<span class="badge">疑似失效：RSS 已经 ${failingDays} 天无法访问</span>`
-      : !blog.feed
-        ? html`<span class="badge">没有提供 RSS</span>`
-        : html`最近更新 <b>${ago(blog.last, now)}</b>`;
+  const removed = Boolean(blog.removed);
+  const status = removed
+    ? html`<span class="badge">已从目录移除，不再更新</span>`
+    : blog.gone
+      ? html`<span class="badge">已失效：RSS 已经 ${failingDays} 天无法访问，每 90 天重新检查一次</span>`
+      : blog.dead
+        ? html`<span class="badge">疑似失效：RSS 已经 ${failingDays} 天无法访问</span>`
+        : !blog.feed
+          ? html`<span class="badge">没有提供 RSS</span>`
+          : html`最近更新 <b>${ago(blog.last, now)}</b>`;
   return layout({
     site, stats, user, description, path,
     title: `${blog.name}${page > 1 ? ` · 第 ${page} 页` : ''} · ${SITE_NAME}`,
     nav: 'blogs',
+    noindex: removed,
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -489,18 +493,19 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, o
             <h1><a class="bp-name-link" href="${safeHref(blog.url)}" target="_blank" rel="noopener" title="${host(blog.url)} ↗">${blog.name}</a>${blog.feed
               ? html`<a class="bp-rss" href="${safeHref(blog.feed)}" target="_blank" rel="noopener nofollow" title="RSS" aria-label="RSS"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>`
               : ''}</h1>
-            ${owner
+            ${removed ? '' : owner
               ? html`<span class="bp-byline">by <a href="${user?.id === owner.id ? `/b/${blog.num}/claim` : `/u/${owner.username}`}" title="${user?.id === owner.id ? '管理这个博客的认领' : `查看 @${owner.username} 的主页`}">@${owner.username}</a></span>`
               : html`<a class="claim-link" href="/b/${blog.num}/claim">认领这个博客</a>`}
           </div>
-          <div class="bp-actions">
+          ${removed ? '' : html`<div class="bp-actions">
             ${followButton(blog, following, path, { showZero: true })}
             ${user ? html`<form class="inline-form" method="post" action="/block">
               <input type="hidden" name="num" value="${blog.num}"><input type="hidden" name="next" value="${path}">
               <button type="submit" class="follow block-toggle" aria-pressed="${blocked ? 'true' : 'false'}">${blocked ? '取消屏蔽' : '屏蔽'}</button>
             </form>` : ''}
-          </div>
+          </div>`}
         </header>
+        ${removed ? html`<p class="removed-note" role="status">这个博客已从目录移除，不再抓取更新。以下是移除前的存档内容。</p>` : ''}
         ${claimed ? html`<p class="claim-message" role="status">认领成功。你在本博客文章下的评论会显示「博主」标识。</p>` : ''}
         ${unclaimed ? html`<p class="claim-message" role="status">已取消认领。</p>` : ''}
         ${blog.tags.length ? html`<div class="tags">${blog.tags.map((t) => html`<span class="tag">${t}</span>`)}</div>` : ''}
@@ -510,7 +515,7 @@ export function blogPage({ site, stats, user, voted, following, blocked, blog, o
         </div>
         <div class="bp-posts-heading">
           <h2 class="section-title">文章</h2>
-          ${user && blog.feed ? html`<form method="post" action="/b/${blog.num}/refresh?page=${page}" class="inline-form"><button type="submit" class="btn refresh-button" title="立即重新抓取 RSS">刷新 RSS</button></form>` : ''}
+          ${user && blog.feed && !removed ? html`<form method="post" action="/b/${blog.num}/refresh?page=${page}" class="inline-form"><button type="submit" class="btn refresh-button" title="立即重新抓取 RSS">刷新 RSS</button></form>` : ''}
         </div>
         ${refreshResult === 'done' ? html`<p class="refresh-message" role="status">RSS 已刷新，文章列表已更新。</p>` : ''}
         ${refreshResult === 'failed' ? html`<p class="refresh-message" role="status">RSS 刷新失败，请稍后再试。</p>` : ''}
@@ -718,7 +723,7 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
     nav: focused ? 'discussions' : 'latest',
     // Index a post page only once it has discussion of its own; until then it
     // is just a title and summary, and the original article should rank instead.
-    noindex: post.comment_count === 0 || Boolean(focused),
+    noindex: blog.removed || post.comment_count === 0 || Boolean(focused),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -753,6 +758,7 @@ export function postPage({ site, stats, user, post, blog, morePosts, comments, v
           <span>${host(post.url)}</span>
           <time datetime="${iso(post.published_at)}">${fDate.format(post.published_at * 1000)}</time>
         </div>
+        ${blog.removed ? html`<p class="removed-note" role="status">这个博客已从目录移除，不再更新；这篇文章是移除前的存档。</p>` : ''}
         ${post.summary ? html`<p class="pp-summary">${post.summary}…</p>` : ''}
         ${commentsSection({ post, comments, user, voted: commentVoted, now, ownerId: blog.ownerId, error })}
         ${morePosts.length ? html`<section>

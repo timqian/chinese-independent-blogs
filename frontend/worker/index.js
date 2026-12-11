@@ -42,6 +42,27 @@ const fromSnapshot = (b) => ({
   dead: b.dead, gone: b.gone, failingSince: b.fs, error: b.err, last: b.last, monthly: b.m, icon: b.i,
 });
 
+// Blogs dropped from the CSV are no longer in the snapshot, but their page and
+// posts stay readable as an archive so readers can see what was removed.
+async function archivedBlog(db, row, now) {
+  const MONTH = Math.round(30.44 * 86400);
+  const { results: months } = await db.prepare(`
+    SELECT CAST((?1 - published_at) / ?2 AS INTEGER) AS m, COUNT(*) AS n
+    FROM posts WHERE blog_id = ?3 AND published_at > ?1 - 12 * ?2 AND published_at <= ?1
+    GROUP BY m`).bind(now, MONTH, row.id).all();
+  const monthly = new Array(12).fill(0);
+  for (const r of months) monthly[11 - r.m] = r.n;
+  return {
+    id: row.id, num: row.num, name: row.name, url: row.url, feed: row.feed ?? '',
+    tags: JSON.parse(row.tags), categories: JSON.parse(row.categories),
+    removed: Boolean(row.removed), dead: Boolean(row.dead_since),
+    gone: Boolean(row.failing_since && now - row.failing_since >= 90 * 86400),
+    failingSince: row.failing_since, last: row.last_post_at,
+    monthly: row.last_post_at ? monthly : null,
+    icon: row.icon_key ? `/icons/${row.icon_key}` : undefined,
+  };
+}
+
 // Rows from a posts ⨝ blogs query into the shape the views use
 const toPost = (r) => ({
   id: r.id, url: r.url, title: r.title, summary: r.summary, published_at: r.published_at,
@@ -277,12 +298,15 @@ async function blog(c) {
   if (!page) return notFound(c, stats);
   if (c.req.param('n') === '1') return c.redirect(`/b/${num}`, 301);
   const entry = snapshot?.blogs.find((b) => b.num === num);
-  if (!entry) {
-    // Not in the snapshot: either removed from the list (410) or never existed
-    const row = await c.env.DB.prepare('SELECT removed FROM blogs WHERE num = ?').bind(num).first();
-    return notFound(c, stats, row?.removed ? 410 : 404);
+  let b;
+  if (entry) {
+    b = fromSnapshot(entry);
+  } else {
+    // Removed from the CSV: keep the page readable as an archive, but stop tracking it.
+    const row = await c.env.DB.prepare('SELECT * FROM blogs WHERE num = ?').bind(num).first();
+    if (!row) return notFound(c, stats);
+    b = await archivedBlog(c.env.DB, row, nowSec());
   }
-  const b = fromSnapshot(entry);
   const [followerRow, owner] = await Promise.all([
     c.env.DB.prepare('SELECT COUNT(*) AS n FROM follows WHERE blog_id = ?').bind(b.id).first(),
     c.env.DB.prepare(`
@@ -343,7 +367,6 @@ async function postRoute(c) {
     FROM posts p JOIN blogs b ON b.id = p.blog_id WHERE p.id = ?`)
     .bind(parseInt(c.req.param('id'), 10)).first();
   if (!row) return notFound(c, stats);
-  if (row.removed) return notFound(c, stats, 410);
   const [{ results: morePosts }, { results: comments }, { results: [ownerRow] }] = await db.batch([
     db.prepare(`
       SELECT id, title, published_at FROM posts WHERE blog_id = ? AND id != ?
@@ -362,7 +385,7 @@ async function postRoute(c) {
   return c.html(postPage({
     ...base(c, stats), morePosts, comments,
     post: row,
-    blog: { id: row.blog_id, num: row.num, name: row.name, url: row.blog_url, icon: row.icon_key ? `/icons/${row.icon_key}` : undefined, ownerId: ownerRow?.user_id ?? null },
+    blog: { id: row.blog_id, num: row.num, name: row.name, url: row.blog_url, icon: row.icon_key ? `/icons/${row.icon_key}` : undefined, ownerId: ownerRow?.user_id ?? null, removed: Boolean(row.removed) },
     voted: await votedIds(db, 'votes', 'post_id', userId, [row.id]),
     commentVoted: await votedIds(db, 'comment_votes', 'comment_id', userId, comments.map((cm) => cm.id)),
     error: c.req.query('error')?.slice(0, 100),

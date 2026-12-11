@@ -1869,6 +1869,15 @@ a.followers:hover {
   font-size: 0.85rem;
 }
 
+.removed-note {
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 0.85rem;
+}
+
 .claim-page {
   max-width: 640px;
 }
