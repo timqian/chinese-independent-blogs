@@ -737,7 +737,8 @@ app.post('/api/admin/purge-removed-blog', async (c) => {
   if (!blog) return c.json({ error: 'Not found' }, 404);
   const { results: posts } = await db.prepare('SELECT id FROM posts WHERE blog_id = ?').bind(blog.id).all();
   const site = siteUrl(c);
-  const paths = [`/b/${num}`];
+  // Shared listings count and link blogs, so their cached copies go too.
+  const paths = ['/', '/blogs', '/blogs/active', '/blogs/dead', '/latest', `/b/${num}`];
   for (let p = 2; p <= Math.ceil(posts.length / BLOG_PAGE_SIZE); p++) paths.push(`/b/${num}/page/${p}`);
   for (const p of posts) paths.push(`/p/${p.id}`);
   let purged = 0;
