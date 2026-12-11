@@ -4,7 +4,7 @@
 import { html, raw } from 'hono/html';
 import { CATEGORIES } from './categories.js';
 
-export const SITE_NAME = 'Indi';
+export const SITE_NAME = 'indi';
 // What Indi is, for titles and descriptions that need the Chinese keywords
 export const SITE_TAGLINE = '中文独立博客';
 // Name under the icon when the site is added to the home screen
