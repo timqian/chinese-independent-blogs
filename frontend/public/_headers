@@ -24,9 +24,6 @@
 /icon-512.png
   Cache-Control: public, max-age=86400
 
-/og.png
-  Cache-Control: public, max-age=86400
-
 /site.webmanifest
   Cache-Control: public, max-age=600
 
