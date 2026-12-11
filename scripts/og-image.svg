@@ -1,0 +1,27 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- Source for frontend/public/og.png (render with rsvg-convert). -->
+  <rect width="1200" height="630" fill="#f6f7f9"/>
+  <circle cx="1140" cy="70" r="320" fill="#eef1fa"/>
+  <circle cx="1140" cy="70" r="220" fill="#e4e9f7"/>
+
+  <rect x="90" y="82" width="116" height="116" rx="24" fill="#2f4fa8"/>
+  <text x="148" y="150" text-anchor="middle" dominant-baseline="central"
+        font-family="Palatino, 'Palatino Linotype', serif" font-weight="bold"
+        font-size="88" fill="#ffffff">i</text>
+
+  <text x="236" y="148" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+        font-weight="600" font-size="74" fill="#16181d">indi.blog</text>
+  <text x="238" y="192" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+        font-size="29" fill="#5d6470">中文独立博客</text>
+
+  <text x="90" y="360" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+        font-weight="700" font-size="76" fill="#16181d">发现仍在写博客的人</text>
+  <text x="90" y="428" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+        font-size="32" fill="#5d6470">每小时检查 RSS，收录中文独立博客的最新文章与讨论</text>
+
+  <line x1="90" y1="520" x2="1110" y2="520" stroke="#e0e4ea" stroke-width="2"/>
+  <text x="90" y="570" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+        font-size="27" fill="#959ba6">indi.blog</text>
+  <text x="1110" y="570" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+        font-size="27" fill="#959ba6">中文独立博客目录</text>
+</svg>

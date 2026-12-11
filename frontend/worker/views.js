@@ -11,6 +11,8 @@ export const SITE_TAGLINE = '中文独立博客';
 const APP_NAME = 'indi.blog';
 // Bump this when favicon/app icons change: iOS and browsers cache them by URL.
 const ICON_VERSION = '20261210';
+// Bump this when the social preview image changes: crawlers cache it by URL.
+const OG_IMAGE_VERSION = '20261211';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
 const CSS_VERSION = '20261206-3';
@@ -175,6 +177,7 @@ function categoryLinks(cat, cls) {
 
 export function layout({ site, path, canonicalPath = path, title, description, nav, noindex, jsonLd = [], stats, user, cat = null, body }) {
   const canonical = site + canonicalPath;
+  const ogImage = `${site}/og.png?v=${OG_IMAGE_VERSION}`;
   return html`<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -190,7 +193,14 @@ ${noindex ? html`<meta name="robots" content="noindex, follow">` : ''}
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${SITE_NAME}.blog · ${SITE_TAGLINE}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${ogImage}">
+<meta name="twitter:image:alt" content="${SITE_NAME}.blog · ${SITE_TAGLINE}">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
 <meta name="application-name" content="${APP_NAME}">
