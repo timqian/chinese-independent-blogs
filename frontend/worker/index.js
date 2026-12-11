@@ -725,6 +725,29 @@ app.post('/api/admin/crawl', async (c) => {
   return new Response(readable, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
 });
 
+// Drop the edge copies of a removed blog's pages, so visitors see the archive
+// notice instead of the pre-removal page cached at their local data center.
+app.post('/api/admin/purge-removed-blog', async (c) => {
+  if (!c.env.ADMIN_TOKEN || c.req.header('Authorization') !== `Bearer ${c.env.ADMIN_TOKEN}`) {
+    return c.json({ error: 'Not found' }, 404);
+  }
+  const num = parseInt(c.req.query('num') ?? '', 10);
+  const db = c.env.DB;
+  const blog = await db.prepare('SELECT id FROM blogs WHERE num = ? AND removed = 1').bind(num).first();
+  if (!blog) return c.json({ error: 'Not found' }, 404);
+  const { results: posts } = await db.prepare('SELECT id FROM posts WHERE blog_id = ?').bind(blog.id).all();
+  const site = siteUrl(c);
+  const paths = [`/b/${num}`];
+  for (let p = 2; p <= Math.ceil(posts.length / BLOG_PAGE_SIZE); p++) paths.push(`/b/${num}/page/${p}`);
+  for (const p of posts) paths.push(`/p/${p.id}`);
+  let purged = 0;
+  for (let i = 0; i < paths.length; i += 50) {
+    const deleted = await Promise.all(paths.slice(i, i + 50).map((path) => caches.default.delete(new Request(site + path))));
+    purged += deleted.filter(Boolean).length;
+  }
+  return c.json({ num, checked: paths.length, purged });
+});
+
 // One-off backfill for posts inserted before url_key existed. Run it a few
 // times with the returned cursor until `done` is true:
 //   curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" \
