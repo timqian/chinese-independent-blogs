@@ -779,13 +779,20 @@ main {
   gap: 4px 12px;
   margin-top: 12px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
   font-size: 0.78rem;
   color: var(--faint);
 }
 
 .blog-head + .blogs {
   margin-top: 0;
+}
+
+.blog-head-count {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .blog-head-sort {
@@ -1530,12 +1537,14 @@ main {
   .blog-head {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
     align-items: baseline;
     gap: 4px 12px;
   }
 
-  .blog-head-spacer,
+  .blog-head-count {
+    margin-right: auto;
+  }
+
   .blog-head-end {
     display: none;
   }

@@ -13,8 +13,8 @@ const APP_NAME = 'indi.blog';
 const ICON_VERSION = '20261210';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
-const CSS_VERSION = '20261214-4';
-const JS_VERSION = '20261214-2';
+const CSS_VERSION = '20261214-6';
+const JS_VERSION = '20261214-3';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;
 
@@ -446,8 +446,7 @@ export function directoryPage({ site, stats, user, following, blogs, view, sort 
       </div>
       ${view === 'dead' ? html`<p class="list-note">以下博客的 RSS 目前抓取失败，最近失败的在前。连续失败 7 天（RSS 不存在、域名失效等明确错误为 1 天）标记为疑似失效，90 天为已失效。如果你知道正确的 RSS 地址，欢迎<a href="https://github.com/timqian/chinese-independent-blogs/edit/master/blogs-original.csv" target="_blank" rel="noopener">在 GitHub 上修改</a>，合并后一小时内会重新抓取。</p>` : ''}
       <div class="blog-head"${view === 'dead' ? '' : raw(' id="dir-sort"')}>
-        <span class="blog-head-spacer" aria-hidden="true"></span>
-        <span class="blog-head-spacer" aria-hidden="true"></span>
+        <span class="blog-head-count" id="result-count">共 ${blogs.length} 个博客</span>
         ${view === 'dead'
           ? html`<span class="blog-head-sort">最近更新</span><span class="blog-head-sort">关注数</span>`
           : html`<a class="blog-head-sort" href="${sortHref('recent')}" data-sort="recent"${current(sort === 'recent')}>最近更新</a><a class="blog-head-sort" href="${sortHref('followers')}" data-sort="followers"${current(sort === 'followers')}>关注数</a>`}
