@@ -757,10 +757,6 @@ main {
   text-decoration: none;
 }
 
-.seg .seg-label {
-  color: var(--faint);
-}
-
 .seg a:hover {
   color: var(--fg);
 }
@@ -770,17 +766,48 @@ main {
   font-weight: 600;
 }
 
-.result-count {
-  color: var(--faint);
-  font-size: 0.78rem;
-  margin-top: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
 .blogs {
   list-style: none;
   margin: 4px 0 0;
   padding: 0;
+}
+
+.blog-head {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 8.8rem 6.5rem 4.25rem;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+.blog-head + .blogs {
+  margin-top: 0;
+}
+
+.blog-head-sort {
+  justify-self: end;
+  color: var(--faint);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.blog-head-sort:hover {
+  color: var(--fg);
+}
+
+.blog-head-sort[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.blog-head-sort[aria-current="page"]::after {
+  content: "↓";
+  margin-left: 3px;
+  font-weight: 400;
 }
 
 .blog {
@@ -790,6 +817,42 @@ main {
   gap: 4px 12px;
   padding-block: 10px;
   border-bottom: 1px solid var(--line);
+}
+
+.blog.blog-row {
+  grid-template-columns: 28px minmax(0, 1fr) 8.8rem 6.5rem 4.25rem;
+}
+
+.blog-row .blog-main {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.blog-row .blog-stat {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.blog-row .follow-box {
+  display: contents;
+}
+
+.blog-row .followers {
+  grid-column: 4;
+  grid-row: 1;
+  justify-self: stretch;
+  text-align: right;
+}
+
+.blog-row .follow-form {
+  grid-column: 5;
+  grid-row: 1;
+}
+
+.blog-row .follow {
+  width: 100%;
+  padding-inline: 0;
+  text-align: center;
 }
 
 .blog-main {
@@ -1433,10 +1496,52 @@ main {
     text-align: left;
   }
 
-  .blog .follow-box {
+  .blog.blog-row {
+    grid-template-columns: 28px minmax(0, 1fr) 5rem 4rem;
+    gap: 4px 8px;
+  }
+
+  .blog-row .blog-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .blog-row .blog-stat {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+
+  .blog-row .followers {
     grid-column: 3;
     grid-row: 1;
-    min-width: 0;
+  }
+
+  .blog-row .follow-form {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .blog-row > .av {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* On narrow screens the table header becomes a compact sort bar */
+  .blog-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+
+  .blog-head-spacer,
+  .blog-head-end {
+    display: none;
+  }
+
+  .blog-head-sort {
+    justify-self: auto;
   }
 }
 
@@ -1449,11 +1554,6 @@ main {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.blog .follow-box {
-  min-width: 9.5em;
-  justify-content: flex-end;
 }
 
 .followers {

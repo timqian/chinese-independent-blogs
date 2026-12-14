@@ -154,13 +154,9 @@
     let cat = '';
     const apply = () => {
       const q = $('#q').value.trim().toLowerCase();
-      let shown = 0;
       for (const li of items) {
-        const ok = (!q || li.dataset.search.includes(q)) && (!cat || li.dataset.cats.split(' ').includes(cat));
-        li.hidden = !ok;
-        if (ok) shown++;
+        li.hidden = !((!q || li.dataset.search.includes(q)) && (!cat || li.dataset.cats.split(' ').includes(cat)));
       }
-      $('#result-count').textContent = `共 ${shown} 个博客`;
     };
     $('#q').addEventListener('input', apply);
     $('#dir-chips').addEventListener('click', (e) => {
