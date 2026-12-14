@@ -757,6 +757,10 @@ main {
   text-decoration: none;
 }
 
+.seg .seg-label {
+  color: var(--faint);
+}
+
 .seg a:hover {
   color: var(--fg);
 }

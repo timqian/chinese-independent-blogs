@@ -297,9 +297,14 @@ async function directory(c, view) {
   if (view === 'active') blogs = blogs.filter((b) => !b.dead && b.last && now - b.last < 365 * 86400);
   // Every blog whose feed is currently failing, most recent failures first, so it's easy to spot and fix
   if (view === 'dead') blogs = blogs.filter((b) => b.failingSince).sort((a, b) => b.failingSince - a.failingSince);
-  if (view !== 'dead') blogs.sort((a, b) => (b.last ?? 0) - (a.last ?? 0));
+  if (view !== 'dead') blogs.sort((a, b) => (b.last ?? 0) - (a.last ?? 0) || a.num - b.num);
   const [counts, following] = await Promise.all([followerCounts(c.env.DB), followingNums(c)]);
-  return c.html(directoryPage({ ...base(c, stats), blogs: withFollowers(blogs, counts), view, following }));
+  const sort = view !== 'dead' && c.req.query('sort') === 'followers' ? 'followers' : 'recent';
+  const withCounts = withFollowers(blogs, counts);
+  if (sort === 'followers') {
+    withCounts.sort((a, b) => b.followers - a.followers || (b.last ?? 0) - (a.last ?? 0) || a.num - b.num);
+  }
+  return c.html(directoryPage({ ...base(c, stats), blogs: withCounts, view, sort, following }));
 }
 app.get('/blogs', (c) => directory(c, 'all'));
 app.get('/blogs/active', (c) => directory(c, 'active'));
@@ -753,7 +758,7 @@ app.post('/api/admin/purge-removed-blog', async (c) => {
   const { results: posts } = await db.prepare('SELECT id FROM posts WHERE blog_id = ?').bind(blog.id).all();
   const site = siteUrl(c);
   // Shared listings count and link blogs, so their cached copies go too.
-  const paths = ['/', '/blogs', '/blogs/active', '/blogs/dead', '/latest', `/b/${num}`];
+  const paths = ['/', '/blogs', '/blogs?sort=followers', '/blogs/active', '/blogs/active?sort=followers', '/blogs/dead', '/latest', `/b/${num}`];
   for (let p = 2; p <= Math.ceil(posts.length / BLOG_PAGE_SIZE); p++) paths.push(`/b/${num}/page/${p}`);
   for (const p of posts) paths.push(`/p/${p.id}`);
   let purged = 0;

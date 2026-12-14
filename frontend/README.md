@@ -41,7 +41,7 @@ sqlite3 .wrangler/state/v3/d1/miniflare-D1DatabaseObject/*.sqlite "SELECT COUNT(
 | `/`、`/page/2` | 热门（首页）：`(1 ÷ √博客本周发文数 + 票数×3 + 评论数) ÷ (小时数+2)^0.8`，候选为 7 天内的文章及 30 天内有互动的文章；同一博客的文章在榜单中依次乘 0.4。参数在 `worker/discuss.js` 的 `HOT` |
 | `/latest`、`/latest/page/2` | 最新文章，平铺列表；同一博客同一天超过 2 篇时折叠 |
 | `/c/<分类>`、`/c/<分类>/page/2` | 分类下的最新文章 |
-| `/blogs`、`/blogs/active`、`/blogs/dead` | 博客目录（全部 / 一年内活跃 / 疑似失效），显示关注数；抓取失败页列出所有当前失败的博客、原因和持续时间，方便纠错 |
+| `/blogs`、`/blogs/active`、`/blogs/dead` | 博客目录（全部 / 一年内活跃 / 疑似失效），默认按最近更新排序，`?sort=followers` 按关注数排序，显示关注数；抓取失败页列出所有当前失败的博客、原因和持续时间，方便纠错 |
 | `/b/<数字 id>`、`/b/<id>/page/2` | 博客主页：信息、发文统计、全部文章 |
 | `POST /b/<数字 id>/refresh` | 登录后立即重新抓取该博客的 RSS 并更新文章 |
 | `/b/<id>/followers` | 关注这个博客的人（公开，`noindex`） |

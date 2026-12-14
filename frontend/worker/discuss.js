@@ -250,7 +250,7 @@ export function registerDiscussRoutes(app) {
       : db.prepare('INSERT OR IGNORE INTO follows (user_id, blog_id, created_at) VALUES (?, ?, ?)').bind(user.id, blog.id, now())
     ).run();
     // Follower counts show on the blog page and the directory
-    for (const path of [`/b/${num}`, `/b/${num}/followers`, `/u/${user.username}/following`, '/blogs', '/blogs/active']) purgePage(c, path);
+    for (const path of [`/b/${num}`, `/b/${num}/followers`, `/u/${user.username}/following`, '/blogs', '/blogs/active', '/blogs?sort=followers', '/blogs/active?sort=followers']) purgePage(c, path);
     if (wantsJson(c)) {
       const { n } = await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE blog_id = ?').bind(blog.id).first();
       return c.json({ following: !existing, followers: n });

@@ -170,6 +170,25 @@
       document.querySelectorAll('#dir-chips [data-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b));
       apply();
     });
+    // Sort the directory in place; the links also work without JS
+    const sortNav = $('#dir-sort');
+    if (sortNav) {
+      const byRecent = (a, b) => Number(b.dataset.last) - Number(a.dataset.last) || Number(a.dataset.num) - Number(b.dataset.num);
+      const byFollowers = (a, b) => Number(b.dataset.followers) - Number(a.dataset.followers)
+        || byRecent(a, b);
+      sortNav.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-sort]');
+        if (!link) return;
+        e.preventDefault();
+        const mode = link.dataset.sort;
+        [...items].sort(mode === 'followers' ? byFollowers : byRecent).forEach((li) => list.append(li));
+        sortNav.querySelectorAll('a[data-sort]').forEach((a) => {
+          if (a === link) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        history.replaceState(null, '', link.href);
+      });
+    }
   }
   // Destructive claim/unclaim actions ask first (the forms also work without JS)
   document.addEventListener('submit', (e) => {

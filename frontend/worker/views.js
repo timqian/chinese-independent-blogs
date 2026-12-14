@@ -13,8 +13,8 @@ const APP_NAME = 'indi.blog';
 const ICON_VERSION = '20261210';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
-const CSS_VERSION = '20261206-3';
-const JS_VERSION = '20261206-2';
+const CSS_VERSION = '20261214-1';
+const JS_VERSION = '20261214-1';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;
 
@@ -413,7 +413,7 @@ function blogRow(b, now, following, next, { showFailure = false } = {}) {
   const failingFor = !b.failingSince ? '' : now - b.failingSince < DAY
     ? `${Math.max(1, Math.floor((now - b.failingSince) / 3600))} 小时`
     : `${Math.floor((now - b.failingSince) / DAY)} 天`;
-  return html`<li class="blog" data-search="${search}" data-cats="${b.categories.join(' ')}">${avatar(b)}
+  return html`<li class="blog" data-search="${search}" data-cats="${b.categories.join(' ')}" data-followers="${b.followers ?? 0}" data-last="${b.last ?? 0}" data-num="${b.num}">${avatar(b)}
     <div class="blog-main"><a class="blog-name" href="/b/${b.num}">${b.name}</a>
       <div class="blog-sub">${host(b.url)}${showFailure && b.failingSince
       ? ` · ${errorReason(b.error)} · 已失败 ${failingFor}`
@@ -422,12 +422,18 @@ function blogRow(b, now, following, next, { showFailure = false } = {}) {
     ${followButton(b, following, next)}</li>`;
 }
 
-export function directoryPage({ site, stats, user, following, blogs, view, now }) {
+const DIRECTORY_SORTS = {
+  recent: '最近更新',
+  followers: '关注数',
+};
+
+export function directoryPage({ site, stats, user, following, blogs, view, sort = 'recent', now }) {
   const [label, path] = DIRECTORY_VIEWS[view];
+  const sortHref = (id) => (id === 'recent' ? path : `${path}?sort=${id}`);
   return layout({
     site, stats, user, path,
     title: view === 'all' ? `博客列表 · ${SITE_NAME}` : `博客列表：${label} · ${SITE_NAME}`,
-    description: `${blogs.length} 个中文独立博客，按最近更新排序，附每月发文数量。`,
+    description: `${blogs.length} 个中文独立博客，${sort === 'followers' ? '按关注数排序' : '按最近更新排序'}，附每月发文数量。`,
     nav: null,
     noindex: view === 'dead',
     jsonLd: [breadcrumbs(site, [[SITE_NAME, '/'], ['博客列表', '/blogs']])],
@@ -438,6 +444,10 @@ export function directoryPage({ site, stats, user, following, blogs, view, now }
         <nav class="seg" aria-label="状态">
           ${Object.entries(DIRECTORY_VIEWS).map(([id, [text, href]]) => html`<a href="${href}"${current(id === view)}>${text}</a>`)}
         </nav>
+        ${view === 'dead' ? '' : html`<nav class="seg" id="dir-sort" aria-label="排序">
+          <span class="seg-label" aria-hidden="true">排序</span>
+          ${Object.entries(DIRECTORY_SORTS).map(([id, text]) => html`<a href="${sortHref(id)}" data-sort="${id}"${current(id === sort)}>${text}</a>`)}
+        </nav>`}
       </div>
       <div class="top-cats always" id="dir-chips">
         <button data-cat="" aria-pressed="true">全部</button>
