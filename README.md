@@ -1231,6 +1231,7 @@
 | None | NNNNzs | https://www.nnnnzs.cn/ | 编程; 前端; AI; 技术; 随笔; 后端 |
 | None | Lyman's Blog | https://www.lymanli.com/ | 独立开发; 编程; AI |
 | [Feed](https://xygin.vercel.app/feed.xml) | Gin的个人博客 | https://xygin.vercel.app/ | 全栈; Agent |
+| [Feed](https://timyefi.github.io/feed.xml) | 研究工程笔记 | https://timyefi.github.io/ | AI; 投研; 方法论; 工作流 |
 
 ### 疑似失效
 
