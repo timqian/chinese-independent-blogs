@@ -27,8 +27,11 @@
 
 | RSS feed | Introduction | Address | tags |
 | --- | --- | --- | --- |
+| [Feed](https://uwillno.com/rss.xml) | UWillno's Blog | https://uwillno.com | Qt; WASM; 技术; 记录 |
+| [Feed](https://www.yukicat.net/feed/) | 雪猫社 | https://www.yukicat.net/ | 生活; 随笔; 运维; 思考 |
 | [Feed](https://physnya.top/atom.xml) | 菲兹克斯喵 | https://physnya.top | 物理; 数学; 随笔 |
 | [Feed](https://cavill.site/rss.xml) | 栖迟处 | https://cavill.site/ | 技术; 阅读; 写作; 影视; 教育 |
+| [Feed](https://evan.xin/feed) | Evan | https://evan.xin | 生活 |
 | [Feed](https://blog.abb00717.com/index.xml) | ABB00717's Blog | https://blog.abb00717.com/ | 資訊安全; 程式設計; 技術; 寫作; 音樂 |
 | [Feed](https://kexue.fm/feed) | 科学空间 | https://kexue.fm | 数学; 技术; 生活; AI |
 | [Feed](https://jiangcl.com/feed) | 蒙需 | https://jiangcl.com/ | 法律; 生活; 编程; 工程 |
@@ -40,6 +43,7 @@
 | [Feed](https://www.seis-jun.xyz/atom.xml) | seisamuse | https://seis-jun.xyz | 科研; 学习; 生活 |
 | [Feed](https://timyefi.github.io/feed.xml) | 研究工程笔记 | https://timyefi.github.io/ | AI; 投研; 方法论; 工作流 |
 | [Feed](https://bitsflow.org/feed.xml) | 观海听涛 | https://bitsflow.org/ | 编程; 摄影; AI; 现场录音; 读书; 投资 |
+| [Feed](https://yumieko.kikowiwu.com/feed.xml) | 明琪的日记 | https://yumieko.kikowiwu.com/ | 日记; 随笔; 生活; 思考 |
 | [Feed](https://www.iccat.cn/feed) | 屹铭说 | https://www.iccat.cn | 生活; 阅读; 摄影 |
 | [Feed](https://www.geedea.pro/index.xml) | 极客死亡计划 | https://www.geedea.pro/ | 技术; 编程; 随笔; 周刊; 小说; 阅读 |
 | [Feed](https://lu.wiki/feed.xml) | 迷鹿 MiLu · Leo Lu | https://lu.wiki/ | AI; 编程; 产品; 教程 |
@@ -48,6 +52,7 @@
 | [Feed](https://www.skyue.com/feed/) | SKYue's Home | https://www.skyue.com/ | 生活; 股票投资; 产品经理; 软件数码 |
 | [Feed](https://fxpai.com/feed) | 非学·派 | https://fxpai.com | 摄影; 技术; 随笔 |
 | [Feed](https://rssweball.top/feed/afaf2a3c-e11a-4783-a358-9e2d20d76a69.xml) | fengc's Blog | https://fengcblog.880200.xyz/ | 摄影习作; 摄影闲扯; 相关测试; AI视频 |
+| [Feed](https://rebel1725.codeberg.page/blog/zh/index.xml) | Rebel Zhang 的博客 | https://rebel1725.codeberg.page/blog/zh/ | 编程; Linux; 开源; 技术 |
 | [Feed](https://suiyan.cc/rss.xml) | 碎言博客 | https://suiyan.cc/ | 编程; 笔记; 随感 |
 | [Feed](https://www.imcry.vip/index.xml) | 初然忆 | https://www.imcry.vip/ | 编程; 生活; 记录 |
 | [Feed](https://www.jeffjade.com/atom.xml) | 晚晴幽草轩 | https://www.jeffjade.com | 编程 |
@@ -101,16 +106,17 @@
 | [Feed](https://www.echovic.com/rss.xml) | 青雲的博客 | https://www.echovic.com | 前端; 编程; AI; JavaScript |
 | [Feed](https://www.nuan1145.eu.cc/rss.xml) | 暖暖の小窝 | https://www.nuan1145.eu.cc/ | 技术; NAS; Docker; 网络; 教程; 折腾 |
 | [Feed](https://blog.ichr.me/atom.xml) | ChrAlpha 的幻想乡（博客） | https://blog.ichr.me | 笔记本; 技术向; 编程; 思考 |
+| [Feed](https://v1sta.xyz/feed/) | 景の域 | https://v1sta.xyz/ | ACG; 绘画; 日常; 随笔; 技术 |
 | [Feed](https://www.tortorse.com/atom.xml) | 愆伏 | https://www.tortorse.com | 产品; 前端; 设计; 杂谈 |
 | [Feed](https://www.mereith.com/feed.xml) | Mereith's Blog | https://www.mereith.com/ | 编程; 技术分享; 折腾; 日常 |
 | [Feed](https://www.hsuyeung.com/feed) | Hsu Yeung 的博客 | https://www.hsuyeung.com/ | 编程; 日常; 学习; 音乐 |
 | [Feed](https://chattymoney.com/feed/) | chattymoney(跟我一起来谈钱) | https://chattymoney.com/ | 理财 |
+| [Feed](https://alexhsu.com/rss.xml) | Alex Hsu 徐小翔 | https://alexhsu.com/ | 独立开发; 生活; 随笔; 思考 |
 | [Feed](https://zxs.io/feed) | XINDOO的博客 | https://zxs.io | 算法; 编程; 人生 |
 | [Feed](https://luoruihuan.top/rss.xml) | 技术派罗恩 | https://luoruihuan.top | AI; 编程; 前端 |
 | [Feed](https://jimmysong.io/index.xml) | 云原生 | https://jimmysong.io | 编程 |
 | [Feed](https://raymondhouch.com/feed) | 雷蒙三十 | https://raymondhouch.com/ | 创业; 数码; 数字游民; 生产力工具; Notion; 数字生活 |
 | [Feed](https://shinekid.com/feed/) | ShineKid | https://shinekid.com/ | 生活; 影视; 文学 |
-| [Feed](https://uwillno.com/rss.xml) | UWillno's Blog | https://uwillno.com | Qt; WASM; 技术; 记录 |
 | [Feed](https://blog.giveanornot.com/index.xml) | 資工小廢物 - JN | https://blog.giveanornot.com/ | 來自台灣; 生活反思; 社群媒體負面影響; 開源軟體 |
 | [Feed](https://bug.pm/rss.xml) | 像素键盘手 | https://bug.pm | AI; 独立开发; 创业; 投资; 产品 |
 | [Feed](https://xingwangzhe.fun/rss.xml) | 姓王者的博客 | https://xingwangzhe.fun/ | 编程，随笔，大学，生活，开源 |
@@ -141,6 +147,7 @@
 | [Feed](https://opengeo.page/observations/index.xml) | OpenGEO · 虚实 | https://opengeo.page/ | AI; 搜索; GEO; 研究 |
 | [Feed](http://www.techug.com/feed) | 程序师 | https://www.techug.com | 编程 |
 | [Feed](https://leonhe.cn/index.xml) | 远飞闲记 | https://leonhe.cn | 阅读; 思考; 生活; 技术 |
+| [Feed](https://cyrus19.cc/feed) | CC的数字花园 | https://cyrus19.cc/ | 随笔; 生活; 游戏; 二次元 |
 | [Feed](https://hin.cool/atom.xml) | W4J1e's blog | https://hin.cool | 分享; 记录; 技术; 写作 |
 | [Feed](https://happyxiao.com/feed) | happy xiao 的博客 | https://happyxiao.com | 个人成长 |
 | [Feed](https://windypath.com/rss.xml) | 风萧古道 | https://windypath.com | 编程; 软件; 技术 |
@@ -153,6 +160,7 @@
 | [Feed](https://blog.sehnsucht.top/rss.xml) | Sehnsucht | https://blog.sehnsucht.top/ | 技术; 生活; 随笔; 读书; 杂谈; 娱乐; 思考 |
 | [Feed](https://www.shudao.wang/feed.xml) | Indie Dev Weekly | https://www.shudao.wang/ | 独立开发; 周刊 |
 | [Feed](https://halfair.top/rss.xml) | HalfAirの博客 | https://halfair.top | 技术; 软路由; 开源; 生活; 游记 |
+| [Feed](https://goldenriver.site/index.xml) | 金色河流 | https://goldenriver.site/ | 随笔; 生活; 思考; 周刊 |
 | [Feed](https://lhasa.icu/rss.xml) | 游钓四方 | https://lhasa.icu/ | 骑行; 音乐; 技术; 随笔 |
 | [Feed](https://blog.devtang.com/atom.xml) | 唐巧的博客 | https://blog.devtang.com/ | 编程; 创业; iOS |
 | [Feed](https://www.miaoer.net/feed) | 喵二の小博客 | https://www.miaoer.net/ | 技术; 生活; 学习 |
@@ -200,6 +208,7 @@
 | [Feed](https://localfreedom.pages.dev/index.xml) | 局域自由 | https://localfreedom.pages.dev/ | 软件; 隐私; 笔记; 本地化 |
 | [Feed](https://blog.mcenahle.page/feed.xml) | 梅之夏 | https://blog.mcenahle.page | 随笔; 记录; 成长; 学习; 医疗 |
 | [Feed](https://www.vvhan.com/rss.xml) | 韩小韩博客 | https://www.vvhan.com/ | 编程; 随笔; 分享; 生活; 前端; 后端; 开源; 经验 |
+| [Feed](https://bioez.xyz/rss.xml) | 小倪 BioEZ | https://bioez.xyz/ | 随笔; 生活; 文学; 科普 |
 | [Feed](https://www.himiku.com/feed) | 初之音 | https://www.himiku.com | 动画; 游戏; 日常; 二次元 |
 | [Feed](https://www.coderlock.site/index.php/feed/) | 寒夜雨 | https://www.coderlock.site/ | 编程; 生活; AI; 随想 |
 | [Feed](https://lanerc.me/rss.xml) | Alexander | https://lanerc.me | 编程; 生活; 学习 |
@@ -222,6 +231,7 @@
 | [Feed](https://yindongliang.com/index.xml) | LYon's Blog | https://yindongliang.com/ | 技术; 周刊 |
 | [Feed](https://blog.srprolin.com/rss.xml) | SrP-BloG | https://blog.srprolin.com/ | 开发; 运维; 部署; Linux; 教程 |
 | [Feed](https://www.pystone.net/atom.xml) | 石心 · 见林知识笔记 | https://www.pystone.net/ | 编程; 软件工程; AI; Agent; 独立开发 |
+| [Feed](https://nelsonboss.ink/rss.xml) | 一直游到海水变蓝 | https://nelsonboss.ink/ | 随笔; 生活; 日常 |
 | [Feed](https://anotherdayu.com/feed/) | Another Dayu | https://anotherdayu.com/ | 日常; 流行病与卫生统计; 科技; 数码 |
 | [Feed](https://newsletter.laborinfocn.com/rss) | 工劳小报 | https://newsletter.laborinfocn.com/ | 工人; 劳动; 分享 |
 | [Feed](https://smallyu.net/atom.xml) | smallyu的博客 | https://smallyu.net/ | 技术; 生活; 区块链 |
@@ -267,6 +277,7 @@
 | [Feed](https://shilongzai.com/feed.xml) | 石龙仔文库 | https://shilongzai.com | 随笔; 时政; 经济; 读书 |
 | [Feed](https://hjr-ovo.github.io/rss.xml) | Hjr-ovo的博客 | https://hjr-ovo.github.io | 编程 |
 | [Feed](https://www.justzht.com/rss/) | JustZht | https://www.justzht.com/ | 随笔 |
+| [Feed](https://blog.polebug.com/atom.xml) | 保持思考、等待、斋戒 | https://blog.polebug.com/ | 随笔; 生活; 思考; 工作; AI |
 | [Feed](https://wener.me/story/rss.xml) | Wener's Live & Life | https://wener.me/ | 生活; 技术; 编程; 文化; 杂谈; 架构; 设计; 笔记 |
 | [Feed](https://wangyurui.com/feed.xml) | 太隐 | https://wangyurui.com/ | 随笔; 生活 |
 | [Feed](https://blog.imalan.cn/feed.xml) | 失眠海峡 | https://blog.imalan.cn | 编程; 日常; 二次元; 读书 |
@@ -286,6 +297,7 @@
 | [Feed](https://lenciel.com/feed.xml) | @Lenciel | https://lenciel.com/ | 技术; 管理; 创业; 吹水 |
 | [Feed](https://wiki.eryajf.net/rss.xml) | 二丫讲梵 | https://wiki.eryajf.net | 运维; 思索; 编程 |
 | [Feed](https://glumes.com/index.xml) | 音视频开发进阶 | https://glumes.com | 软件开发; 音视频; 图形图像; 随笔思考 |
+| [Feed](https://www.javis.me/feed/) | 查令十字街 84 号 | https://www.javis.me/ | 生活; 读书; 影视; 旅行 |
 | [Feed](https://codechina.org/feed/) | Tinyfool的中文Blog | https://codechina.org/ | 代码; 读书; 历史; 经济 |
 | [Feed](https://miaotony.xyz/atom.xml) | MiaoTony's Blog | https://miaotony.xyz/ | 编程; 技术; 折腾; 生活; EE |
 | [Feed](https://blog.fyun.org/feed) | ZhensJoke 飞云算 | https://blog.fyun.org | 编程; 生活; 折腾 |
@@ -331,6 +343,7 @@
 | [Feed](https://wwj718.github.io/index.xml) | 夜行人 | https://wwj718.github.io | 编程; 教育; 随笔; 诗; 哲学 |
 | [Feed](https://lowin.li/atom.xml) | lowinli's blog | https://lowin.li/ | NLP; AI; 开源; 生活; 分享 |
 | [Feed](https://zyzhang.com/feed/) | 张智勇 | https://zyzhang.com | 创业; 投资; 阅读 |
+| [Feed](https://ttio.cc/feed.xml) | 記緒漂流 | https://ttio.cc/ | 编程; 技术; 折腾; 随笔 |
 | [Feed](https://ftz.is-a.dev/rss.xml) | for_the_zero的小站 | https://ftz.is-a.dev/ | 编程; 前端; 软件开发; 思考; 随笔; AI; Web开发 |
 | [Feed](https://zooyoo.top/feed/) | 热衷于的博客 | https://zooyoo.top/ | 生活; 技术; 随笔; 观察 |
 | [Feed](https://www.sumi233.top/rss.xml) | 酥米的小站 | https://www.sumi233.top | 生活，技术，网络，日常，随笔 |
@@ -354,6 +367,7 @@
 | [Feed](http://i.lckiss.com/?feed=rss2) | 伪斜杠青年 | http://i.lckiss.com | 技术; 折腾; 随记 |
 | [Feed](https://jia.je/feed.xml) | 杰哥的小笔记 | https://jia.je/ | 运维; 编程 |
 | [Feed](https://mizore.blog/feed.xml) | mizore / notes | https://mizore.blog/ | 编程; 技术; AI; 工具 |
+| [Feed](https://emptystack.top/atom.xml) | 空栈顶 | https://emptystack.top/ | 编程; 技术; 折腾; 随笔; 旅行 |
 | [Feed](https://www.jackpu.com/rss/) | 蒲小花的博客 | https://www.jackpu.com/ | 前端; 生活 |
 | [Feed](https://blog.phdhhan.cv/feed/) | 摄影流水账 | https://blog.phdhhan.cv/ | 摄影 |
 | [Feed](https://kangaroogao.com/atom.xml) | Maohang Gao's Blog | https://kangaroogao.com/ | 游记; 读书笔记; 随笔 |
@@ -380,13 +394,16 @@
 | [Feed](https://kekkj123.github.io/RSS_atom.xml) | KEKKJ BLOG | https://kekkj123.github.io/ | 生活; 随笔; 技术; 学习 |
 | [Feed](https://nalaginrut.com/feed/atom) | Nala Ginrut's Blog | https://nalaginrut.com/index | 编程; GNU Guile |
 | [Feed](https://pinaland.cn/feed/) | 晴空树 | https://pinaland.cn/ | 日常; 二次元; 动画; 游戏; 技术 |
+| [Feed](https://bluepika.life/rss.xml) | Bluepikachu | https://bluepika.life/ | 设计; 游戏; 数码; 生活; 随笔 |
 | [Feed](https://www.owenyoung.com/atom.xml) | Owen的博客 | https://www.owenyoung.com | 注意力管理，读书，笔记，技术 |
 | [Feed](https://66619.eu.org/feed/) | 619's blog | https://66619.eu.org/ | 学习; 编程; 随笔 |
+| [Feed](https://blog.southfox.me/feed.xml) | 狐狸反走矣 | https://blog.southfox.me/ | 随笔; 思考; 生活; 技术 |
 | [Feed](https://www.ouorz.com/feed) | TonyHe 的博客 | https://www.ouorz.com | 编程; 思考; 前端; 笔记; 生活 |
 | [Feed](https://blog.mutoo.im/atom.xml) | 木匣子 | https://mutoo.im | 前端; 游戏开发; 随笔 |
 | [Feed](https://victor42.eth.limo/index.xml) | Victor42 | https://victor42.eth.limo | 科学; 数据分析; 设计; 游记; 开发者 |
 | [Feed](https://bili33.top/atom.xml) | GamerNoTitle | https://bili33.top | 编程; 学习; 技术; 杂谈 |
-| [Feed](https://evan.xin/feed) | Evan | https://evan.xin | 生活 |
+| [Feed](https://brocalife.com/feed/) | 夜海行舟 | https://brocalife.com/ | 随笔; 生活; 音乐 |
+| [Feed](https://blog.skk.moe/atom.xml) | Sukka's Blog | https://blog.skk.moe/ | 编程; 前端; 技术; 网络 |
 | [Feed](https://wmhwiki.cn/rss.xml) | wmhwiki | https://wmhwiki.cn/ | 技术; 生活 |
 | [Feed](https://blog.224418.xyz/rss2.xml) | 傥师妹TangShiMei的小空间 | https://blog.224418.xyz/ | 技术; 生活; 随笔; 折腾 |
 | [Feed](https://www.auvetu.com/rss.xml) | 云海札记 | https://www.auvetu.com/ | 生活; 随笔; 写作; 二次元 |
@@ -425,6 +442,7 @@
 | [Feed](https://blog.moeworld.tech/feed/) | 晓空blog | https://blog.moeworld.tech/ | 生活; 开发，日常; 二次元; 游戏 |
 | [Feed](https://bouquetrender.space/feed.xml) | 花束渲染 | https://bouquetrender.space/ | 生活; 游戏; 电影; 随笔 |
 | [Feed](https://blog.dimtide.com/rss.xml) | Latent Grove · 潜野 | https://blog.dimtide.com/ | AI; 编程; LLM; Agent |
+| [Feed](https://blog.bxaw.name/feed/) | 白熊阿丸的小屋 | https://blog.bxaw.name/ | 随笔; 生活; 心理 |
 | [Feed](https://blog.liushen.fun/atom.xml) | 清羽飞扬 | https://blog.liushen.fun | 技术; 生活; 随笔; 记录 |
 | [Feed](https://xilidou.com/atom.xml) | 犀利豆的博客 | https://xilidou.com | 编程 |
 | [Feed](https://kn007.net/feed/) | kn007的个人博客 | https://kn007.net/ | 技术; 编程; 网络; 生活 |
@@ -458,6 +476,7 @@
 | [Feed](https://fivsevn.com/rss) | 五月七日的思考札记 | https://fivsevn.com/ | 个人数字花园 |
 | [Feed](https://changchen.me/atom.xml) | Henry Z's blog | https://changchen.me/ | 技术; Python; SRE; 生活 |
 | [Feed](https://wznmickey.com/rss2.xml) | 静静的小窝 | https://wznmickey.com | 编程; 算法; 生活; 随笔 |
+| [Feed](https://atpx.com/feed.xml) | atpX | https://atpx.com/ | 生活; 数码; 随笔; 技术 |
 | [Feed](https://penghh.fun/atom.xml) | 效率工具指南 | https://penghh.fun | 效率工具; 软件; Macbook; 前端; 工具; App; 博客; 写作 |
 | [Feed](https://libuyan.top/rss.xml) | 李不言的博客 | https://libuyan.top | 技术; 思考; 量化; 随笔 |
 | [Feed](https://www.xchere.xyz/atom.xml) | 叉息的空中咖啡馆 | https://www.xchere.xyz/ | 生活; 随笔; 记录; 读书笔记; 乱七八糟 |
@@ -470,6 +489,7 @@
 | [Feed](https://blog.watermelonabc.top/atom.xml) | Watermelonabc的Blog | https://blog.watermelonabc.top | 编程; 技术; 笔记; 生活 |
 | [Feed](https://blog.186526.xyz/atom.xml) | 186526's Blog | https://blog.186526.xyz/ | 教程; 编程; 技术; 吹水; 前端 |
 | [Feed](https://blog.sean.taipei/feed.xml) | Sean's Note | https://blog.sean.taipei/ | 技术; 编程; 生活; 日常 |
+| [Feed](https://liujiacai.net/index.xml) | 刘家财的个人网站 | https://liujiacai.net/ | 编程; 技术; Zig; Linux |
 | [Feed](https://daolanx.me/zh/rss.xml) | Dax | https://daolanx.me/zh/ | 编程; 全栈; 生活 |
 | [Feed](https://my.minecraft.kim/feed) | HikariLan's Blog | https://my.minecraft.kim | 编程; 开源; 生活; 日常 |
 | [Feed](https://kenvix.com/rss.xml) | Kenvix's Blog | https://kenvix.com/ | 编程; 计算机网络; Windows; 技术; 分享; Kotlin |
@@ -518,6 +538,7 @@
 | [Feed](https://www.szqp.site/feed) | QP's Blog | https://www.szqp.site | 生活; 旅行; 技术 |
 | [Feed](https://blog.cugxuan.cn/atom.xml) | 泫言 | https://blog.cugxuan.cn | 生活; 编程; 科技; 记录 |
 | [Feed](https://www.oxue.de/rss.xml) | 傲雪の | https://www.oxue.de | 技术; 写作; 生活; 随笔 |
+| [Feed](https://yuuikic.com/rss.xml) | 桜庭夜 杂话铺子 | https://yuuikic.com/ | 生活; 随笔; 旅行; 前端 |
 | [Feed](https://ddadaal.me/rss.xml) | ddadaal.me | https://ddadaal.me | 编程; 消费数码; 随笔 |
 | [Feed](https://controlnet.space/atom.xml) | ControlNet Blog | https://controlnet.space/ | 编程; 技术; 笔记 |
 | [Feed](https://imsuk.cn/feed/) | SukのBlog | https://imsuk.cn | 前端; 编程; 技术; AI |
@@ -542,7 +563,6 @@
 | [Feed](https://wiki-power.com/feed_rss_updated.xml) | Power's Wiki | https://wiki-power.com/ | 硬件; 编程; 生活方式; 读书 |
 | [Feed](https://zishu.me/index.xml) | 子舒的博客 | https://zishu.me | 技术; 生活; 随笔 |
 | [Feed](https://catcoding.me/atom.xml) | 程序员的喵 | https://catcoding.me/ | 编程; 技术; 写作; 阅读; 分享 |
-| [Feed](https://www.yukicat.net/feed/) | 雪猫社 | https://www.yukicat.net/ | 生活; 随笔; 运维; 思考 |
 | [Feed](https://oldj.net/feed) | oldj's blog | https://oldj.net | 编程; 写作; 以及涂鸦 |
 | [Feed](https://colobu.com/atom.xml) | 鸟窝 | https://colobu.com/ | 编程 |
 | [Feed](https://tyingknots.net/index.xml) | 结绳志 Tying Knots | https://tyingknots.net/ | 人类学; 社会 |
@@ -552,6 +572,7 @@
 | [Feed](https://blog.thetbw.xyz/atom.xml) | 黑羽的个人博客 | https://blog.thetbw.xyz/ | 编程; 随笔; 生活 |
 | [Feed](https://blog.dort.me/rss.xml) | Dort 的博客 | https://blog.dort.me/ | 随笔; 生活; 记录 |
 | [Feed](https://dsy4567.github.io/rss.xml) | dsy4567 的小站 | https://dsy4567.github.io/blog.html | 编程; HTML; CSS; JS; 算法竞赛 |
+| [Feed](https://www.ntiy.com/feed) | 非理勿试 | https://www.ntiy.com/ | 随笔; 生活; 摄影; 思考 |
 | [Feed](https://lorexxar.cn/atom.xml) | LoRexxar's Blog | https://lorexxar.cn/ | 安全 |
 | [Feed](https://blog.hclonely.com/atom.xml) | HCLonely | https://blog.hclonely.com/ | 前端; 二次元; 随笔 |
 | [Feed](https://rowkey.cn/atom.xml) | 后端技术杂谈 | https://rowkey.cn | 编程 |
@@ -592,6 +613,8 @@
 | [Feed](https://blog.7wate.com/rss.xml) | 7Wate`s Blog | https://blog.7wate.com | 生活; 开发; 旅行; 摄影; 分享 |
 | [Feed](https://blog.zopiya.com/rss.xml) | 仲平 · 文辑 | https://blog.zopiya.com | 生活; 开发; 旅行; 摄影; 分享 |
 | [Feed](https://blog.moran.im/rss.xml) | 廊桥遗梦 | https://blog.moran.im | 随笔; 生活; 教程 |
+| [Feed](https://leehenry.top/rss.xml) | 伏枥之间 | https://leehenry.top/ | 随笔; 生活; 思考; 工作 |
+| [Feed](https://l3on.site/feed/) | l3on.site | https://l3on.site/ | 生活; 随笔; 数码; 思考 |
 | [Feed](https://wakzz.cn/atom.xml) | 祈雨的博客 | https://wakzz.cn/ | 编程; 后端; 架构 |
 | [Feed](https://www.demochen.com/atom.xml) | 特立独行的异类 | https://www.demochen.com/ | 阅读与思考; 效率与工具; 生活与成长 |
 | [Feed](https://www.wyr.me/rss.xml) | 轶哥博客 | https://www.wyr.me/ | 编程; 全栈; 随笔 |
@@ -627,6 +650,7 @@
 | [Feed](https://roy.wang/feed/) | ROYWANG | https://roy.wang/ | 技术; 生活; 日记 |
 | [Feed](https://blog.ypingcn.com/feed.xml) | ypingcn's blog | https://blog.ypingcn.com/ | 技术; 生活; 分享; 火狐; 投资 |
 | [Feed](https://www.bmqy.net/feed.xml) | 北门清燕 | https://www.bmqy.net/ | 生活; 随笔; 前端 |
+| [Feed](https://lhooq.life/words/index.xml) | 杜尚此在沙龙 | https://www.lhooq.life/ | 随笔; 游戏; 生活; 思考 |
 | [Feed](https://www.mokeyjay.com/feed) | Mokeyjay's Blog | https://www.mokeyjay.com/ | 编程; 开源; PHP; 生活; 分享; 记录 |
 | [Feed](https://www.cnfeat.com/feed.xml) | 笨方法学写作 | https://www.cnfeat.com | 编程 |
 | [Feed](https://blog.redish101.top/atom.xml) | Redish101博客 | https://blog.redish101.top/ | Python; Java; 随笔 |
@@ -659,10 +683,12 @@
 | [Feed](https://aemoncao.github.io/rss2.xml) | Aemon's Blog | https://aemoncao.github.io/ | 编程; 折腾; 生活 |
 | [Feed](https://blog.licaoz.com/feed/) | LCZBlog | https://blog.licaoz.com | 生活; 笔记 |
 | [Feed](https://www.longluo.me/atom.xml) | Long Luo's Life Notes | https://www.longluo.me/ | 数学; 物理; 算法; 编程; 技术; 学习; 生活 |
+| [Feed](https://blog.dyron503.com/atom) | dyron503's | https://blog.dyron503.com/ | 游戏; 设计; 编程; 随笔 |
 | [Feed](https://livk30.github.io/rss.xml) | AI学习日记 | https://livk30.github.io/ | AI; 机器学习; 深度学习 |
 | [Feed](https://deepzz.com/feed) | Deepzz's Blog | https://deepzz.com | 编程; 生活 |
 | [Feed](https://studyinglover.com/atom.xml) | plus studio | https://studyinglover.com/ | 编程; 机器学习; 计算机视觉; 元宇宙 |
 | [Feed](https://www.vinoca.org/atom.xml) | 方永、南天紫云 | https://www.vinoca.org/ | 编程; 随笔 |
+| [Feed](https://1sle29.github.io/index.xml) | 1sle | https://1sle29.github.io/ | 随笔; 生活; 留学; 旅行 |
 | [Feed](https://www.velasx.com/feed) | Velas电波站 | https://www.velasx.com | 动画; 游戏; 小说; 设计; 鉴赏 |
 | [Feed](https://weishu.me/atom.xml) | Weishu's Notes | https://weishu.me/ | 编程 |
 | [Feed](https://1a23.com/feed/) | 1A23 Studio | https://1a23.com/ | 编程; 设计; 音乐; 开源 |
@@ -726,6 +752,7 @@
 | [Feed](https://phuker.github.io/feeds/all.atom.xml) | Phuker's Blog | https://phuker.github.io/ | 编程; 技术; 安全 |
 | [Feed](https://blog.heysh.xyz/feed.xml) | 贺叶霜的树 | https://blog.heysh.xyz/ | 开源; 生活 |
 | [Feed](https://arminli.com/rss.xml) | INTJer | https://arminli.com | 编程 |
+| [Feed](https://quarkpixel.github.io/feed/rss.xml) | Hsuan's Space | https://quarkpixel.github.io/ | 编程; 技术; 随笔; 生活 |
 | [Feed](https://wumanho.cn/index.xml) | OK Computer「好电脑」 | https://wumanho.cn | 编程; 技术; 前端; 生活 |
 | [Feed](https://blog.mws.rocks/feed.xml) | Sky Watch | https://blog.mws.rocks/ | 思考; 日常; 笔记; 技术 |
 | [Feed](https://blog.yuxiangwang0525.com/index.php/feed/) | YuxiangWang_0525的博客 | https://blog.yuxiangwang0525.com/ | 锦依卫; 洛天依; 信息学竞赛; Typecho; 二次元; 学习 |
@@ -780,6 +807,7 @@
 | [Feed](https://blog.sayhi.moe/index.php/feed/) | 洛雪のCat | https://blog.sayhi.moe | 校园; 生活; 随笔; 二次元; 日常 |
 | [Feed](https://jiongks.name/atom.xml) | 囧克斯 勾三股四 | https://jiongks.name | 编程; 开源; 前端 |
 | [Feed](https://juemuren4449.com/atom.xml) | 掘墓人的小铲子 | https://juemuren4449.com/ | 编程; 微信; 支付; 效率 |
+| [Feed](https://lofilog.com/index.xml) | Lofi'Log 低保真日志 | https://lofilog.com/ | 随笔; 生活; 思考; 读书 |
 | [Feed](https://vra.github.io/atom.xml) | Yunfeng's Simple Blog | https://vra.github.io | 计算机视觉; Linux; 编程 |
 | [Feed](https://desvl.xyz/atom.xml) | Desvl's blog | https://desvl.xyz | 数学 |
 | [Feed](https://www.librehat.com/feed) | Librehat's Blog | https://www.librehat.com | C++; Qt; Python; Linux; Windows; 网络; 编程; 生活 |
@@ -794,6 +822,7 @@
 | [Feed](https://www.mihu.live/feed/) | 旁逸斜出 | https://www.mihu.live | 技术; 分享; 随笔 |
 | [Feed](https://www.zair.top/index.xml) | 逐水寻源 | https://www.zair.top/ | AI; 大模型; 数据科学; 机器学习; 学习笔记 |
 | [Feed](https://www.helloseraphine.top/atom.xml) | Seraphineの小窝 | https://www.helloseraphine.top/ | 编程; 生活; 学习; 机器学习; 微软天坑 |
+| [Feed](https://memozine.me/atom.xml) | Memozine | https://memozine.me/ | 随笔; 生活; 读书; 工作 |
 | [Feed](https://darmau.co/zh/article/rss.xml) | 可可托海没有海 | https://darmau.co/zh | 设计; 前端; 摄影; 生活; 人文 |
 | [Feed](https://blog.drpika.com/atom.xml) | DrPika's Blog | https://blog.drpika.com | 医学; 随笔; 生活; 思考; 政治 |
 | [Feed](https://gaficat.com/atom.xml) | 加菲猫的创客工坊 | https://gaficat.com | 电子DIY; 物联网; 生活; 技术教程; 钢琴; 网络安全 |
@@ -810,6 +839,7 @@
 | [Feed](https://keelii.com/atom.xml) | 臨池不輟 | https://keelii.com/ | 编程; 前端; 软件开发; 思考 |
 | [Feed](https://www.packetmania.net/atom.xml) | 网络热度 | https://www.packetmania.net | 网络; 编程; 密码学 |
 | [Feed](https://lineuman.github.io/blog/feed.xml) | Lineuman's Blog | https://lineuman.github.io/blog/ | 编程; 测试 |
+| [Feed](https://www.shutgnblink.blog/index.xml) | 关门说话 | https://www.shutgnblink.blog/ | 生活; 旅行; 随笔; 加拿大 |
 | [Feed](https://blog.makerlife.top/atom.xml) | Makerlife 的小站 | https://blog.makerlife.top | 编程; C++; 信息学竞赛; 分享; 笔记 |
 | [Feed](http://jartto.wang/atom.xml) | Jartto's Blog | http://jartto.wang/ | 前端; 架构; 人工智能 |
 | [Feed](https://blog.kevinzhow.com/feed.xml) | Kevin Blog | https://blog.kevinzhow.com | 编程; 创业 |
@@ -866,12 +896,14 @@
 | [Feed](https://siwei.io/index.xml) | 思为说 | https://siwei.io | 图数据库; 编程; 云计算; 大数据 |
 | [Feed](https://blog.tifa-233.com/atom.xml) | Tifa's Blog | https://blog.tifa-233.com/ | 算法; 编程; C++; 信息学竞赛; 数学; 技术; 学习; 随笔; 笔记 |
 | [Feed](https://www.ioiox.com/feed) | 思有云 | https://www.ioiox.com | 技术教程; 云服务; 私有云; 存储NAS; 群晖技巧; Synology |
+| [Feed](https://blog.hhpeng.org/feed/) | H.-H.'s Blog | https://blog.hhpeng.org/ | 随笔; 生活; 记录 |
 | [Feed](https://kuricat.com/rss) | Kuricat's Blog | https://kuricat.com | 编程; 思考; 云原生 |
 | [Feed](https://hkvision.cn/index.xml) | HaoKunT的博客 | https://hkvision.cn | Python; Golang; GIS; 编程 |
 | [Feed](https://mark24code.github.io/feed.xml) | Mark24Code | https://mark24code.github.io | 前端; 技术; 博客; 随笔; 编程思考 |
 | [Feed](https://blog.thedoga.tech/feed) | 栖木的网络日志 | https://blog.thedoga.tech/ | 随笔; 生活; 杂七杂八 |
 | [Feed](https://202271.xyz/atom.xml) | 醉里博客 | https://202271.xyz/ | 生活; 学习; 编程; 技术 |
 | [Feed](https://zinglix.xyz/feed.xml) | ZingLix Blog | https://zinglix.xyz | 编程; 技术 |
+| [Feed](https://blog.dylanwu.space/feed.xml) | 瓠樽 | https://blog.dylanwu.space/ | 编程; 技术; 随笔; 文学 |
 | [Feed](https://kinnoukabokudo.com/feed) | 木土金王可 | https://kinnoukabokudo.com/ | 编程; 技术; 生活 |
 | [Feed](https://www.seaeye.cn/feed/) | 深海之眼 | https://www.seaeye.cn/ | 区块链; CTF |
 | [Feed](https://ceeji.net/blog/feed/) | 笃志者的博客 | https://ceeji.net | 编程; 摄影; 旅行; 汉语; 文化 |
@@ -1217,38 +1249,6 @@
 | None | NNNNzs | https://www.nnnnzs.cn/ | 编程; 前端; AI; 技术; 随笔; 后端 |
 | None | Lyman's Blog | https://www.lymanli.com/ | 独立开发; 编程; AI |
 | [Feed](https://little-know.com/feed/) | 一点儿知识 | https://little-know.com/ | 独立站; 联盟营销; AI; 工具; 笔记 |
-| [Feed](https://bluepika.life/rss.xml) | Bluepikachu | https://bluepika.life/ | 设计; 游戏; 数码; 生活; 随笔 |
-| [Feed](https://1sle29.github.io/index.xml) | 1sle | https://1sle29.github.io/ | 随笔; 生活; 留学; 旅行 |
-| [Feed](https://blog.dylanwu.space/feed.xml) | 瓠樽 | https://blog.dylanwu.space/ | 编程; 技术; 随笔; 文学 |
-| [Feed](https://alexhsu.com/rss.xml) | Alex Hsu 徐小翔 | https://alexhsu.com/ | 独立开发; 生活; 随笔; 思考 |
-| [Feed](https://lhooq.life/words/index.xml) | 杜尚此在沙龙 | https://www.lhooq.life/ | 随笔; 游戏; 生活; 思考 |
-| [Feed](https://emptystack.top/atom.xml) | 空栈顶 | https://emptystack.top/ | 编程; 技术; 折腾; 随笔; 旅行 |
-| [Feed](https://nelsonboss.ink/rss.xml) | 一直游到海水变蓝 | https://nelsonboss.ink/ | 随笔; 生活; 日常 |
-| [Feed](https://atpx.com/feed.xml) | atpX | https://atpx.com/ | 生活; 数码; 随笔; 技术 |
-| [Feed](https://brocalife.com/feed/) | 夜海行舟 | https://brocalife.com/ | 随笔; 生活; 音乐 |
-| [Feed](https://blog.skk.moe/atom.xml) | Sukka's Blog | https://blog.skk.moe/ | 编程; 前端; 技术; 网络 |
-| [Feed](https://blog.dyron503.com/atom) | dyron503's | https://blog.dyron503.com/ | 游戏; 设计; 编程; 随笔 |
-| [Feed](https://blog.hhpeng.org/feed/) | H.-H.'s Blog | https://blog.hhpeng.org/ | 随笔; 生活; 记录 |
-| [Feed](https://yuuikic.com/rss.xml) | 桜庭夜 杂话铺子 | https://yuuikic.com/ | 生活; 随笔; 旅行; 前端 |
-| [Feed](https://www.javis.me/feed/) | 查令十字街 84 号 | https://www.javis.me/ | 生活; 读书; 影视; 旅行 |
-| [Feed](https://liujiacai.net/index.xml) | 刘家财的个人网站 | https://liujiacai.net/ | 编程; 技术; Zig; Linux |
-| [Feed](https://v1sta.xyz/feed/) | 景の域 | https://v1sta.xyz/ | ACG; 绘画; 日常; 随笔; 技术 |
-| [Feed](https://rebel1725.codeberg.page/blog/zh/index.xml) | Rebel Zhang 的博客 | https://rebel1725.codeberg.page/blog/zh/ | 编程; Linux; 开源; 技术 |
-| [Feed](https://lofilog.com/index.xml) | Lofi'Log 低保真日志 | https://lofilog.com/ | 随笔; 生活; 思考; 读书 |
-| [Feed](https://yumieko.kikowiwu.com/feed.xml) | 明琪的日记 | https://yumieko.kikowiwu.com/ | 日记; 随笔; 生活; 思考 |
-| [Feed](https://l3on.site/feed/) | l3on.site | https://l3on.site/ | 生活; 随笔; 数码; 思考 |
-| [Feed](https://www.shutgnblink.blog/index.xml) | 关门说话 | https://www.shutgnblink.blog/ | 生活; 旅行; 随笔; 加拿大 |
-| [Feed](https://bioez.xyz/rss.xml) | 小倪 BioEZ | https://bioez.xyz/ | 随笔; 生活; 文学; 科普 |
-| [Feed](https://cyrus19.cc/feed) | CC的数字花园 | https://cyrus19.cc/ | 随笔; 生活; 游戏; 二次元 |
-| [Feed](https://www.ntiy.com/feed) | 非理勿试 | https://www.ntiy.com/ | 随笔; 生活; 摄影; 思考 |
-| [Feed](https://goldenriver.site/index.xml) | 金色河流 | https://goldenriver.site/ | 随笔; 生活; 思考; 周刊 |
-| [Feed](https://memozine.me/atom.xml) | Memozine | https://memozine.me/ | 随笔; 生活; 读书; 工作 |
-| [Feed](https://ttio.cc/feed.xml) | 記緒漂流 | https://ttio.cc/ | 编程; 技术; 折腾; 随笔 |
-| [Feed](https://blog.southfox.me/feed.xml) | 狐狸反走矣 | https://blog.southfox.me/ | 随笔; 思考; 生活; 技术 |
-| [Feed](https://blog.bxaw.name/feed/) | 白熊阿丸的小屋 | https://blog.bxaw.name/ | 随笔; 生活; 心理 |
-| [Feed](https://leehenry.top/rss.xml) | 伏枥之间 | https://leehenry.top/ | 随笔; 生活; 思考; 工作 |
-| [Feed](https://quarkpixel.github.io/feed/rss.xml) | Hsuan's Space | https://quarkpixel.github.io/ | 编程; 技术; 随笔; 生活 |
-| [Feed](https://blog.polebug.com/atom.xml) | 保持思考、等待、斋戒 | https://blog.polebug.com/ | 随笔; 生活; 思考; 工作; AI |
 
 ### 疑似失效
 
