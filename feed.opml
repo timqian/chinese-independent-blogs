@@ -1489,4 +1489,5 @@
 <outline text="Gin的个人博客" title="Gin的个人博客" type="rss" xmlUrl="https://xygin.vercel.app/feed.xml" htmlUrl="https://xygin.vercel.app/"/>
 <outline text="研究工程笔记" title="研究工程笔记" type="rss" xmlUrl="https://timyefi.github.io/feed.xml" htmlUrl="https://timyefi.github.io/"/>
 <outline text="石心 · 见林知识笔记" title="石心 · 见林知识笔记" type="rss" xmlUrl="https://www.pystone.net/atom.xml" htmlUrl="https://www.pystone.net/"/>
+<outline text="一点儿知识" title="一点儿知识" type="rss" xmlUrl="https://little-know.com/feed/" htmlUrl="https://little-know.com/"/>
 </body></opml>
