@@ -7,7 +7,7 @@ import { originCheck, registerAuthRoutes, requireUser, sessionMiddleware } from 
 import { registerClaimRoutes } from './claims.js';
 import { buildSnapshot, crawlFavicons, crawlFeeds, repoStars, syncBlogs } from './crawl.js';
 import { announceNewBlogs, announceWeeklyTop, describeChat, telegramEnabled } from './telegram.js';
-import { hotPosts, registerDiscussRoutes, votedIds } from './discuss.js';
+import { HOT_MAX_PAGES, HOT_PAGE_SIZE, hotPosts, registerDiscussRoutes, votedIds } from './discuss.js';
 import { registerEmbedRoutes } from './embed.js';
 import { urlKey } from './url.js';
 import { blockedBlogsPage, blogFollowersPage, blogPage, categoryName, directoryPage, discussionsPage, errorPage, followingBlogsPage, followingOpml, followingPage, hotPage, notificationsPage, postPage, sitemap, timelinePage, userBlogsPage, userFollowingPage, userPage, userUpvotedPage } from './views.js';
@@ -19,9 +19,7 @@ const FEEDS_PER_RUN = 2000;
 const CRON_BUDGET_MS = 12 * 60_000;
 const WEEKLY_CRON = '0 1 * * 1';
 const TIMELINE_PAGE_SIZE = 60;
-const HOT_PAGE_SIZE = 30;
 const FOLLOWING_PAGE_SIZE = 30;
-const HOT_MAX_PAGES = 10;
 const BLOG_PAGE_SIZE = 30;
 
 const app = new Hono();

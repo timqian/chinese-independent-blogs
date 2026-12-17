@@ -2,7 +2,7 @@
 // indi.blog, so its own pages can be framed, but authentication uses a bearer
 // token obtained from a login popup rather than a third-party cookie.
 import { randomToken, sha256 } from './auth.js';
-import { createComment, deleteComment, voteComment, votePost, votedIds } from './discuss.js';
+import { createComment, deleteComment, purgeHot, voteComment, votePost, votedIds } from './discuss.js';
 import { commentsSection, embedHelpPage, embedNotFoundPage, embedPage, handoffPage } from './views.js';
 import { urlCandidates, urlKey } from './url.js';
 
@@ -212,6 +212,7 @@ export function registerEmbedRoutes(app) {
     const result = await createComment(db, { postId, parentId, user, body: body.body });
     if (result.error) return c.json({ error: result.error }, result.status ?? 400);
     purgePost(c, postId, user.username);
+    purgeHot(c);
     const updated = await postById(db, postId);
     return c.json({ ...(await sectionJson(db, updated, user)), commentId: result.id });
   });
@@ -238,7 +239,10 @@ export function registerEmbedRoutes(app) {
     const post = await postById(db, targetId);
     if (!post || post.removed) return c.json({ error: '文章不存在' }, 404);
     purgePost(c, targetId, user.username);
-    if (postId !== null) purge(c, `/u/${user.username}/upvoted`);
+    if (postId !== null) {
+      purgeHot(c);
+      purge(c, `/u/${user.username}/upvoted`);
+    }
     return c.json(await sectionJson(db, post, user));
   });
 
@@ -251,6 +255,7 @@ export function registerEmbedRoutes(app) {
     const post = await postById(db, result.postId);
     if (!post || post.removed) return c.json({ error: '文章不存在' }, 404);
     purgePost(c, result.postId, user.username);
+    purgeHot(c);
     return c.json(await sectionJson(db, post, user));
   });
 

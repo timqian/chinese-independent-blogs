@@ -6,10 +6,13 @@ const COMMENT_MIN_INTERVAL = 10;   // seconds between two comments by one user
 const COMMENTS_PER_DAY = 100;
 // Hot ranking (see hotPosts). Tuned for a site where good posts come slowly:
 // votes count for much more than freshness, and prolific blogs get less of
-// the free starting point.
+// the free starting point. Only posts that have been upvoted are eligible.
+export const HOT_PAGE_SIZE = 30;
+export const HOT_MAX_PAGES = 10;
 const HOT = {
   recentDays: 7,        // every post this recent is a candidate…
   windowDays: 30,       // …voted or discussed posts stay candidates this long
+  minScore: 1,          // minimum upvotes needed to appear on the home page
   base: 1,              // free starting point, divided by √(the blog's posts this week)
   voteWeight: 3,        // one upvote = three times a new post's starting point
   commentWeight: 3,     // one comment counts as much as one upvote
@@ -27,6 +30,10 @@ function purgePage(c, path) {
   c.executionCtx.waitUntil(caches.default.delete(new Request(url)).catch(() => {}));
 }
 const purgePostPage = (c, postId) => purgePage(c, `/p/${postId}`);
+export function purgeHot(c) {
+  purgePage(c, '/');
+  for (let page = 2; page <= HOT_MAX_PAGES; page++) purgePage(c, `/page/${page}`);
+}
 
 // Which of `ids` the user has voted for (posts or comments)
 export async function votedIds(db, table, column, userId, ids) {
@@ -44,8 +51,9 @@ export async function votedIds(db, table, column, userId, ids) {
 
 // HN-style ranking with gentler decay:
 //   (base / √weekPosts + votes × voteWeight + comments × commentWeight) / (hours + 2)^gravity
-// Every post starts with a point (like HN's submitter vote) so the page works
-// before anyone votes, but a blog posting many times a week splits that point
+// Only posts with at least HOT.minScore upvotes are eligible; zero-vote posts
+// (even with comments) never rank. weekPosts still counts every post from the
+// blog this week, so a blog posting many times a week splits that base point
 // across its posts. Votes are never discounted.
 export async function hotPosts(db, userId = null) {
   const t = now();
@@ -66,11 +74,12 @@ export async function hotPosts(db, userId = null) {
   for (const p of results) {
     if (t - p.published_at < 7 * 86400) weekPosts.set(p.blog_id, (weekPosts.get(p.blog_id) ?? 0) + 1);
   }
+  const eligible = results.filter((p) => p.score >= HOT.minScore);
   const rank = (p) => {
     const points = HOT.base / Math.sqrt(weekPosts.get(p.blog_id) ?? 1) + p.score * HOT.voteWeight + p.comment_count * HOT.commentWeight;
     return points / Math.pow(Math.max(t - p.published_at, 0) / 3600 + 2, HOT.gravity);
   };
-  const sorted = results.map((p) => ({ p, r: rank(p) })).sort((a, b) => b.r - a.r);
+  const sorted = eligible.map((p) => ({ p, r: rank(p) })).sort((a, b) => b.r - a.r);
   const seen = new Map();
   for (const x of sorted) {
     const n = seen.get(x.p.blog_id) ?? 0;
@@ -207,6 +216,7 @@ export function registerDiscussRoutes(app) {
     const result = await votePost(c.env.DB, { postId, user });
     if (result.error) return result.status === 404 ? c.text('Not found', 404) : c.text(result.error, result.status ?? 400);
     purgePostPage(c, postId);
+    purgeHot(c);
     purgePage(c, `/u/${user.username}/upvoted`);
     if (wantsJson(c)) return c.json({ voted: result.voted, score: result.score });
     return c.redirect(next, 303);
@@ -301,6 +311,7 @@ export function registerDiscussRoutes(app) {
     const result = await createComment(c.env.DB, { postId, parentId, user, body });
     if (result.error) return result.status === 404 ? c.text('Not found', 404) : error(result.error);
     purgePostPage(c, postId);
+    purgeHot(c);
     purgePage(c, '/discussions');
     purgePage(c, `/u/${user.username}`);
     return c.redirect(`${back}#c${result.id}`, 303);
@@ -315,6 +326,7 @@ export function registerDiscussRoutes(app) {
     const result = await deleteComment(c.env.DB, { commentId: parseInt(c.req.param('id'), 10), user });
     if (result.error) return c.text(result.error, result.status ?? 400);
     purgePostPage(c, result.postId);
+    purgeHot(c);
     purgePage(c, '/discussions');
     return c.redirect(`/p/${result.postId}`, 303);
   });
