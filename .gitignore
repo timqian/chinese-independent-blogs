@@ -3,3 +3,4 @@ frontend/.wrangler
 frontend/.dev.vars
 frontend/.admin-token
 frontend/.cache
+ignored-scripts/
