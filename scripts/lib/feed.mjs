@@ -6,8 +6,10 @@ export const USER_AGENT =
   'Mozilla/5.0 (compatible; ChineseIndependentBlogsBot/1.0; +https://github.com/timqian/chinese-independent-blogs)';
 const TIMEOUT_MS = 20_000;
 // A feed bigger than this is skipped, so one huge (or hostile) response can't
-// exhaust a Worker's 128 MB of memory
-const MAX_FEED_BYTES = 8 * 1024 * 1024;
+// exhaust a Worker's 128 MB of memory. Streaming decode keeps the memory cost
+// of a feed near its own size, so 16 MB still fits comfortably.
+const MAX_FEED_BYTES = 16 * 1024 * 1024;
+const MAX_FEED_MB = MAX_FEED_BYTES / 1024 / 1024;
 
 // Read a response body as UTF-8 text, giving up past `maxBytes`
 export async function readTextCapped(res, maxBytes) {
@@ -16,7 +18,8 @@ export async function readTextCapped(res, maxBytes) {
     throw Object.assign(new Error(`response larger than ${maxBytes} bytes`), { code: 'TOO_LARGE' });
   }
   const reader = res.body.getReader();
-  const chunks = [];
+  const decoder = new TextDecoder();
+  let text = '';
   let total = 0;
   for (;;) {
     const { done, value } = await reader.read();
@@ -26,15 +29,9 @@ export async function readTextCapped(res, maxBytes) {
       reader.cancel();
       throw Object.assign(new Error(`response larger than ${maxBytes} bytes`), { code: 'TOO_LARGE' });
     }
-    chunks.push(value);
+    text += decoder.decode(value, { stream: true });
   }
-  const bytes = new Uint8Array(total);
-  let offset = 0;
-  for (const c of chunks) {
-    bytes.set(c, offset);
-    offset += c.byteLength;
-  }
-  return new TextDecoder().decode(bytes);
+  return text + decoder.decode();
 }
 const DAY = 24 * 60 * 60 * 1000;
 // Earlier dates are placeholders like 1970-01-01, not real posts
@@ -218,7 +215,7 @@ export async function fetchFeed(blog, now = Date.now()) {
     }
     text = await readTextCapped(res, MAX_FEED_BYTES);
   } catch (err) {
-    if (err.code === 'TOO_LARGE') return { status: 'not_a_feed', error: 'feed larger than 8 MB' };
+    if (err.code === 'TOO_LARGE') return { status: 'not_a_feed', error: `feed larger than ${MAX_FEED_MB} MB` };
     const [status, error] = classifyError(err);
     return { status, error: error.slice(0, 200) };
   }
