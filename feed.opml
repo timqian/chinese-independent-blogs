@@ -885,7 +885,7 @@
 <outline text="dsy4567 的小站" title="dsy4567 的小站" type="rss" xmlUrl="https://dsy4567.github.io/rss.xml" htmlUrl="https://dsy4567.github.io/blog.html"/>
 <outline text="梦溪博客" title="梦溪博客" type="rss" xmlUrl="https://www.cyrilstudio.top/feed" htmlUrl="http://www.cyrilstudio.top/"/>
 <outline text="Captain的博客" title="Captain的博客" type="rss" xmlUrl="https://totapo.netlify.app/index.xml" htmlUrl="https://totapo.netlify.app"/>
-<outline text="万圣节恶魔的领地" title="万圣节恶魔的领地" type="rss" xmlUrl="https://cytrogen.icu/atom.xml" htmlUrl="https://cytrogen.icu/"/>
+<outline text="Cytrogen 的个人博客" title="Cytrogen 的个人博客" type="rss" xmlUrl="https://blog.cytrogen.icu/atom-zh.xml" htmlUrl="https://blog.cytrogen.icu/"/>
 <outline text="Dejavu's Blog" title="Dejavu's Blog" type="rss" xmlUrl="https://blog.dejavu.moe/index.xml" htmlUrl="https://blog.dejavu.moe/"/>
 <outline text="zhaolife Blog" title="zhaolife Blog" type="rss" xmlUrl="https://zhaolife.com/atom.xml" htmlUrl="https://zhaolife.com/"/>
 <outline text="iCooper" title="iCooper" type="rss" xmlUrl="https://icooper.cc/feed/" htmlUrl="https://icooper.cc/"/>
@@ -1485,4 +1485,36 @@
 <outline text="研究工程笔记" title="研究工程笔记" type="rss" xmlUrl="https://timyefi.github.io/feed.xml" htmlUrl="https://timyefi.github.io/"/>
 <outline text="石心 · 见林知识笔记" title="石心 · 见林知识笔记" type="rss" xmlUrl="https://www.pystone.net/atom.xml" htmlUrl="https://www.pystone.net/"/>
 <outline text="一点儿知识" title="一点儿知识" type="rss" xmlUrl="https://little-know.com/feed/" htmlUrl="https://little-know.com/"/>
+<outline text="Bluepikachu" title="Bluepikachu" type="rss" xmlUrl="https://bluepika.life/rss.xml" htmlUrl="https://bluepika.life/"/>
+<outline text="1sle" title="1sle" type="rss" xmlUrl="https://1sle29.github.io/index.xml" htmlUrl="https://1sle29.github.io/"/>
+<outline text="瓠樽" title="瓠樽" type="rss" xmlUrl="https://blog.dylanwu.space/feed.xml" htmlUrl="https://blog.dylanwu.space/"/>
+<outline text="Alex Hsu 徐小翔" title="Alex Hsu 徐小翔" type="rss" xmlUrl="https://alexhsu.com/rss.xml" htmlUrl="https://alexhsu.com/"/>
+<outline text="杜尚此在沙龙" title="杜尚此在沙龙" type="rss" xmlUrl="https://lhooq.life/words/index.xml" htmlUrl="https://www.lhooq.life/"/>
+<outline text="空栈顶" title="空栈顶" type="rss" xmlUrl="https://emptystack.top/atom.xml" htmlUrl="https://emptystack.top/"/>
+<outline text="一直游到海水变蓝" title="一直游到海水变蓝" type="rss" xmlUrl="https://nelsonboss.ink/rss.xml" htmlUrl="https://nelsonboss.ink/"/>
+<outline text="atpX" title="atpX" type="rss" xmlUrl="https://atpx.com/feed.xml" htmlUrl="https://atpx.com/"/>
+<outline text="夜海行舟" title="夜海行舟" type="rss" xmlUrl="https://brocalife.com/feed/" htmlUrl="https://brocalife.com/"/>
+<outline text="Sukka's Blog" title="Sukka's Blog" type="rss" xmlUrl="https://blog.skk.moe/atom.xml" htmlUrl="https://blog.skk.moe/"/>
+<outline text="dyron503's" title="dyron503's" type="rss" xmlUrl="https://blog.dyron503.com/atom" htmlUrl="https://blog.dyron503.com/"/>
+<outline text="H.-H.'s Blog" title="H.-H.'s Blog" type="rss" xmlUrl="https://blog.hhpeng.org/feed/" htmlUrl="https://blog.hhpeng.org/"/>
+<outline text="桜庭夜 杂话铺子" title="桜庭夜 杂话铺子" type="rss" xmlUrl="https://yuuikic.com/rss.xml" htmlUrl="https://yuuikic.com/"/>
+<outline text="查令十字街 84 号" title="查令十字街 84 号" type="rss" xmlUrl="https://www.javis.me/feed/" htmlUrl="https://www.javis.me/"/>
+<outline text="刘家财的个人网站" title="刘家财的个人网站" type="rss" xmlUrl="https://liujiacai.net/index.xml" htmlUrl="https://liujiacai.net/"/>
+<outline text="景の域" title="景の域" type="rss" xmlUrl="https://v1sta.xyz/feed/" htmlUrl="https://v1sta.xyz/"/>
+<outline text="Rebel Zhang 的博客" title="Rebel Zhang 的博客" type="rss" xmlUrl="https://rebel1725.codeberg.page/blog/zh/index.xml" htmlUrl="https://rebel1725.codeberg.page/blog/zh/"/>
+<outline text="Lofi'Log 低保真日志" title="Lofi'Log 低保真日志" type="rss" xmlUrl="https://lofilog.com/index.xml" htmlUrl="https://lofilog.com/"/>
+<outline text="明琪的日记" title="明琪的日记" type="rss" xmlUrl="https://yumieko.kikowiwu.com/feed.xml" htmlUrl="https://yumieko.kikowiwu.com/"/>
+<outline text="l3on.site" title="l3on.site" type="rss" xmlUrl="https://l3on.site/feed/" htmlUrl="https://l3on.site/"/>
+<outline text="关门说话" title="关门说话" type="rss" xmlUrl="https://www.shutgnblink.blog/index.xml" htmlUrl="https://www.shutgnblink.blog/"/>
+<outline text="小倪 BioEZ" title="小倪 BioEZ" type="rss" xmlUrl="https://bioez.xyz/rss.xml" htmlUrl="https://bioez.xyz/"/>
+<outline text="CC的数字花园" title="CC的数字花园" type="rss" xmlUrl="https://cyrus19.cc/feed" htmlUrl="https://cyrus19.cc/"/>
+<outline text="非理勿试" title="非理勿试" type="rss" xmlUrl="https://www.ntiy.com/feed" htmlUrl="https://www.ntiy.com/"/>
+<outline text="金色河流" title="金色河流" type="rss" xmlUrl="https://goldenriver.site/index.xml" htmlUrl="https://goldenriver.site/"/>
+<outline text="Memozine" title="Memozine" type="rss" xmlUrl="https://memozine.me/atom.xml" htmlUrl="https://memozine.me/"/>
+<outline text="記緒漂流" title="記緒漂流" type="rss" xmlUrl="https://ttio.cc/feed.xml" htmlUrl="https://ttio.cc/"/>
+<outline text="狐狸反走矣" title="狐狸反走矣" type="rss" xmlUrl="https://blog.southfox.me/feed.xml" htmlUrl="https://blog.southfox.me/"/>
+<outline text="白熊阿丸的小屋" title="白熊阿丸的小屋" type="rss" xmlUrl="https://blog.bxaw.name/feed/" htmlUrl="https://blog.bxaw.name/"/>
+<outline text="伏枥之间" title="伏枥之间" type="rss" xmlUrl="https://leehenry.top/rss.xml" htmlUrl="https://leehenry.top/"/>
+<outline text="Hsuan's Space" title="Hsuan's Space" type="rss" xmlUrl="https://quarkpixel.github.io/feed/rss.xml" htmlUrl="https://quarkpixel.github.io/"/>
+<outline text="保持思考、等待、斋戒" title="保持思考、等待、斋戒" type="rss" xmlUrl="https://blog.polebug.com/atom.xml" htmlUrl="https://blog.polebug.com/"/>
 </body></opml>

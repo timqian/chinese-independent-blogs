@@ -1136,6 +1136,7 @@
 | None | Sixty's Den | https://www.sixtyden.com/ | 前端; 阅读 |
 | None | muzing的杂货铺 | https://muzing.top/ | 编程; Python; 车辆工程; 自动驾驶 |
 | None | RustFisher软件开发 | https://an.rustfisher.com | 编程; Android; Java |
+| [Feed](https://blog.cytrogen.icu/atom-zh.xml) | Cytrogen 的个人博客 | https://blog.cytrogen.icu/ | 随笔; 生活; 技术; 编程 |
 | None | TARESKY | https://taresky.com/ | 生活; 数码 |
 | None | 夕泥 | https://www.xinies.cn/ | 编程; 前端; WEB; 全栈 |
 | None | 文明 | http://home.cse.ust.hk/~zjiangaj/blog/ | 随笔; 音乐; 语言; 技术 |
@@ -1216,10 +1217,42 @@
 | None | NNNNzs | https://www.nnnnzs.cn/ | 编程; 前端; AI; 技术; 随笔; 后端 |
 | None | Lyman's Blog | https://www.lymanli.com/ | 独立开发; 编程; AI |
 | [Feed](https://little-know.com/feed/) | 一点儿知识 | https://little-know.com/ | 独立站; 联盟营销; AI; 工具; 笔记 |
+| [Feed](https://bluepika.life/rss.xml) | Bluepikachu | https://bluepika.life/ | 设计; 游戏; 数码; 生活; 随笔 |
+| [Feed](https://1sle29.github.io/index.xml) | 1sle | https://1sle29.github.io/ | 随笔; 生活; 留学; 旅行 |
+| [Feed](https://blog.dylanwu.space/feed.xml) | 瓠樽 | https://blog.dylanwu.space/ | 编程; 技术; 随笔; 文学 |
+| [Feed](https://alexhsu.com/rss.xml) | Alex Hsu 徐小翔 | https://alexhsu.com/ | 独立开发; 生活; 随笔; 思考 |
+| [Feed](https://lhooq.life/words/index.xml) | 杜尚此在沙龙 | https://www.lhooq.life/ | 随笔; 游戏; 生活; 思考 |
+| [Feed](https://emptystack.top/atom.xml) | 空栈顶 | https://emptystack.top/ | 编程; 技术; 折腾; 随笔; 旅行 |
+| [Feed](https://nelsonboss.ink/rss.xml) | 一直游到海水变蓝 | https://nelsonboss.ink/ | 随笔; 生活; 日常 |
+| [Feed](https://atpx.com/feed.xml) | atpX | https://atpx.com/ | 生活; 数码; 随笔; 技术 |
+| [Feed](https://brocalife.com/feed/) | 夜海行舟 | https://brocalife.com/ | 随笔; 生活; 音乐 |
+| [Feed](https://blog.skk.moe/atom.xml) | Sukka's Blog | https://blog.skk.moe/ | 编程; 前端; 技术; 网络 |
+| [Feed](https://blog.dyron503.com/atom) | dyron503's | https://blog.dyron503.com/ | 游戏; 设计; 编程; 随笔 |
+| [Feed](https://blog.hhpeng.org/feed/) | H.-H.'s Blog | https://blog.hhpeng.org/ | 随笔; 生活; 记录 |
+| [Feed](https://yuuikic.com/rss.xml) | 桜庭夜 杂话铺子 | https://yuuikic.com/ | 生活; 随笔; 旅行; 前端 |
+| [Feed](https://www.javis.me/feed/) | 查令十字街 84 号 | https://www.javis.me/ | 生活; 读书; 影视; 旅行 |
+| [Feed](https://liujiacai.net/index.xml) | 刘家财的个人网站 | https://liujiacai.net/ | 编程; 技术; Zig; Linux |
+| [Feed](https://v1sta.xyz/feed/) | 景の域 | https://v1sta.xyz/ | ACG; 绘画; 日常; 随笔; 技术 |
+| [Feed](https://rebel1725.codeberg.page/blog/zh/index.xml) | Rebel Zhang 的博客 | https://rebel1725.codeberg.page/blog/zh/ | 编程; Linux; 开源; 技术 |
+| [Feed](https://lofilog.com/index.xml) | Lofi'Log 低保真日志 | https://lofilog.com/ | 随笔; 生活; 思考; 读书 |
+| [Feed](https://yumieko.kikowiwu.com/feed.xml) | 明琪的日记 | https://yumieko.kikowiwu.com/ | 日记; 随笔; 生活; 思考 |
+| [Feed](https://l3on.site/feed/) | l3on.site | https://l3on.site/ | 生活; 随笔; 数码; 思考 |
+| [Feed](https://www.shutgnblink.blog/index.xml) | 关门说话 | https://www.shutgnblink.blog/ | 生活; 旅行; 随笔; 加拿大 |
+| [Feed](https://bioez.xyz/rss.xml) | 小倪 BioEZ | https://bioez.xyz/ | 随笔; 生活; 文学; 科普 |
+| [Feed](https://cyrus19.cc/feed) | CC的数字花园 | https://cyrus19.cc/ | 随笔; 生活; 游戏; 二次元 |
+| [Feed](https://www.ntiy.com/feed) | 非理勿试 | https://www.ntiy.com/ | 随笔; 生活; 摄影; 思考 |
+| [Feed](https://goldenriver.site/index.xml) | 金色河流 | https://goldenriver.site/ | 随笔; 生活; 思考; 周刊 |
+| [Feed](https://memozine.me/atom.xml) | Memozine | https://memozine.me/ | 随笔; 生活; 读书; 工作 |
+| [Feed](https://ttio.cc/feed.xml) | 記緒漂流 | https://ttio.cc/ | 编程; 技术; 折腾; 随笔 |
+| [Feed](https://blog.southfox.me/feed.xml) | 狐狸反走矣 | https://blog.southfox.me/ | 随笔; 思考; 生活; 技术 |
+| [Feed](https://blog.bxaw.name/feed/) | 白熊阿丸的小屋 | https://blog.bxaw.name/ | 随笔; 生活; 心理 |
+| [Feed](https://leehenry.top/rss.xml) | 伏枥之间 | https://leehenry.top/ | 随笔; 生活; 思考; 工作 |
+| [Feed](https://quarkpixel.github.io/feed/rss.xml) | Hsuan's Space | https://quarkpixel.github.io/ | 编程; 技术; 随笔; 生活 |
+| [Feed](https://blog.polebug.com/atom.xml) | 保持思考、等待、斋戒 | https://blog.polebug.com/ | 随笔; 生活; 思考; 工作; AI |
 
 ### 疑似失效
 
-以下 446 个博客的 RSS 持续抓取失败（404、证书错误、无法连接等），最新情况见 [indi.blog/blogs/dead](https://indi.blog/blogs/dead)。如果你是博主并且博客仍在运行，欢迎提 PR 更新 RSS 地址。
+以下 445 个博客的 RSS 持续抓取失败（404、证书错误、无法连接等），最新情况见 [indi.blog/blogs/dead](https://indi.blog/blogs/dead)。如果你是博主并且博客仍在运行，欢迎提 PR 更新 RSS 地址。
 
 <details>
 <summary>展开列表</summary>
@@ -1527,7 +1560,6 @@
 | 宁鑫的个人博客 | https://n-xin.com | HTTP 444 |
 | 月落星河Tsukistar | https://www.tsukistar.fun | HTTP 404 |
 | 梦溪博客 | http://www.cyrilstudio.top/ | HTTP 522 |
-| 万圣节恶魔的领地 | https://cytrogen.icu/ | HTTP 404 |
 | iCooper | https://icooper.cc/ | timeout |
 | Max的技术札记 | https://www.immaxfang.com/ | HTTP 522 |
 | Suiko的自留地 | https://suiko.dev/ | HTTP 530 |
