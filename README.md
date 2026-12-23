@@ -1265,6 +1265,7 @@
 | None | Lyman's Blog | https://www.lymanli.com/ | 独立开发; 编程; AI |
 | [Feed](https://shenye.indevs.in/rss.xml) | 深夜频段 · BY K | https://shenye.indevs.in | 编程; 音乐; 随笔 |
 | [Feed](https://0x8.net/index.xml) | black8 | https://0x8.net/ | 技术; Linux; 运维; 网络; NAS; 折腾 |
+| [Feed](https://blog.83955506.xyz/atom.xml) | 楠神的blog | https://blog.83955506.xyz | 电商; AI; 生活; 国风民俗; 折腾 |
 
 ### 疑似失效
 
