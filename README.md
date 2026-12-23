@@ -1263,6 +1263,7 @@
 | None | 心扉猫 | https://catsmind.cn | 心理学; 自我成长; 随笔 |
 | None | NNNNzs | https://www.nnnnzs.cn/ | 编程; 前端; AI; 技术; 随笔; 后端 |
 | None | Lyman's Blog | https://www.lymanli.com/ | 独立开发; 编程; AI |
+| [Feed](https://shenye.indevs.in/rss.xml) | 深夜频段 · BY K | https://shenye.indevs.in | 编程; 音乐; 随笔 |
 
 ### 疑似失效
 
