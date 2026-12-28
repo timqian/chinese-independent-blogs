@@ -1301,26 +1301,32 @@ main {
   color: var(--fg);
 }
 
-.reply summary {
+.reply-label {
   cursor: pointer;
   color: var(--faint);
-  list-style: none;
   display: inline-flex;
   align-items: center;
   min-height: 30px;
 }
 
-.reply summary::-webkit-details-marker {
-  display: none;
-}
-
-.reply summary:hover,
-.reply[open] summary {
+.reply-label:hover,
+.reply-toggle:checked ~ .c-actions .reply-label {
   color: var(--fg);
 }
 
-.reply .comment-form {
+.reply-toggle:focus-visible ~ .c-actions .reply-label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.reply-toggle:not(:checked) ~ .comment-form {
+  display: none;
+}
+
+.c-reply > .comment-form {
   margin-block: 8px 4px;
+  margin-left: 28px;
 }
 
 .login-prompt {
