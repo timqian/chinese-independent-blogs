@@ -1484,7 +1484,7 @@
 <outline text="irubik · 魔方与 AI 学习笔记" title="irubik · 魔方与 AI 学习笔记" type="rss" xmlUrl="https://www.irubik.cn/rss.xml" htmlUrl="https://www.irubik.cn/"/>
 <outline text="Gin的个人博客" title="Gin的个人博客" type="rss" xmlUrl="https://xygin.vercel.app/feed.xml" htmlUrl="https://xygin.vercel.app/"/>
 <outline text="研究工程笔记" title="研究工程笔记" type="rss" xmlUrl="https://timyefi.github.io/feed.xml" htmlUrl="https://timyefi.github.io/"/>
-<outline text="石心 · 见林知识笔记" title="石心 · 见林知识笔记" type="rss" xmlUrl="https://www.pystone.net/atom.xml" htmlUrl="https://www.pystone.net/"/>
+<outline text="石心 · 见林知识笔记" title="石心 · 见林知识笔记" type="rss" xmlUrl="https://perrinyong.com/atom.xml" htmlUrl="https://perrinyong.com/"/>
 <outline text="一点儿知识" title="一点儿知识" type="rss" xmlUrl="https://little-know.com/feed/" htmlUrl="https://little-know.com/"/>
 <outline text="Bluepikachu" title="Bluepikachu" type="rss" xmlUrl="https://bluepika.life/rss.xml" htmlUrl="https://bluepika.life/"/>
 <outline text="1sle" title="1sle" type="rss" xmlUrl="https://1sle29.github.io/index.xml" htmlUrl="https://1sle29.github.io/"/>
@@ -1535,4 +1535,8 @@
 <outline text="AI 记事簿" title="AI 记事簿" type="rss" xmlUrl="https://blog.always1ov.com/rss.xml" htmlUrl="https://blog.always1ov.com/"/>
 <outline text="Eritque Arcus Blog" title="Eritque Arcus Blog" type="rss" xmlUrl="https://ikuyo.dev/rss.xml" htmlUrl="https://ikuyo.dev"/>
 <outline text="Aletheia" title="Aletheia" type="rss" xmlUrl="https://sqhsec.icu/rss.xml" htmlUrl="https://sqhsec.icu"/>
+<outline text="gaocegege" title="gaocegege" type="rss" xmlUrl="https://gaocegege.com/Blog/rss.xml" htmlUrl="https://gaocegege.com/Blog/"/>
+<outline text="GSGUNDAM砍柴工" title="GSGUNDAM砍柴工" type="rss" xmlUrl="https://www.gsgundam.com/atom.xml" htmlUrl="https://www.gsgundam.com"/>
+<outline text="n+e's blog" title="n+e's blog" type="rss" xmlUrl="https://trinkle23897.github.io/feed.xml" htmlUrl="https://trinkle23897.github.io/"/>
+<outline text="koizora" title="koizora" type="rss" xmlUrl="https://blog.lovlin.cn/rss.xml" htmlUrl="https://blog.lovlin.cn"/>
 </body></opml>
