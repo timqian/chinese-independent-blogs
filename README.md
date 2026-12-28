@@ -1276,6 +1276,9 @@
 | None | Lyman's Blog | https://www.lymanli.com/ | 独立开发; 编程; AI |
 | [Feed](https://perrinyong.com/atom.xml) | 石心 · 见林知识笔记 | https://perrinyong.com/ | 编程; 软件工程; AI; Agent; 独立开发 |
 | [Feed](https://blog.lovlin.cn/rss.xml) | koizora | https://blog.lovlin.cn | 随笔; 生活; 文学; 编程 |
+| [Feed](https://qsdqsb.com/feed.xml) | QSD’s House of Wonders | https://qsdqsb.com/ | 文学; 随笔; 摄影; 旅行 |
+| [Feed](https://www.xiaoyige.date/rss.xml) | 小一哥笔记 | https://www.xiaoyige.date | AI; 随笔; 技术 |
+| [Feed](https://flypig.xyz/feed/) | 阅读·阅己 | https://flypig.xyz/ | 阅读; 历史; 投资; 随笔; 思考; 折腾 |
 
 ### 疑似失效
 
