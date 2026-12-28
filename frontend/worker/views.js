@@ -13,7 +13,7 @@ const APP_NAME = 'indi.blog';
 const ICON_VERSION = '20261210';
 // Bump this when style.css changes: the file itself is cached for 10 minutes,
 // and an old stylesheet with new markup can break the comment/discussion layout.
-const CSS_VERSION = '20261214-6';
+const CSS_VERSION = '20261225-1';
 const JS_VERSION = '20261214-3';
 const TZ = 'Asia/Shanghai';
 const DAY = 86400;
@@ -666,6 +666,7 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
     if (c.deleted && !kids) return '';
     const own = user && user.id === c.user_id;
     const canDelete = own || user?.is_admin || (user && ownerId && user.id === ownerId);
+    const deleteForm = canDelete ? html`<form method="post" action="/comment/${c.id}/delete" class="inline-form"><button type="submit" class="link-button">删除</button></form>` : '';
     const vote = commentVote(c, { user, voted, next: `/p/${post.id}#c${c.id}` });
     return html`<div class="comment" id="c${c.id}" style="--depth:${Math.min(depth, 6)}">
       <div class="c-head${c.deleted ? ' c-deleted' : ''}">
@@ -677,14 +678,21 @@ function commentTree(comments, { post, user, voted, now, ownerId, embed = false 
         </div>
       </div>
       ${c.deleted ? '' : html`<div class="c-body">${formatBody(c.body)}</div>
-      <div class="c-actions">
-        ${user
-          ? html`<details class="reply"><summary>回复</summary>${replyForm(post.id, c.id)}</details>`
-          : embed
+      ${user
+        ? html`<div class="c-reply">
+          <input type="checkbox" id="reply-${c.id}" class="reply-toggle visually-hidden">
+          <div class="c-actions">
+            <label class="reply-label" for="reply-${c.id}">回复</label>
+            ${deleteForm}
+          </div>
+          ${replyForm(post.id, c.id)}
+        </div>`
+        : html`<div class="c-actions">
+          ${embed
             ? html`<button type="button" class="link-button" data-embed-login>回复</button>`
             : html`<a href="${loginNext}" rel="nofollow">登录后回复</a>`}
-        ${canDelete ? html`<form method="post" action="/comment/${c.id}/delete" class="inline-form"><button type="submit" class="link-button">删除</button></form>` : ''}
-      </div>`}
+          ${deleteForm}
+        </div>`}`}
       ${kids ? html`<div class="c-children">${render(c.id, depth + 1)}</div>` : ''}
     </div>`;
   });
