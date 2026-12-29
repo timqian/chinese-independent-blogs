@@ -1,6 +1,6 @@
 # 中文独立博客列表 - [indi.blog](https://indi.blog)
 
-  [![](https://badgen.net/badge/icon/Website?icon=chrome&label)](https://indi.blog)  [![](https://badgen.net/badge/icon/Telegram?icon=telegram&label)](https://t.me/indieBlogs)  [![](https://badgen.net/badge/icon/Blog?icon=chrome&label)](https://blog.t9t.io/cn-indie-blogs-2019-10-29/)
+  [![](https://badgen.net/badge/icon/Website?icon=chrome&label)](https://indi.blog) [![](https://badgen.net/badge/icon/Blog_2019?icon=chrome&label)](https://blog.t9t.io/cn-indie-blogs-2019-10-29/) [![](https://badgen.net/badge/icon/Blog_2026?icon=chrome&label)](https://t9t.io/blog/zh/8) [![](https://badgen.net/badge/icon/Telegram?icon=telegram&label)](https://t.me/indieBlogs)  [![](https://badgen.net/badge/icon/Bodhi?icon=chrome&label)](https://bodhi.wtf/token/0x5e1ed306Bb5192b340851DFd5dB01A963b3c2b21)
 
 ## 如何提交
 
@@ -19,7 +19,7 @@
 
 是否可以做一个工具，可以连接这些独立博主，在保持独立博客的自由的同时，组织一个独立博客的创作和读者群体，让独立博客们也有一个稳定的被发现的渠道。这个工具可能是一个带个性化推荐系统的 RSS 客户端，可能是一个类似微博、twitter 但是主要内容是独立博客的新东西，读者可以点赞，评论。可以知道我们 follow 的博主 follow 了谁……
 
-这个列表是一个开始，先把独立博客们收集起来。欢迎加入 [Telegram 群](https://t.me/indieBlogs)一起思考和讨论如何构建这样一个工具。
+这个列表是一个开始，先把独立博客们收集起来。欢迎来 [Bodhi](https://bodhi.wtf/token/0x5e1ed306Bb5192b340851DFd5dB01A963b3c2b21) 或者 [Telegram 群](https://t.me/indieBlogs)一起讨论如何构建这样一个工具。
 
 ## 博客列表
 
