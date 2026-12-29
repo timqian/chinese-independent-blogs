@@ -5,6 +5,8 @@ import { html, raw } from 'hono/html';
 import { CATEGORIES } from './categories.js';
 
 export const SITE_NAME = 'indi';
+// Suggestions and feedback happen on Bodhi; this links to the indi.blog token page there
+const FEEDBACK_URL = 'https://bodhi.wtf/token/0x5e1ed306Bb5192b340851DFd5dB01A963b3c2b21';
 // What Indi is, for titles and descriptions that need the Chinese keywords
 export const SITE_TAGLINE = '中文独立博客';
 // Name under the icon when the site is added to the home screen
@@ -218,7 +220,7 @@ ${jsonLd.map(jsonLdScript)}
     <nav class="tabs" aria-label="主导航">
       ${NAV.map(([id, href, label]) => html`<a href="${href}"${current(nav === id)}>${label}</a>`)}
     </nav>
-    <div class="account"><a class="search" href="/blogs" title="搜索博客" aria-label="搜索博客"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>${user
+    <div class="account"><a href="${FEEDBACK_URL}" target="_blank" rel="noopener" title="在 Bodhi 上提建议">建议 ↗</a><a class="search" href="/blogs" title="搜索博客" aria-label="搜索博客"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>${user
       ? html`${user.username
         ? html`<a class="inbox" href="/notifications" title="${user.unread ? `${user.unread} 条未读消息` : '消息'}" aria-label="${user.unread ? `${user.unread} 条未读消息` : '消息'}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>${user.unread ? html`<span class="unread">${user.unread > 99 ? '99+' : user.unread}</span>` : ''}</a>
               <a class="me" href="/u/${user.username}" title="${user.username}" aria-label="${user.username}">${userAvatar(user)}</a>`
