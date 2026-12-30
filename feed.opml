@@ -1543,4 +1543,8 @@
 <outline text="余白 · YOHAKU" title="余白 · YOHAKU" type="rss" xmlUrl="https://blog.samoye.bond/feed.xml" htmlUrl="https://blog.samoye.bond"/>
 <outline text="代码手工艺人" title="代码手工艺人" type="rss" xmlUrl="https://xueshi.me/atom.xml" htmlUrl="https://xueshi.me/"/>
 <outline text="张红尘的技术笔记" title="张红尘的技术笔记" type="rss" xmlUrl="https://www.hcworld.xyz/rss.xml" htmlUrl="https://www.hcworld.xyz/"/>
+<outline text="寒蝉 Hancic" title="寒蝉 Hancic" type="rss" xmlUrl="https://blog.hancic.site/feed.xml" htmlUrl="https://blog.hancic.site/"/>
+<outline text="贺洋的挑错本" title="贺洋的挑错本" type="rss" xmlUrl="https://wang-builds.github.io/portfolio/notes/feed.xml" htmlUrl="https://wang-builds.github.io/portfolio/notes/"/>
+<outline text="Hao的游戏PM笔记" title="Hao的游戏PM笔记" type="rss" xmlUrl="https://pmnote.ai/rss.xml" htmlUrl="https://pmnote.ai/"/>
+<outline text="LJH的小网站" title="LJH的小网站" type="rss" xmlUrl="https://xwz.ljhliu.dpdns.org/rss.xml" htmlUrl="https://xwz.ljhliu.dpdns.org"/>
 </body></opml>
